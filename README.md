@@ -2,8 +2,12 @@
 
 A detective chase across the periodic table. Live at https://itsdrdan.github.io/periodicpursuit/
 
-Current version: 1.7
+Current version: 1.8
 
+- v1.8: more chemistry.
+  - **New clue types.** Both classes: isotope symbols (`isosym`: the bottom number is the atomic number). CHEM 1A only: ionization energy down a group (`ie`), electronegativity across a period (`en`), and atomic radius down a group (a second form of `radius`). Group 13 is left out of the down-a-group trends (Ga is out of line with Al), ionization energy is never compared across a period, and electronegativity is never compared down a group, so no clue rests on an exception. Noble gases are left out of electronegativity.
+  - 🎯 **Skill Drill** mode (`drillPlan`, `drillTypes`, `#drillRow` fold-out list of skill buttons): the student picks one skill from a list and gets 3 stops, no clock, each with a clue on that skill. Skills missed before are marked 🔁. The picked skill is the first clue, so the tracked topic is that skill. No opening scene in a drill.
+  - `ART-BRIEF.md` has a Set 2 (side-view cut-outs and backgrounds for the scenes). Not made yet.
 - v1.7: two more scenes and a passport.
   - 🛂 **Passport** (`renderPass`, `stampIt`, `J.stamps`): every element the student tracks the thief to without 👀 Show answer is stamped on their own small periodic table. Sets = a whole period or group of the class map (26 elements in CHEM 3A, 34 in CHEM 1A). Three new badges: Frequent Traveler (10 stamps), Full Set, Whole Table. Wrong trips first do not block a stamp; Show answer does.
   - 🚉 **Arrival scene** (`cutArrive`, `arriveArt`): after a right trip the train pulls in under a station sign with the element on it, paw prints appear on the platform, and a STAMPED! mark lands when the stamp is new. About 2 seconds, skipped with a tap.

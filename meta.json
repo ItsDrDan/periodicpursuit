@@ -23,7 +23,7 @@
     "detective",
     "mystery"
   ],
-  "version": "1.7",
+  "version": "1.8",
   "status": "working",
   "provides": [
     {
@@ -85,6 +85,11 @@
       "what": "Passport collection: a small periodic table that fills in as elements are earned, with period and group sets and badges",
       "where": "index.html (renderPass, stampIt, passSets, .pmap/.pel CSS)",
       "use": "Copy for any game that wants a collect-every-element goal. Call stampIt(element) when one is earned; it returns the feedback line."
+    },
+    {
+      "what": "Periodic trend clue makers with the exceptions left out (radius, ionization energy, electronegativity) and a one-skill drill planner",
+      "where": "index.html (cluesFor 1A block, drillPlan, drillTypes)",
+      "use": "Reuse the rule set when writing trend questions: no Group 13 down-a-group, ionization energy only down a group, electronegativity only across a period."
     }
   ]
 }

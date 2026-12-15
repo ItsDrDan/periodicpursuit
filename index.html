@@ -220,6 +220,11 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
 .sc-wave{opacity:0}.away .sc-wave{opacity:1;animation:sc-wave .28s ease-in-out infinite alternate}@keyframes sc-wave{to{transform:translateY(-2.6px)}}
 .chase.away .sc-trn{animation:sc-away 2.5s .35s cubic-bezier(.4,0,.9,.6) both}@keyframes sc-away{from{transform:translate(0,0)}to{transform:translate(300px,0)}}
 .sc-stamp.new{left:30%;top:27%;border-color:#2f9e5b;color:#2f9e5b;animation-delay:1s}
+.drillrow{margin:8px 0 2px;padding:0;border-radius:12px;background:#eef0ff;border:2px solid #cfd4f5}.drillrow summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:44px;padding:6px 12px;font-weight:700;font-size:15px}.drillrow summary::-webkit-details-marker{display:none}
+.dchg{margin-left:auto;font-weight:800;font-size:13.5px;color:#3a44b8;border:2px solid #b9c0ea;border-radius:999px;padding:3px 12px;background:#fff}.drillrow[open] .dchg{display:none}
+.dlist{display:flex;flex-wrap:wrap;gap:7px;padding:2px 10px 10px}.dchip{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:5px 12px;border-radius:999px;border:2px solid #b9c0ea;background:#fff;color:#22304a;cursor:pointer}.dchip.on{background:#3a44b8;border-color:#3a44b8;color:#fff}
+.dnote{flex-basis:100%;margin:2px 2px 0;font-size:12.5px;font-weight:600;color:#55607a}
+#practice.cutting>#drillRow{display:none}
 /* passport */
 .pmap{margin:4px 0 8px}.pel{min-height:34px;border:2px dashed #cdd8e1;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:14px;color:#aab4bd;background:#fff;position:relative}
 .pel.got{border-style:solid;border-color:#4fa36a;color:#1c3b29;background:#e8f7ec}.pel.got:after{content:'🐾';position:absolute;right:-3px;top:-7px;font-size:10px}
@@ -255,6 +260,7 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
  <li><b>💡 Hint</b> explains the clues you have heard. <b>👀 Show answer</b> earns no point.</li>
  <li>🧪 One lab test per stop. Pick tests that split the suspects.</li>
  <li>Every thief you catch goes in your 📒 Case Book. Catch all 10 to open the final case.</li>
+ <li>🎯 Skill Drill: pick one skill (say, ion charges) and every stop has a clue on it. No clock.</li>
  <li>Every element you track the thief to (without 👀 Show answer) gets a stamp in your 🛂 Passport.</li>
  <li>📅 The Daily Case is the same for everyone and new each day. 🧊 Cold Cases bring back the skills you missed.</li>
  <li>📋 The Detective's Log has your week, a code to send your instructor, and your skill report.</li>
@@ -268,6 +274,7 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
  <div class="toprow"><h2 id="modeTitle">Mode</h2><button type="button" class="dd-btn-quiet" id="newBtn">New case ↻</button><div class="stats">
   <span class="stat s1"><b id="nCorrect">0</b><small>✅ Correct</small></span><span class="stat s2"><b id="nStreak">0</b><small>🔥 Streak</small></span><span class="stat s3"><b id="nAssist">0</b><small>👀 Assisted</small></span>
   </div></div>
+ <details class="drillrow hidden" id="drillRow"><summary>🎯 Skill: <b id="drillName"></b><span class="dchg">Change</span></summary><div class="dlist" id="drillList"></div></details>
  <div class="scene hidden" id="scene"></div>
  <div id="qArea"></div>
  <div class="btnrow dd-answer" id="btnRow"><button class="btn dd-btn" id="checkBtn"><img class="pic" src="assets/train.webp" alt=""> Travel there</button><button class="btn dd-btn-soft dd-hint" id="hintBtn">💡 Hint</button><button class="btn dd-btn-soft dd-show" id="showBtn">👀 Show answer</button></div>
@@ -299,6 +306,7 @@ const MODES=[
  {id:'case',title:'Case Files',short:'4 stops, 36 hours on the clock',icon:'🗂️',mb:'#e6f2ff',ma:'#82afd2',group:'Practice',legs:4,hours:36},
  {id:'daily',title:'Daily Case',short:'One new case a day, the same for everyone',icon:'📅',mb:'#fff3d6',ma:'#e0b45a',group:'Practice',legs:4,hours:36},
  {id:'cold',title:'Cold Cases',short:'3 stops built from what you missed',icon:'🧊',mb:'#e8f4f8',ma:'#7fb5c9',group:'Practice',legs:3,hours:null},
+ {id:'drill',title:'Skill Drill',short:'Pick one skill: 3 quick stops, no clock',icon:'🎯',mb:'#eef0ff',ma:'#8e97d8',group:'Practice',legs:3,hours:null},
  {id:'chief',title:"Chief's Challenge",short:'5 stops, tougher clues, 38 hours',icon:'🚨',mb:'#fdeeed',ma:'#d98f87',group:'Test yourself',legs:5,hours:38},
  {id:'boss',title:'The Ringleader',short:'Final case: 6 stops, 44 hours',icon:'🎩',mb:'#f1eafc',ma:'#a58ad0',group:'Test yourself',legs:6,hours:44}];
 const GROUPS=['Learn','Practice','Test yourself'];
@@ -374,6 +382,11 @@ function cluesFor(a,pool,course){
   ok:pk===2?`Protons = mass number − neutrons = ${a.iso} − ${n} = ${a.z}. Atomic number ${a.z} is ${a.name}.`:`${a.name} has atomic number ${a.z}: ${pl(a.z,'proton')}${pk===1?', and a neutral atom has the same number of electrons':''}.`,
   miss:e=>`${e.name} has atomic number ${e.z}, so ${pl(e.z,'proton')}. The clue needs ${a.z}${pk===2?` (${a.iso} − ${n})`:''}.`,
   tip:pk===2?`Mass number = protons + neutrons. So protons = mass number − neutrons. Then find that atomic number on the map.`:`The atomic number (the small number in each box) is the number of protons. A neutral atom has the same number of electrons.`});
+ if(RAND()<.5){const sy=sup(a.iso)+String(a.z).replace(/\d/g,d=>SUB[d])+'X';   /* isotope symbol: the bottom number is the atomic number */
+  add({type:'isosym',cat:'U',desc:`with an isotope written ${sy} (X is the element)`,test:e=>e.z===a.z,
+   ok:`In ${sy} the bottom number is the atomic number: ${pl(a.z,'proton')}. That is ${a.name}. The top number, ${a.iso}, is the mass number (protons + neutrons).`,
+   miss:e=>`${e.name} has atomic number ${e.z}. The bottom number in ${sy} is the atomic number, ${a.z}${e.z===a.iso?`. The top number, ${a.iso}, is the mass number, not the atomic number`:''}.`,
+   tip:`In an isotope symbol the <b>bottom</b> number is the atomic number (protons) and the <b>top</b> number is the mass number (protons + neutrons). Find the bottom number on the map.`})}
  if(RAND()<.5)add({type:'mass',cat:'U',desc:`with an atomic mass of ${a.mass} amu`,test:e=>e.z===a.z,ok:`${a.name} has an atomic mass of ${a.mass} amu.`,miss:e=>`${e.name} has an atomic mass of ${e.mass} amu, not ${a.mass}.`,
   tip:`The atomic mass is the decimal number at the bottom of each box on the map.`});
  if(ISO2[a.sym]&&RAND()<.7){const I=ISO2[a.sym],m=x=>x[0].toFixed(3),f=x=>String(+(x[1]/100).toFixed(4));
@@ -410,7 +423,23 @@ function cluesFor(a,pool,course){
   const u=unpaired(a);add({type:'unpaired',cat:'N',hard:true,desc:`whose atoms have ${pl(u,'unpaired electron')}`,test:e=>unpaired(e)===u,
    ok:`${a.name} ends in ${cfgEnd(a)}. By Hund's rule that leaves ${pl(u,'unpaired electron')}.`,miss:e=>`${e.name} ends in ${cfgEnd(e)}: ${pl(unpaired(e),'unpaired electron')}, not ${u}.`,
    tip:`Draw the last subshell. Electrons spread out one per orbital before they pair (Hund's rule). p¹ → 1, p² → 2, p³ → 3, p⁴ → 2, p⁵ → 1, p⁶ → 0. s¹ → 1, s² → 0.`});
-  if(g!==18&&p>1){const xs=pool.filter(x=>x.period===p&&x.group!==18&&x!==a);if(xs.length){const x=pick(xs),big=g<x.group;
+  /* trends down a group skip Group 13 (Ga is out of line with Al). Electronegativity is only compared across a period, and ionization energy only down a group, where the trend has no exceptions on this map. */
+  const lc=x=>x.name.toLowerCase(),gm=g===13?[]:pool.filter(x=>x.group===g&&x!==a),useG=gm.length&&RAND()<.5,TT=`<b>Down a group:</b> atoms get larger, ionization energy and electronegativity get lower. <b>Across a period (left → right):</b> atoms get smaller, ionization energy and electronegativity get higher.`;
+  if(useG){const x=pick(gm),big=p>x.period;
+   add({type:'radius',cat:'G',hard:true,video:'trends',desc:`in the same group as ${lc(x)}, but with ${big?'larger':'smaller'} atoms`,test:e=>e.group===g&&e!==x&&(big?e.period>x.period:e.period<x.period),
+    ok:`${a.name} is in ${grp(g)} like ${lc(x)}, and it is ${big?'below':'above'} it. Atoms get larger going down a group: each row adds a shell.`,
+    miss:e=>e.group!==g?`${e.name} is in ${grp(e.group)}. ${x.name} is in ${grp(g)}.`:e===x?`That is ${lc(x)} itself.`:`${e.name} is ${e.period>x.period?'below':'above'} ${lc(x)}, so its atoms are ${e.period>x.period?'larger':'smaller'}, not ${big?'larger':'smaller'}.`,tip:TT})}
+  else if(gm.length&&RAND()<.6){const x=pick(gm),hi=p<x.period;
+   add({type:'ie',cat:'G',hard:true,video:'trends',desc:`in the same group as ${lc(x)}, but with a ${hi?'higher':'lower'} first ionization energy`,test:e=>e.group===g&&e!==x&&(hi?e.period<x.period:e.period>x.period),
+    ok:`${a.name} is in ${grp(g)} like ${lc(x)}, and it is ${hi?'above':'below'} it. First ionization energy gets lower going down a group: the outer electron is farther from the nucleus, so it is easier to remove.`,
+    miss:e=>e.group!==g?`${e.name} is in ${grp(e.group)}. ${x.name} is in ${grp(g)}.`:e===x?`That is ${lc(x)} itself.`:`${e.name} is ${e.period>x.period?'below':'above'} ${lc(x)}, so its first ionization energy is ${e.period>x.period?'lower':'higher'}, not ${hi?'higher':'lower'}.`,
+    tip:`First ionization energy is the energy needed to remove one electron. `+TT})}
+  if(useG||g===18||p<2){}else if(RAND()<.45){const xs=pool.filter(x=>x.period===p&&x.group!==18&&x!==a);if(xs.length){const x=pick(xs),more=g>x.group;
+   add({type:'en',cat:'P',hard:true,video:'trends',desc:`in the same period as ${lc(x)}, but ${more?'more':'less'} electronegative`,test:e=>e.period===p&&e.group!==18&&e!==x&&(more?e.group>x.group:e.group<x.group),
+    ok:`${a.name} is in Period ${p} like ${lc(x)}, and it is to the ${more?'right':'left'}. Electronegativity gets higher going left to right across a period.`,
+    miss:e=>e.period!==p?`${e.name} is in Period ${e.period}. ${x.name} is in Period ${p}.`:e===x?`That is ${lc(x)} itself.`:e.group===18?`${e.name} is a noble gas. Noble gases are left out of the electronegativity trend.`:`${e.name} is to the ${e.group<x.group?'left':'right'} of ${lc(x)}, so it is ${e.group<x.group?'less':'more'} electronegative, not ${more?'more':'less'}.`,
+    tip:`Electronegativity is how strongly an atom pulls on shared electrons. Noble gases are left out. `+TT})}}
+  else if(!useG&&g!==18&&p>1){const xs=pool.filter(x=>x.period===p&&x.group!==18&&x!==a);if(xs.length){const x=pick(xs),big=g<x.group;
     add({type:'radius',cat:'P',hard:true,video:'trends',desc:`in the same period as ${x.name.toLowerCase()}, but with ${big?'larger':'smaller'} atoms`,test:e=>e.period===p&&e!==x&&(big?e.group<x.group:e.group>x.group),
      ok:`${a.name} is in Period ${p} like ${x.name.toLowerCase()}, and it is to the ${big?'left':'right'}. Atoms get smaller going left to right across a period.`,
      miss:e=>e.period!==p?`${e.name} is in Period ${e.period}. ${x.name} is in Period ${p}.`:e===x?`That is ${x.name.toLowerCase()} itself.`:`${e.name} is to the ${e.group<x.group?'left':'right'} of ${x.name.toLowerCase()}, so its atoms are ${e.group<x.group?'larger':'smaller'}, not ${big?'larger':'smaller'}.`,
@@ -425,7 +454,7 @@ function pickClues(a,pool,mode,course,want,tries){   /* want = {type:1}: Cold Ca
   if(new Set(t.map(c=>c.cat)).size<3||!fits(t))continue;
   const hard=t.filter(c=>c.hard).length,solo=t.filter(c=>c.u).length;
   if(mode==='train'&&(hard||solo>1))continue;
-  if(mode==='case'&&i<400&&(solo>(t.some(c=>c.type==='isotope'||c.type==='pne'||c.type==='avgmass')?1:0)||hard>1))continue;
+  if(mode==='case'&&i<400&&(solo>(t.some(c=>c.type==='isotope'||c.type==='isosym'||c.type==='pne'||c.type==='avgmass')?1:0)||hard>1))continue;
   if(mode==='chief'&&i<300&&hard<2)continue;if(mode==='chief'&&i<500&&hard<1)continue;
   if(!want)return t;const sc=t.filter(c=>want[c.type]).length;if(sc>bs){best=t;bs=sc}if(bs>=3||(bs>=2&&i>200))break}
  if(want&&bs<1&&(tries|0)<8)return pickClues(a,pool,mode,course,want,(tries|0)+1);   /* some clues are only offered some of the time: draw again */
@@ -492,8 +521,16 @@ function againClue(leg,type,pool,course){for(let i=0;i<10;i++){const c=cluesFor(
   if(c)return {...c,who:pick(WHO.filter(w=>!leg.clues.some(y=>y.who===w))),line:pick(SAY)(c.desc),again:true}}return null}
 const SKN={pne:'Protons from an ion (electrons and charge)',avgmass:'Average atomic mass',period:'Periods (rows)',group:'Groups and families',valence:'Valence electrons and Lewis dots',protons:'Protons and electrons',isotope:'Mass number and neutrons',mass:'Atomic mass',
  'class':'Metal, nonmetal or metalloid',state:'State at room temperature',diatomic:'Diatomic elements',ion:'Ion charges',formula:'Ionic formulas',ionE:'Electrons in an ion',
- config:'Electron configurations',valcfg:'Valence configurations',unpaired:'Unpaired electrons',radius:'Atomic radius',
+ config:'Electron configurations',valcfg:'Valence configurations',unpaired:'Unpaired electrons',radius:'Atomic radius',isosym:'Isotope symbols',ie:'Ionization energy',en:'Electronegativity',
  'lab:sol':'Lab: does it dissolve?','lab:bulb':'Lab: bulb test (electrolytes)','lab:lit':'Lab: litmus (acid or base)','lab:flame':'Lab: flame colors','lab:fizz':'Lab: acid on a carbonate'};
+/* Skill Drill: every stop has a clue of the one skill the student picked */
+const DRILL={};
+const drillTypes=course=>DRILL[course]||(DRILL[course]=(()=>{const pool=poolFor(course),s={};for(let k=0;k<4;k++)pool.forEach(a=>cluesFor(a,pool,course).forEach(c=>s[c.type]=1));return Object.keys(SKN).filter(k=>s[k])})());
+const drillType=()=>{const t=drillTypes(state.course);return t.includes(ui.drill)?ui.drill:t[0]};
+function drillPlan(pool,course,L){const t=drillType(),has=a=>{for(let k=0;k<6;k++)if(cluesFor(a,pool,course).some(c=>c.type===t))return true;return false},yes=shuf(pool).filter(has),route=yes.slice(0,L);
+ if(route.length<L)shuf(pool).filter(a=>!route.includes(a)).slice(0,L-route.length).forEach(a=>route.push(a));return {want:{[t]:1},route:shuf(route),force:[]}}
+function drillUI(){const row=$('drillRow');if(!row)return;const on=state.mode==='drill';row.classList.toggle('hidden',!on);if(!on)return;const t=drillType();$('drillName').textContent=SKN[t];if(!ui.drill)row.open=true;   /* first visit: show the choices */
+ $('drillList').innerHTML=drillTypes(state.course).map(k=>`<button type="button" class="dchip${k===t?' on':''}" data-k="${k}" aria-pressed="${k===t}">${(J.sk[k]||{}).m>0?'🔁 ':''}${SKN[k]}</button>`).join('')+`<p class="dnote">🔁 = a skill you have missed before.</p>`}
 const weakKeys=()=>Object.keys(J.sk||{}).filter(k=>J.sk[k].m>0&&SKN[k]);
 function coldPlan(pool,course,L){const weak=weakKeys(),want={};weak.filter(k=>k.indexOf('lab:')).forEach(k=>want[k]=1);
  if(!Object.keys(want).length){   /* no misses yet: use the clue types practiced least */
@@ -503,13 +540,14 @@ function coldPlan(pool,course,L){const weak=weakKeys(),want={};weak.filter(k=>k.
  return {want,route:shuf(route),force:shuf(weak.filter(k=>!k.indexOf('lab:')).map(k=>k.slice(4)))}}
 function makeCase(modeId,course){if(modeId!=='daily')return makeCase0(modeId,course);
  RAND=seeded(hash('pp-daily|'+today()+'|'+course));try{return makeCase0(modeId,course)}finally{RAND=Math.random}}
-function makeCase0(modeId,course){const m=MODES.find(x=>x.id===modeId),pool=poolFor(course),cold=modeId==='cold'?coldPlan(pool,course,m.legs):null,
+function makeCase0(modeId,course){const m=MODES.find(x=>x.id===modeId),pool=poolFor(course),cold=modeId==='cold'?coldPlan(pool,course,m.legs):modeId==='drill'?drillPlan(pool,course,m.legs):null,
   route=cold?cold.route:shuf(pool).slice(0,m.legs),cm=modeId==='boss'?'chief':modeId==='daily'||cold?'case':modeId,force=cold?cold.force:[],
   fresh=SUS.filter(x=>!(J.caught||{})[x.id]),needSol=force.some(f=>f==='bulb'||f==='lit'),
   culprit=cold?pick(SUS.filter(s=>s.sol||!needSol)):modeId==='boss'||modeId==='daily'||!fresh.length?pick(SUS):RAND()<.75?pick(fresh):pick(SUS);   /* thieves not yet in the Case Book come up more often */
  const hrs=ui.easy?null:m.hours;   /* ♿ Support mode: no clock in any case */
  return {mode:modeId,course,pool,L:m.legs,hours:hrs,hours0:hrs,route,culprit,item:pick(ITEMS),place:pick(PLACES),day:today(),force,rep:{},legMiss:{},arrMiss:{},
-  legs:route.map(a=>{const cl=pickClues(a,pool,cm,course,cold?cold.want:null),who=shuf(WHO).slice(0,3),say=shuf(SAY);return {a,clues:cl.map((c,i)=>({...c,who:who[i],line:say[i](c.desc)}))}}),
+  legs:route.map(a=>{let cl=pickClues(a,pool,cm,course,cold?cold.want:null);if(modeId==='drill'){const t=Object.keys(cold.want)[0];for(let k=0;k<40&&!cl.some(c=>c.type===t);k++)cl=pickClues(a,pool,cm,course,cold.want);cl=cl.slice().sort((x,y)=>(y.type===t)-(x.type===t))}   /* a drill stop always has a clue on the picked skill */
+  const who=shuf(WHO).slice(0,3),say=shuf(SAY);return {a,clues:cl.map((c,i)=>({...c,who:who[i],line:say[i](c.desc)}))}}),
   again:null,samples:Math.min(m.legs,4),tests:[],ran:[],sampleUsed:false,stage:null,leg:0,phase:'leg',heard:[false,false,false],tried:[],sel:null,wrong:0,help:0,susTried:[]}}
 
 /* ============================ ENGINE ============================ */
@@ -573,7 +611,7 @@ function cutAway(){if(!fxOn()||!FX.ready)return;const boss=C.mode==='boss';
  fxType(boss?'The Catalyst got away... this time.':'The thief got away... this time.',false)}
 const miniTrain=()=>`<svg viewBox="-2 -52 84 53" aria-hidden="true">${ENG}</svg>`;
 /* the opening of a case: the full scene the first time in each mode, a 2 second chase shot after that */
-function cutOpen(){if(!fxOn()||!FX.ready||!C||C.leg!==0||C.phase!=='leg')return;const seen=ui.cut||(ui.cut={}),boss=C.mode==='boss',m=MODES.find(x=>x.id===C.mode),place=C.place.replace(/^the /,'The '),head=`<div class="sc-stars"></div>`,title=`<div class="sc-title">${esc(m.title.toUpperCase())}</div>`;
+function cutOpen(){if(!fxOn()||!FX.ready||!C||C.leg!==0||C.phase!=='leg'||C.mode==='drill')return;   /* a drill is quick practice: no opening scene */const seen=ui.cut||(ui.cut={}),boss=C.mode==='boss',m=MODES.find(x=>x.id===C.mode),place=C.place.replace(/^the /,'The '),head=`<div class="sc-stars"></div>`,title=`<div class="sc-title">${esc(m.title.toUpperCase())}</div>`;
  if(seen[C.mode]){playScene(boss?'boss':'',head+sceneArt('chase',boss)+title,2000);fxType(`${place}. The chase is on!`,false);SND.p('go');return}
  seen[C.mode]=1;saveUI();
  playScene(boss?'boss':'',head+sceneArt('full',boss)+title+'<div class="sc-bang" aria-hidden="true">!</div>',7700);
@@ -682,6 +720,7 @@ const dailyState=()=>{const D=J.daily;return D.last===today()?'done':D.last===ye
 function modeShort(m){if(locked(m))return `🔒 Catch all 10 thieves first (${caughtN(J)}/${SUS.length})`;
  if(m.id==='daily'){const st=dailyState();return st==='done'?`✅ Solved today · 🔥 ${pl(J.daily.streak,'day')} in a row. New case tomorrow.`:st==='alive'?`Today's case is waiting · 🔥 ${pl(J.daily.streak,'day')} in a row`:m.short}
  if(m.id==='cold'){const n=weakKeys().length;return n?`3 stops built from the ${pl(n,'skill')} you missed`:'No misses yet: practices the skills you have used least'}
+ if(m.id==='drill')return `3 quick stops on one skill: ${SKN[drillType()]}`;
  return ui.easy?m.short.replace(/, \d+ hours( on the clock)?/,', no clock'):m.short}
 function sk(key,ok){const s=J.sk[key]||(J.sk[key]={r:0,w:0,m:0});if(ok){s.r++;s.m=Math.max(0,s.m-1)}else{s.w++;s.m=Math.min(6,s.m+2)}const c=C.rep[key]||(C.rep[key]={r:0,w:0});ok?c.r++:c.w++}
 function wkRoll(){const w=weekId();if(!J.wk||J.wk.id!==w)J.wk={id:w,c:0,d:0,q:0,f:0};return J.wk}
@@ -849,7 +888,7 @@ function buildCourses(){$('coursePick').innerHTML=COURSES.map(c=>`<button type="
 const hereEl=()=>C.leg>0?C.route[C.leg-1]:null;
 function barHTML(){const steps=C.L+1,cur=C.phase==='leg'?C.leg:C.L;
  return `<span class="chip">📁 ${C.phase==='leg'?`Stop ${C.leg+1} of ${C.L}`:'The arrest'} <span class="dots" aria-hidden="true">${Array.from({length:steps},(_,i)=>`<i class="${i<cur||C.phase==='won'?'done':i===cur?'now':''}"></i>`).join('')}</span></span>`+
-  (C.hours0==null?`<span class="chip">⏱ No clock ${C.mode==='cold'?'on cold cases':C.mode==='train'?'in training':'in ♿ Support'}</span>`:`<span class="chip clock ${C.hours<=8?'low':''}">⏱ <span id="hrs">${Math.max(0,C.hours)}</span> hours left</span>`)}
+  (C.hours0==null?`<span class="chip">⏱ No clock ${C.mode==='cold'?'on cold cases':C.mode==='drill'?'in a skill drill':C.mode==='train'?'in training':'in ♿ Support'}</span>`:`<span class="chip clock ${C.hours<=8?'low':''}">⏱ <span id="hrs">${Math.max(0,C.hours)}</span> hours left</span>`)}
 /* ---------- crime lab bench ---------- */
 const sampleHere=()=>C.phase==='leg'&&C.leg<C.samples&&!C.sampleUsed;
 const fitN=()=>SUS.filter(x=>C.tests.every(t=>t.ev.test(x))).length;
@@ -925,7 +964,7 @@ function drawLineup(){const l=$('lineup');l.innerHTML=SUS.map(s=>{const no=C.sus
  l.querySelectorAll('.sus').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=SUS.find(s=>s.id===b.dataset.s);SND.p('pick');drawLineup()})}
 function resetRow(){$('hintBox').className='hintbox';$('hintBox').innerHTML='';fb('','');$('nextBottom').classList.add('hidden');$('btnRow').classList.remove('hidden');$('newBtn').hidden=false;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=false);
  $('modeTitle').textContent=MODES.find(m=>m.id===state.mode).title}
-function newCase(){endScene();C=makeCase(state.mode,state.course);FX.h=C.hours0==null?null:C.hours;renderLeg();cutOpen()}
+function newCase(){endScene();drillUI();C=makeCase(state.mode,state.course);FX.h=C.hours0==null?null:C.hours;renderLeg();cutOpen()}
 
 /* ---------- playing ---------- */
 function spend(h){if(C.hours0==null)return false;C.hours-=h;drawBar();return C.hours<=0}
@@ -994,7 +1033,8 @@ function buildRef(){const R=[['Rows and columns','Periods = rows (the shell of t
  ['Ion charges','Group 1: 1+ · Group 2: 2+ · Al: 3+ · Group 15: 3− · Group 16: 2− · Group 17: 1−. Ions match a noble gas electron count.'],
  ['Families','Alkali metals: Group 1 (not H) · Alkaline earth metals: Group 2 · Halogens: Group 17 · Noble gases: Group 18'],
  ['Diatomic elements','H₂ N₂ O₂ F₂ Cl₂ Br₂ I₂'],
- ...(state.course==='1A'?[['Configurations','Period number, then the block: Groups 1–2 end in s¹ or s². Groups 13–18 end in p¹ to p⁶.'],['Atomic radius','Smaller going across a period (left → right). Larger going down a group.']]:[]),
+ ...(state.course==='1A'?[['Configurations','Period number, then the block: Groups 1–2 end in s¹ or s². Groups 13–18 end in p¹ to p⁶.'],['Atomic radius','Smaller going across a period (left → right). Larger going down a group.'],['Ionization energy','The energy to remove one electron. Lower going down a group. Generally higher going across a period.'],['Electronegativity','How strongly an atom pulls on shared electrons. Higher going across a period, lower going down a group. Noble gases are left out.']]:[]),
+ ['Isotope symbols','In ³⁵₁₇Cl the bottom number (17) is the atomic number: the protons. The top number (35) is the mass number: protons + neutrons.'],
  ['🧪 Flame test','Na⁺ yellow · K⁺ lilac (pale violet) · Ca²⁺ orange-red · no metal ion: no color'],
  ['🧪 Litmus','Acid: blue litmus → red. Base: red litmus → blue. Neutral: no change.'],
  ['🧪 Bulb test','Bright: strong electrolyte (soluble ionic compounds, strong acids and bases). Dim: weak acid or weak base. Dark: nonelectrolyte (sugar).'],
@@ -1006,6 +1046,7 @@ function nextFocus(){nextStep();goTop()}
 $('checkBtn').onclick=checkShow;$('hintBtn').onclick=hint;$('showBtn').onclick=()=>{if(!state.done){show();revealFb()}};$('newBtn').onclick=()=>{newCase();goTop()};$('nextBottom').onclick=nextFocus;
 {let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;{const lb=J.lb,pn=J.pn,wk=J.wk;J=jBlank();J.lb=lb;J.pn=pn;J.wk=wk;if(lb)lb.j=0}saveJ();   /* the week's tally and the class board entry stay: that work was done */$('resetBtn').textContent='Reset progress';renderJ();renderBook();if(locked({id:state.mode})){state.mode=MODES[0].id;newCase()}buildModes()}}
 if(!LB.teach&&!matchMedia('(max-width:1000px)').matches){$('journey').open=true}
+$('drillList').onclick=ev=>{const b=ev.target.closest('.dchip');if(!b)return;ui.drill=b.dataset.k;saveUI();$('drillRow').open=false;buildModes();newCase();goTop()};
 $('easyBtn').onclick=easyToggle;
 /* keyboard: Enter travels / arrests (or goes on once answered) */
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target.tagName;if(/^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A)$/.test(t)||e.target.isContentEditable)return;
@@ -1050,7 +1091,7 @@ const TOUR_STEPS=[
  ['#coursePick','Pick your class first.'],
  ['#easyBtn','♿ Support makes the text larger, turns the clock off in every case, and adds a 🔊 Read aloud button.'],
  ['#sndBtn','🔇 Sound is off until you tap it: once for sound effects, twice to add the chase music. Cases open with a short scene; tap a scene to skip it, or turn scenes off under More tips.'],
- ['#modes','Pick a case. Start with Detective Training: no clock, and every clue comes with a note. 📅 Daily Case is new every day. 🧊 Cold Cases bring back what you missed.'],
+ ['#modes','Pick a case. Start with Detective Training: no clock, and every clue comes with a note. 📅 Daily Case is new every day. 🧊 Cold Cases bring back what you missed. 🎯 Skill Drill lets you pick one skill from a list and practice only that.'],
  ['#labBox','🧪 The thief left a sample. Pick one test, watch it, then say what it means. You need the results for the arrest.'],
  ['#witnesses','Tap a witness to hear a clue about the next element. On the clock, each one costs 1 hour. After a wrong trip, a free 🔁 Second chance witness shows up at the next stop.'],
  ['#map','This periodic table is your map. Tap the one element that fits all the clues.'],

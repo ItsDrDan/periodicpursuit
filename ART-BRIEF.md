@@ -69,3 +69,55 @@ Head-and-shoulders portrait of The Catalyst as described above, filling the circ
 ## Status
 
 All 18 pictures were made on 2026-12-14 and are in `assets/` (v1.5). The hub logo is `games/assets/games/periodicpursuit.webp`. To replace one, save a new 256 x 256 WebP under the same file name.
+
+---
+
+# Set 2: scene art for the animations (not made yet)
+
+The game now has animated scenes: the thief sneaks out of a building at night, runs to the train, and the train pulls away; the train arrives at a station; the train escapes into a tunnel. Right now these are drawn in code. The pictures below replace the code drawings.
+
+Paste this section into ChatGPT **after the logo** (attach `logo.png` or say "same style as the Periodic Pursuit logo"). Make **one image per request**.
+
+## Rules for every Set 2 picture (these are different from Set 1)
+
+- **Not a badge.** No circle, no gold ring, no frame, no border.
+- **Side view only** (seen from the side, like a side-scrolling video game). Everything that moves faces **right**.
+- **No text, letters or numbers** anywhere. The game adds its own words.
+- Same soft cartoon style, colors and thick dark-navy outlines as the logo.
+- **Cut-outs** (pictures 19 to 25 and 29): one object only, **transparent background**, no ground, no shadow on the ground, nothing cropped off. The bottom of the feet or wheels must touch the bottom edge of the picture.
+- **Backgrounds** (pictures 26 to 28): wide picture, **16:10**, night time, with **no characters and no train** in it. Keep the **bottom third plain and dark** (the game's caption box covers it) and keep the **middle empty**, because the train and the raccoon are placed there.
+
+## Pictures 19–22: the running thief (cut-outs)
+
+A generic Free Radicals raccoon, side view, facing right: gray fur, black eye mask, striped tail, oversized white lab coat, a **plain tan sack** over its shoulder. It must **not** carry any of the ten suspects' items, so the scene does not give away who the thief is.
+
+19. **Run, pose A:** mid-stride, front leg reaching forward, back leg pushed back, tail streaming behind. File: `sc-thief-1.png`
+20. **Run, pose B:** the same raccoon, same size and same head height, legs crossing under the body (the other half of the stride). File: `sc-thief-2.png`
+21. **Tiptoe:** the same raccoon sneaking on its toes, shoulders hunched, looking back over its shoulder. File: `sc-thief-sneak.png`
+22. **The Catalyst running:** the tall silver-white raccoon in the deep purple coat, side view, running right, holding the glowing gold flask out in front. File: `sc-boss-run.png`
+
+## Pictures 23–25: the Electron Express, side view (cut-outs)
+
+23. **The engine:** the teal engine with coral-red trim, flat side view, facing right. Three wheels along the bottom, a cab with one window at the back (left), a smokestack near the front, a yellow headlamp, the small electron on its ring by the smokestack. **No smoke** (the game adds it). File: `sc-engine.png`
+24. **The passenger car:** a matching short car in warm yellow with a coral-red roof and stripe, flat side view, two wheels, **two large empty windows** (the game puts the raccoon's eyes in them). File: `sc-car.png`
+25. **One wheel:** a single train wheel, seen flat from the side, dark navy with gold spokes, perfectly round and centered in a square picture. File: `sc-wheel.png`
+
+## Pictures 26–28: backgrounds (wide, 16:10, no characters)
+
+26. **Night station:** a small train platform at night. On the far left, the side wall of a brick science building with one closed door and a small round alarm light above it (unlit). A platform of pale pastel square tiles runs the full width. One lamp post. A blank yellow station sign on a post at the far right (leave it blank). A dark city skyline with a few lit windows, stars and a full moon in the upper right. A single straight railway track runs along the front, the full width. File: `bg-station.png`
+27. **Open country at night:** rolling dark hills, a far city skyline with lit windows, stars and a moon. A single straight railway track across the front, the full width. The left and right edges must match so the picture can repeat side by side without a visible seam. File: `bg-chase.png`
+28. **The tunnel:** the same night country, with a hillside on the right and a round stone tunnel mouth in it, pitch black inside. The track runs from the left edge straight into the tunnel. File: `bg-tunnel.png`
+
+## Picture 29: the passport stamp (cut-out)
+
+29. A round rubber-stamp mark in dark green ink: a raccoon paw print inside a double ring, slightly uneven like a real ink stamp. No words. Transparent background. File: `stamp-paw.png`
+
+## Sizes
+
+- Cut-outs: about 1024 px on the long side, PNG with a transparent background.
+- Backgrounds: 1600 x 1000 px, PNG or JPG.
+- Pictures 19 and 20 must be the same size as each other, with the raccoon the same height in both, so the run does not jump.
+
+## Status
+
+Set 2 has not been made. When the 11 pictures are ready, put them in one zip and hand it to Claude; they are wired into `sceneArt`, `arriveArt`, `cutAway` and the Passport in `index.html`.
