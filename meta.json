@@ -1,12 +1,13 @@
 {
   "title": "Periodic Pursuit! — ItsDrDan",
   "author": "Dr. Dan (ItsDrDan)",
-  "course": "CHEM 3A and CHEM 1A",
+  "course": "CHEM 3A and CHEM 1A (one line for CHEM 3B)",
   "chapters": {
-    "CHEM 3A": "Chapter 2: Atomic Structure (periodic table, protons/neutrons/electrons, ions) and Chapter 4: Compounds and Chemical Bonds; lab tests from Chapter 10 (electrolytes) and Chapter 12 (acids and bases)",
-    "CHEM 1A": "Chapter 2: Atoms, Molecules, and Ions; Chapter 6: Electronic Structure and Periodic Properties; Chapter 4 (electrolytes, acids and bases)"
+    "CHEM 3A": "Chapter 2: Atomic Structure (periodic table, protons/neutrons/electrons, ions) and Chapter 4: Compounds and Chemical Bonds; lab tests from Chapter 10 (electrolytes) and Chapter 12 (acids and bases); More lines: Chapter 4 (ions and names), Chapter 6 (shapes, polarity, attractions), Chapter 10 (reaction types), Chapter 14 (nuclear decay)",
+    "CHEM 1A": "Chapter 2: Atoms, Molecules, and Ions; Chapter 6: Electronic Structure and Periodic Properties; Chapter 4 (electrolytes, acids and bases); More lines: ions and names, molecular shape and polarity, reaction types, quantum numbers and subshells",
+    "CHEM 3B": "Functional groups (Functional Group Pursuit only)"
   },
-  "description": "A detective chase across the periodic table (original design). A masked raccoon from the Free Radicals gang steals something from the chemistry department and rides the Electron Express from element to element. At each stop, three witnesses give clues about the next element (period, group or family, valence electrons and Lewis dots, protons, mass number and neutrons, atomic mass, ion charge, ionic formulas, noble-gas electron counts, metal/nonmetal/metalloid, state, diatomic; CHEM 1A adds configurations, unpaired electrons and atomic radius). The student taps the one element that fits all the clues on a periodic table map. Crime lab bench: the thief leaves a sample at each stop, and the student picks one test to run (add water, conductivity bulb, litmus, flame test, acid drop), watches it, and says what the result means. At the last stop the student names the thief from a lineup of 10 substances, and can run more tests for 2 hours each. Case Book: every thief caught is filed with its test results; catching all 10 opens the final case against the ringleader, The Catalyst. A case report after every case lists the skills missed, and Cold Cases builds new cases from them. The Daily Case is the same for everyone each day, with a day streak. The Detective's Log shows the week's tally, a proof-of-practice code and a skill report, and a class board shows the class top 10 by weekly XP with a team goal. Modes: Detective Training (no clock, a note on every clue), Case Files (4 stops, 36 hours), Chief's Challenge (5 stops, tougher clues) and The Ringleader (6 stops). Wrong picks explain which clue or test the element or substance fails. Hints, Show answer, XP, ranks and badges, tour, Present to class. Decay Chase (CHEM 3A Chapter 14): the loot is radioactive, and at each stop the student reads a nuclear equation with the product missing, taps the new element and picks its mass number (alpha, beta, positron emission, electron capture; real decays only). Decay-series cases add a shield test at each stop (paper, aluminum, lead in front of a Geiger counter) to work out what the sample gives off.",
+  "description": "A detective chase across the periodic table (original design). A masked raccoon from the Free Radicals gang steals something from the chemistry department and rides the Electron Express from element to element. At each stop, three witnesses give clues about the next element (period, group or family, valence electrons and Lewis dots, protons, mass number and neutrons, atomic mass, ion charge, ionic formulas, noble-gas electron counts, metal/nonmetal/metalloid, state, diatomic; CHEM 1A adds configurations, unpaired electrons and atomic radius). The student taps the one element that fits all the clues on a periodic table map. Crime lab bench: the thief leaves a sample at each stop, and the student picks one test to run (add water, conductivity bulb, litmus, flame test, acid drop), watches it, and says what the result means. At the last stop the student names the thief from a lineup of 10 substances, and can run more tests for 2 hours each. Case Book: every thief caught is filed with its test results; catching all 10 opens the final case against the ringleader, The Catalyst. A case report after every case lists the skills missed, and Cold Cases builds new cases from them. The Daily Case is the same for everyone each day, with a day streak. The Detective's Log shows the week's tally, a proof-of-practice code and a skill report, and a class board shows the class top 10 by weekly XP with a team goal. Modes: Detective Training (no clock, a note on every clue), Case Files (4 stops, 36 hours), Chief's Challenge (5 stops, tougher clues) and The Ringleader (6 stops). Wrong picks explain which clue or test the element or substance fails. Hints, Show answer, XP, ranks and badges, tour, Present to class. Decay Chase (CHEM 3A Chapter 14): the loot is radioactive, and at each stop the student reads a nuclear equation with the product missing, taps the new element and picks its mass number (alpha, beta, positron emission, electron capture; real decays only). Decay-series cases add a shield test at each stop (paper, aluminum, lead in front of a Geiger counter) to work out what the sample gives off. More lines (v1.11): the same chase on other maps, in a folded box under the mode list. Ion Pursuit (a board of ions: charges, balancing, name endings, names, Roman numerals), Molecule Pursuit (shape, bond angle, lone pairs, polar or nonpolar, strongest attraction), Reaction Pursuit (name the reaction type and pick the missing product), Quantum Address (CHEM 1A: subshells by n, l, ml, capacity and filling order) and Functional Group Pursuit (CHEM 3B: 17 functional groups). The crime lab tests are hands-on: the student drags the tool onto the sample (or taps it) to see the result.",
   "icon": "periodic",
   "tags": [
     "chemistry",
@@ -21,9 +22,18 @@
     "flame test",
     "litmus",
     "detective",
-    "mystery"
+    "mystery",
+    "CHEM 3B",
+    "polyatomic ions",
+    "naming",
+    "VSEPR",
+    "polarity",
+    "reaction types",
+    "quantum numbers",
+    "functional groups",
+    "nuclear decay"
   ],
-  "version": "1.10",
+  "version": "1.11",
   "status": "working",
   "provides": [
     {
@@ -95,6 +105,21 @@
       "what": "Nuclear decay question maker: the three natural decay series (main branches) and 24 light isotopes, with a reason for each wrong element and each wrong mass number",
       "where": "index.html (DSERIES, DLIGHT, DMODE, dClue, dMassWhy, decayPlan, nucH; small shield test: shieldArt, shieldHTML, drawShield)",
       "use": "Copy for any 'what does this nucleus become' question. dClue(A, Z, kind) returns the product, the equation with a blank, the worked answer and miss(element) reasons. For the full decay lab and equation boxes use the nuclear repo instead."
+    },
+    {
+      "what": "Board chase engine: turn any set of tiles (ions, molecules, subshells, functional groups) into a three-witness chase where exactly one tile fits all the clues, with a reason for every wrong tile",
+      "where": "index.html (BOARDS, BC, boardPick, boardCase, caseShell, boardHTML; data: ION_ITEMS + ionClues, MOL_ITEMS + molClues, Q_ITEMS + qClues, FG_ITEMS + fgClues)",
+      "use": "Add a board to BOARDS with items, a clues(a, pool) function that returns BC(type, cat, desc, test, ok, miss, tip) objects, and a mode with board: id. audit() checks every clue."
+    },
+    {
+      "what": "Reaction type + missing product question set: 19 balanced equations in five types, each with three wrong products and the reason each is wrong; rxBalanced() checks a written equation",
+      "where": "index.html (RXT, RXNS, rxCase, checkRx, drawP, rxBalanced)",
+      "use": "Copy RXNS for type or product questions; rxBalanced(\"2 H₂ + O₂ → 2 H₂O\") returns true or false (unicode subscripts, one level of parentheses)."
+    },
+    {
+      "what": "Small hands-on test benches: drag (or tap) a wash bottle, conductivity probe, litmus strips, flame-test wire loop or acid dropper onto the sample, then the result plays in the same picture; a real button gives the keyboard path",
+      "where": "index.html (DO, BVB, benchSVG(cat, substance, {pre, wide}), stageHTML, benchWire, benchDone; CSS .bwrap, .bhot, .mv)",
+      "use": "Copy benchSVG + benchWire + benchDone and the DO table. Each test needs the tool in a <g class=\"mv\">, a waiting offset, a drop zone and a button label."
     }
   ]
 }
