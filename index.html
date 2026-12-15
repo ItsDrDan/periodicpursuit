@@ -1219,7 +1219,7 @@ function benchWire(){const st=C.stage,w=$('benchWrap'),h=$('benchHot'),go=$('ben
   home();const sy=$('benchSay');if(sy)sy.textContent=D.miss};
  h.onpointercancel=()=>{if(d){d=null;h.classList.remove('dragging');home()}};
  h.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});h.oncontextmenu=e=>e.preventDefault()}
-function trackLab(ok){try{if(!window.ddTrack)return;const m=MODES.find(x=>x.id===state.mode);window.ddTrack({game:GAME_ID,course:state.course,mode:m.title,topic:SKN['lab:'+C.stage.eff]||'Lab tests',correct:!!ok,slip:ok?'':'other',sec:Math.round((Date.now()-C.stage.t0)/1000)})}catch(e){}}
+function trackLab(ok){try{if(!window.ddTrack)return;const m=MODES.find(x=>x.id===state.mode);window.ddTrack({game:GAME_ID,course:state.course,mode:m.title,topic:SKN['lab:'+C.stage.eff]||'Lab tests',correct:!!ok,slip:ok?'':'other',sec:Math.round((Date.now()-C.stage.t0)/1000),item:'pp.lab.'+C.stage.eff,pick:ok?0:1,key:0,ver:'out1'})}catch(e){}}
 function runTest(cat){if(state.done||(C.stage&&C.stage.pending)||C.ran.includes(cat))return;
  if(C.phase==='warrant'){if(spend(COST.test))return lose()}else if(sampleHere())C.sampleUsed=true;else return;
  const c=C.culprit,noSol=!c.sol&&cat!=='flame'&&cat!=='fizz',eff=noSol?'sol':cat;   /* bulb and litmus need a solution */
