@@ -261,6 +261,27 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
 @media(max-width:700px){.app{padding:10px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:64px;flex-basis:64px}.stats{width:100%}.stat{flex:1}
  .btnrow{grid-template-columns:1fr 1fr}.btnrow #checkBtn{grid-column:1/-1}.toprow h2{font-size:23px}.prompt{font-size:18px}
  #practice{padding:14px 10px}.stage{grid-template-columns:104px 1fr}.tbtn{font-size:11.5px}.wits{grid-template-columns:1fr}.wit{min-height:52px}.lineup{gap:6px}.sus{grid-template-columns:38px 1fr;column-gap:6px;padding:7px 8px}.sus .mug .mugimg{width:38px;height:38px}.map{gap:2px;grid-template-columns:13px repeat(2,minmax(0,1fr)) 6px repeat(6,minmax(0,1fr))}.el .s{font-size:16px}}
+/* ---------- v1.14 laptop layout (1180 px and wider). Phones and tablets keep the layout above. ---------- */
+.nextb{margin:8px 0 0}.allb>summary{cursor:pointer;font-weight:800;font-size:14.5px;padding:11px 0;color:#2f5f8a}.allb>summary span{font-weight:700;color:#5c6a75}
+@media(min-width:1180px){
+.app{max-width:1400px}
+.main{grid-template-areas:"card ref" "card book" "card pass" "card log" "card board" "card jour" "card vid" "card .";grid-template-rows:repeat(7,auto) 1fr}
+.app>.hero{padding:12px 24px}.app>.hero>div:first-child{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}.app>.hero>div:first-child>*{grid-column:1;justify-self:start}.app>.hero #coursePick{grid-column:2;grid-row:1/4;margin:0}.app>.hero h1{font-size:40px;margin:4px 0 2px}
+#modes{grid-template-columns:repeat(var(--cols,7),minmax(0,250px));column-gap:10px;row-gap:6px;margin:8px 0 4px}
+#modes>.dd-group{grid-row:1;grid-column:span var(--n,1);margin:6px 0 0}
+#modes>.mode{grid-row:2;grid-template-columns:36px 1fr;column-gap:8px;padding:8px 10px;align-items:start}
+#modes>.mode b{font-size:15.5px}#modes>.mode .ic{width:36px;height:36px;font-size:19px}#modes>.mode .icpic{width:36px;height:36px}
+#modes>.lines{grid-row:3;grid-column:1/-1;margin-top:0}
+#modes>.lines:not([open]){grid-row:2;grid-column:auto;display:grid;align-items:center}
+#modes>.lines:not([open])>summary{flex-wrap:wrap;row-gap:0;padding:6px 0}
+.desk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:18px;align-items:start}
+.desk.rx,.desk.strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.deskL{grid-column:1;grid-row:2/6;min-width:0}.deskR{display:contents}.deskR>*{grid-column:2;min-width:0}.deskR>.prompt{grid-column:1/-1;grid-row:1;margin:10px 0 2px}.deskR>.saybtn{grid-column:2;grid-row:1;justify-self:end;align-self:center;z-index:1}.deskR>#labBox{grid-row:2}.deskR>.wits{grid-row:3}.deskR>#shieldBox{grid-row:4}.desk.strip>.deskR>.wits,.desk.rx>.deskR>.wits{grid-column:1;grid-row:2}.desk.strip>.deskL,.desk.rx>.deskL{grid-row:3/6}.desk.strip>.deskR>#shieldBox{grid-row:3/6;margin-top:0}
+.deskR .wits{grid-template-columns:1fr}.deskR .wit{min-height:56px}#btnRow{grid-template-columns:1.6fr 1fr 1fr}#btnRow>#checkBtn{grid-column:auto}
+.deskL .map{max-width:none}.deskL .map:not(.board) .el{min-height:58px}.deskL .map:not(.board) .el .s{font-size:21px}.deskL .map:not(.board) .el .z{font-size:11px}.deskL .map:not(.board) .el .m{font-size:10.5px}
+.deskL>.prompt:first-child,.deskL>.tip:first-child{margin-top:10px}
+.scene{max-width:720px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <!-- shared brand sheet: colors, fonts and the button + directions standard. Loaded AFTER this page's own <style>. -->
@@ -314,7 +335,7 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
 <details class="card side" id="journey"><summary>🧭 Chemistry Journey <span class="badge" id="jChip" style="margin-left:auto;margin-right:6px">Level 1</span></summary><div class="body">
  <div class="xprow"><span id="lvl">Level 1</span><div class="track"><div class="fill" id="xpFill"></div></div><span id="xpTxt">0 / 100 XP</span></div>
  <p class="tip" id="rankLine"></p>
- <div class="badges" id="badges"></div><button class="btn" id="resetBtn" style="margin-top:10px;font-size:14px;min-height:40px;background:#fff;border:2px solid #d5dce2">Reset progress</button></div></details>
+ <p class="tip nextb" id="nextBadge"></p><details class="allb" id="allBadges"><summary>🏅 All badges <span id="badgeCount"></span></summary><div class="badges" id="badges"></div><button class="btn" id="resetBtn" style="margin-top:10px;font-size:14px;min-height:40px;background:#fff;border:2px solid #d5dce2">Reset progress</button></details></div></details>
 <details class="card side" id="videoPanel"><summary>🎥 Learn with Dr. Dan</summary><div class="body"><div class="vidcard" id="vidCard"></div><div class="vwrap"><iframe id="player" title="Dr. Dan video" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></details>
 </div></div>
 <script>
@@ -1177,7 +1198,7 @@ function renderBook(){const n=caughtN(J);$('bookChip').textContent=`${n} / ${SUS
 function saveJ(){lbTick();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}}
 function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textContent=`Level ${l} • ${J.xp} XP`;$('lvl').textContent='Level '+l;$('xpFill').style.width=i+'%';$('xpTxt').textContent=i+' / 100 XP';
  $('rankLine').innerHTML=`Rank: <b>${rankOf(J.cases)}</b> · Cases closed: <b>${J.cases}</b>`;
- $('badges').innerHTML=BADGES.map(([id,t,d])=>`<div class="bdg ${J.badges[id]?'got':''}"><b>${id==='book'||id==='boss'?pic('badge-'+id)+t.slice(t.indexOf(' ')):t}</b>${d}</div>`).join('');renderLog();renderPass()}
+ $('badges').innerHTML=BADGES.map(([id,t,d])=>`<div class="bdg ${J.badges[id]?'got':''}"><b>${id==='book'||id==='boss'?pic('badge-'+id)+t.slice(t.indexOf(' ')):t}</b>${d}</div>`).join('');{const nx=BADGES.find(b=>!J.badges[b[0]]),got=BADGES.filter(b=>J.badges[b[0]]).length;$('nextBadge').innerHTML=nx?`Next badge: <b>${nx[1]}</b>. ${nx[2]}`:'You earned every badge!';$('badgeCount').textContent=`(${got} of ${BADGES.length})`}renderLog();renderPass()}
 function award(assisted,bonus){const before=Math.floor(J.xp/100);if(assisted)J.xp+=2;else{J.xp+=10+Math.min(state.streak,5)*2+(bonus||0);J.correct++;J.best=Math.max(J.best,state.streak);J.modes[state.mode]=(J.modes[state.mode]||0)+1}
  badgeCheck();if(Math.floor(J.xp/100)>before)toast('Level up!');saveJ();renderJ()}
 /* ---------- class board ----------
@@ -1324,8 +1345,8 @@ function ddLog(ok,slip){try{const q=state.q;if(!q||q.ddLogged)return;q.ddLogged=
  window.ddTrack({game:GAME_ID,course:state.course,mode:m?m.title:state.mode,topic:q.topic,correct:!!ok,slip:ok?'':(slip||'other'),sec:Math.round((Date.now()-(state.t0||Date.now()))/1000),
   item:q.item||(q.topic==='Substance tests'?'pp.substance':'pp.clue'),pick:ok?0:1,key:0,ver:'out1'})}catch(e){}}   /* item = the kind of clue (every clue is made fresh), so the Professor Hub can list the clue types missed most */
 function buildModes(){const fresh=!J.xp&&!J.correct;$('modes').innerHTML=GROUPS.map(g=>[g,MODES.filter(m=>m.group===g&&modeOK(m,state.course))]).filter(([,ms])=>ms.length).map(([g,ms],gi,all)=>{const fold=g==='More lines'&&all.length>1,cards=ms.map(m=>`<button type="button" class="mode ${m.id===state.mode?'on':''}${locked(m)?' locked':''}" aria-pressed="${m.id===state.mode}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic${MODE_ART[m.id]?' art':''}">${MODE_ART[m.id]?pic(MODE_ART[m.id],'icpic'):m.icon}</span><b>${m.title}${fresh&&m===MODES[0]?'<span class="dd-start">Start here</span>':''}</b><small>${modeShort(m)}</small></button>`).join('');
-  return fold?`<details class="lines" id="linesBox"${ui.lines||ms.some(m=>m.id===state.mode)?' open':''}><summary>🚉 More lines <small>${ms.map(m=>m.icon).join(' ')}</small></summary><div class="modes">${cards}</div></details>`:`<h3 class="dd-group"><i>${gi+1}</i>${g==='More lines'?'Practice':g}</h3>`+cards}).join('');
- {const lb=$('linesBox');if(lb)lb.addEventListener('toggle',()=>{ui.lines=lb.open;saveUI()})}
+  return fold?`<details class="lines" id="linesBox"${ui.lines||ms.some(m=>m.id===state.mode)?' open':''}><summary>🚉 More lines <small>${ms.map(m=>m.icon).join(' ')}</small></summary><div class="modes">${cards}</div></details>`:`<h3 class="dd-group" style="--n:${ms.length}"><i>${gi+1}</i>${g==='More lines'?'Practice':g}</h3>`+cards}).join('');
+ {const lb=$('linesBox'),nc=$('modes').querySelectorAll(':scope>.mode').length,cols=()=>$('modes').style.setProperty('--cols',nc+(lb&&!lb.open?1:0));cols();if(lb)lb.addEventListener('toggle',()=>{ui.lines=lb.open;saveUI();cols()})}
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{if(b.classList.contains('locked')){toast('Catch all 10 Free Radicals first. Your Case Book shows who is left.');return}state.mode=b.dataset.m;ui.mode=state.mode;saveUI();buildModes();newCase();goTop()})}
 /* Scrolling: only through ddView (embed.js), never scrollIntoView */
 function goTop(){if(window.ddView){ddView.toQuestion($('practice'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion($('practice'),{behavior:'auto'}),250)}}
@@ -1424,16 +1445,16 @@ function renderLeg(){const leg=C.legs[C.leg],here=hereEl();hush();state.q={topic
  const where=here?`<b class="where">📍 ${stnOf(here)}</b><br>You picked up the trail. The thief already left on the Electron Express.`:
   `<b class="where">📍 Crime scene: ${C.place}</b><br>${C.mode==='boss'?`<b>The Catalyst</b>, ringleader of the Free Radicals, stole ${C.item}! A catalyst is never used up, and this one has never been caught. It carries one crew member's substance as a disguise.`:`A masked raccoon from the <b>Free Radicals</b> crew stole ${C.item}! The thief jumped on the Electron Express${C.board?'.':', which stops at every element.'}`}${C.mode==='daily'?`<br><b>📅 Daily Case for ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}.</b> Everyone gets this same case today.${J.daily.last===today()?' You already solved it, so this replay is just for practice.':''}`:C.mode==='cold'?'<br><b>🧊 Cold case.</b> These clues come from the skills you missed before. No clock.':C.decay?'<br><b>☢️ Decay Chase.</b> The loot is radioactive. Each time the sample decays it becomes a new element, and the thief has to get off at that element\'s station.':C.board?'<br>'+BOARDS[C.board].blurb+(C.train?'<br><b>🎓 Training run.</b> Your first case on this line has no clock, and every clue comes with a 📝 note.':''):''}`;
  const again=againT?`<div class="brief againb"><b>🔁 Second chance.</b> You missed a clue on <b>${SKN[againT]}</b> at the last stop. ${C.decay||C.rx?`${C.rx?'This stop has another reaction to classify.':'This stop is the same kind of decay.'} ${C.hours0!=null?`Travel right on the first try to win back ${COST.wrong} hours.`:'Travel right on the first try to clear the miss.'}`:`The witness marked 🔁 has a new clue on that skill, and it is free to ask. ${C.hours0!=null?`Use it and travel right on the first try to win back ${COST.wrong} hours.`:'Use it and travel right on the first try to clear the miss.'}`}</div>`:'';
- $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief">${where}</div>${again}<div class="lab" id="labBox"></div>
-  <p class="prompt">${C.rx?'Read the lab note. What kind of reaction is it?':C.decay?'Read the detector. What did the sample turn into?':'Ask the witnesses. Where did the thief go next?'}</p><div class="wits" id="witnesses"></div>${C.strip?'<div class="lab shield" id="shieldBox"></div>':''}
+ $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief">${where}</div>${again}<div class="desk${C.rx?' rx':''}${C.strip?' strip':''}"><div class="deskR"><div class="lab" id="labBox"></div>
+  <p class="prompt">${C.rx?'Read the lab note. What kind of reaction is it?':C.decay?'Read the detector. What did the sample turn into?':'Ask the witnesses. Where did the thief go next?'}</p><div class="wits" id="witnesses"></div>${C.strip?'<div class="lab shield" id="shieldBox"></div>':''}</div><div class="deskL">
   <p class="tip">${C.decay?(C.strip?'Tap the new element. These are the heavy elements, atomic numbers 81 to 92, in order.':'Tap the new element on the map.'):C.rx?'Tap the reaction type that matches the lab note.'+(here?' It can be the same type as this stop.':''):C.board?`Tap the ${BOARDS[C.board].one} that fits <b>all</b> the clues.`:'Tap the element that fits <b>all</b> the clues.'}</p><div class="map" id="map" role="group" aria-label="${C.board?BOARDS[C.board].aria+' Tap a tile to choose it.':(C.strip?'Heavy elements, atomic numbers 81 to 92.':'Periodic table map.')+' Tap an element to choose it.'}"></div>
   <div class="legend${C.board?' bl':''}">${C.board&&BOARDS[C.board].legend?`<span class="bk">${BOARDS[C.board].legend}</span>`:''}<span><i style="background:#eaf3fc"></i>metal</span>${C.strip?'':'<span><i style="background:#e6f5e6"></i>metalloid</span>'}<span><i style="background:#fff6da"></i>nonmetal</span><span>${C.strip?'Each box: atomic number, symbol':'Each box: atomic number, symbol, atomic mass'}</span>${!C.strip&&C.pool.some(e=>e.period>=4)?'<span>⋯ transition metals (not in this chase)</span>':''}</div>
-  ${C.decay?'<p class="tip">Then pick the mass number of the new nucleus.</p><div class="achips" id="aChips" role="group" aria-label="Mass number of the new nucleus"></div>':''}${C.rx?'<p class="tip">Then pick the missing product: the <b>?</b> in the lab note.</p><div class="achips" id="pChips" role="group" aria-label="Missing product"></div><div class="lab s2box hidden" id="s2Box"></div>':''}<p class="pickline" id="pickLine" aria-live="polite">Selected: none yet</p>`;
+  ${C.decay?'<p class="tip">Then pick the mass number of the new nucleus.</p><div class="achips" id="aChips" role="group" aria-label="Mass number of the new nucleus"></div>':''}${C.rx?'<p class="tip">Then pick the missing product: the <b>?</b> in the lab note.</p><div class="achips" id="pChips" role="group" aria-label="Missing product"></div><div class="lab s2box hidden" id="s2Box"></div>':''}<p class="pickline" id="pickLine" aria-live="polite">Selected: none yet</p></div></div>`;
  drawLab();drawWits();drawMap();resetRow();video();stats();sayAdd()}
 function renderWarrant(){hush();state.q={topic:'Substance tests',item:'pp.warrant',video:(C.tests.map(t=>t.ev).find(x=>x.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();C.sel=null;C.susTried=[];C.stage=null;const here=hereEl();
  $('checkBtn').textContent='🚨 Make the arrest';$('nextBottom').textContent='New case →';
- $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief"><b class="where">📍 ${stnOf(here)}</b><br>The trail ends here. ${C.mode==='boss'?'The Catalyst is hiding in the station lab, disguised as one of the crew. Which substance matches your lab tests?':'The thief is hiding in the station lab! Every Free Radical carries one signature substance. Which one matches your lab tests?'}</div><div class="lab" id="labBox"></div>
-  <p class="prompt">${C.mode==='boss'?'Who is The Catalyst disguised as?':'Who is the thief?'}</p><div class="lineup" id="lineup"></div>`;
+ $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief"><b class="where">📍 ${stnOf(here)}</b><br>The trail ends here. ${C.mode==='boss'?'The Catalyst is hiding in the station lab, disguised as one of the crew. Which substance matches your lab tests?':'The thief is hiding in the station lab! Every Free Radical carries one signature substance. Which one matches your lab tests?'}</div><div class="desk"><div class="deskR"><div class="lab" id="labBox"></div></div><div class="deskL">
+  <p class="prompt">${C.mode==='boss'?'Who is The Catalyst disguised as?':'Who is the thief?'}</p><div class="lineup" id="lineup"></div></div></div>`;
  drawLab();drawLineup();resetRow();video();stats();sayAdd()}
 function drawLineup(){const l=$('lineup');l.innerHTML=SUS.map(s=>{const no=C.susTried.includes(s);return `<button type="button" class="sus${C.sel===s?' sel':''}${no?' wrong':''}${state.done&&s===C.culprit?' right':''}" data-s="${s.id}" aria-pressed="${C.sel===s}" ${no||state.done?'disabled':''}><span class="mug" aria-hidden="true">${mug(s)}</span><b>${s.who}</b><span class="f">${s.f} <small>${s.what}</small></span></button>`}).join('');
  l.querySelectorAll('.sus').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=SUS.find(s=>s.id===b.dataset.s);SND.p('pick');drawLineup()})}
@@ -1541,7 +1562,7 @@ function revealFb(){if(!window.ddView||!$('fb').innerHTML)return;const nb=$('nex
 function nextFocus(){nextStep();goTop()}
 $('checkBtn').onclick=checkShow;$('hintBtn').onclick=hint;$('showBtn').onclick=()=>{if(!state.done){show();revealFb()}};$('newBtn').onclick=()=>{newCase();goTop()};$('nextBottom').onclick=nextFocus;
 {let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;{const lb=J.lb,pn=J.pn,wk=J.wk;J=jBlank();J.lb=lb;J.pn=pn;J.wk=wk;if(lb)lb.j=0}saveJ();   /* the week's tally and the class board entry stay: that work was done */$('resetBtn').textContent='Reset progress';renderJ();renderBook();if(locked({id:state.mode})){state.mode=MODES[0].id;newCase()}buildModes()}}
-if(!LB.teach&&!matchMedia('(max-width:1000px)').matches){$('journey').open=true}
+if(!LB.teach&&!matchMedia('(max-width:1000px)').matches){$('journey').open=true}$('allBadges').open=!matchMedia('(min-width:1180px)').matches;
 $('drillList').onclick=ev=>{const b=ev.target.closest('.dchip');if(!b)return;ui.drill=b.dataset.k;saveUI();$('drillRow').open=false;buildModes();newCase();goTop()};
 $('easyBtn').onclick=easyToggle;
 /* top row: How to play and Settings open as panels (same design as Mole-ky Way! and Trail Mixture!) */
@@ -1626,7 +1647,7 @@ const TOUR_STEPS=[
  ['#passPanel','🛂 Your Passport: every element you track the thief to gets a stamp. Fill a whole row or column to finish a set.'],
  ['#logPanel','📋 Your week: cases closed, a code to send your instructor, and a skill report that shows what to practice.'],
  ['#boardPanel','🏆 Join your class board with a class code and a nickname to see the top 10 this week.'],
- ['#journey','Your XP, rank and badges. Close cases to get promoted.']];
+ ['#journey','Your XP, rank and next badge. Close cases to get promoted. Open 🏅 All badges to see every badge.']];
 if(window.ddTour)ddTour.init({id:'periodicpursuit',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!J.correct});
 /* 📺 Present to class (present.js, hidden teacher switch): add ?present to the link or press Shift+P */
 function cgpMake(n){const out=[],seen=new Set();
