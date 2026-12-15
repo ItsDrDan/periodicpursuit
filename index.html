@@ -150,7 +150,12 @@ details.lines{grid-column:1/-1;border:2px dashed #c3cbe0;border-radius:16px;padd
 .why,.fb ul.why{list-style:none;margin:6px 0 0;padding:0}.why li{margin:4px 0;padding:5px 9px;border-radius:9px;font-weight:600}.why li.n{background:#fde9e5}.why li.y{background:#eaf6ec}
 body.big .prompt{font-size:23px;line-height:1.4}body.big .brief,body.big .wit,body.big .sus,body.big .lab,body.big .stage .obs{font-size:17.5px;line-height:1.5}body.big .fb,body.big .hintbox{font-size:18px;line-height:1.6}body.big .tip,body.big .wit .note{font-size:15.5px}body.big .pickline{font-size:18px}
 .saybtn{font:inherit;font-size:15px;font-weight:800;min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid #b9c6e8;background:#f2f5ff;color:inherit;cursor:pointer;margin:10px 0 0}
-#easyBtn[aria-pressed="true"]{background:#e8f6ea;border-color:#8cc797}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}.topbar button{min-height:44px}.topbar [aria-expanded=true]{background:#e9ecff;border-color:#9aa5e8}
+@media(max-width:700px){.topbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.topbar #tourSlot{display:flex}.topbar #tourSlot>*{flex:1;margin:0}.topbar button{padding-left:6px;padding-right:6px;font-size:14.5px;white-space:nowrap}}
+.panel{margin-top:10px}.panel[hidden]{display:none}.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.phead h2{margin:0;font-size:21px;font-weight:900}.phead button{min-height:44px}
+.panel .tips{margin:10px 0 0;padding-left:20px}.panel .tips li{margin:5px 0;line-height:1.4}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #e8e6dc}.srow b{display:block;font-weight:800}.srow small{display:block;color:#5b6470;font-size:13.5px;line-height:1.35;margin-top:2px}
+.sw{flex:0 0 auto;min-width:88px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #cfd3e6;background:#eef0f7;color:#4a5170;font:inherit;font-weight:800;cursor:pointer}.sw[aria-pressed=true]{background:#e3f5e7;border-color:#6fb07f;color:#1f6b35}
 .tch h5{margin:12px 0 4px;font-size:14px}.tch table{width:100%;border-collapse:collapse;font-size:13.5px;font-weight:700}.tch th,.tch td{text-align:right;padding:5px 6px;border-bottom:1px solid #e3e8ec}.tch th:first-child,.tch td:first-child{text-align:left}.tch .tgrid{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14.5px;font-weight:700}.tch .tgrid span:nth-child(even){text-align:right}.tch a{font-weight:800;overflow-wrap:anywhere}.tch code{display:block;background:#f3f6f8;border-radius:8px;padding:6px 8px;font-size:12.5px;overflow-wrap:anywhere;margin:2px 0 6px}
 .rep{background:#fff;border:2px solid #cfe0ee;border-radius:12px;padding:8px 12px;margin-top:10px;font-size:14.5px}.rep ul{margin:4px 0;padding-left:4px;list-style:none}.rep small{display:block}
 .skh{font-size:15px;margin:14px 0 6px}.skrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:13.5px;font-weight:700;padding:5px 0;border-top:1px solid #ece5d6}.skrow .n{font-variant-numeric:tabular-nums}.skrow .skb{grid-column:1/-1;height:7px;background:#ece5d6;border-radius:99px;overflow:hidden}.skrow .skb i{display:block;height:100%;background:#7cc49a;border-radius:99px}.skrow.weak .skb i{background:#e7a35c}
@@ -271,8 +276,8 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
 </div>
 <div class="logo" aria-hidden="true"><img src="assets/logo.webp" srcset="assets/logo-512.webp 2x" width="96" height="96" alt=""></div>
 </section>
-<ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Ask the witnesses</span></li><li><i>2</i><span id="step2">Tap the element, then <b>Travel</b></span></li><li><i>3</i><span>Run lab tests, then <b>arrest</b></span></li></ol>
-<div class="dd-help"><span id="tourSlot"></span><button type="button" class="dd-btn-quiet" id="easyBtn" aria-pressed="false">♿ Support</button><button type="button" class="dd-btn-quiet" id="sndBtn" aria-pressed="false">🔇 Sound</button><details class="dd-tips"><summary>More tips</summary><ul>
+<div class="topbar"><span id="tourSlot"></span><button type="button" class="dd-btn-quiet" id="howBtn" aria-expanded="false" aria-controls="howPanel">❓ How to play</button><button type="button" class="dd-btn-quiet" id="setBtn" aria-expanded="false" aria-controls="setPanel">⚙️ Settings</button></div>
+<section class="card panel" id="howPanel" hidden aria-label="How to play"><div class="phead"><h2>❓ How to play</h2><button type="button" class="dd-btn-quiet" data-close>✕ Close</button></div><ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Ask the witnesses</span></li><li><i>2</i><span id="step2">Tap the element, then <b>Travel</b></span></li><li><i>3</i><span>Run lab tests, then <b>arrest</b></span></li></ol><ul class="tips">
  <li>New here? Start with <b>Detective Training</b>: no clock, and every clue comes with a note.</li>
  <li>Each witness costs 1 hour. A trip costs 3. A wrong trip costs 4.</li>
  <li><b>💡 Hint</b> explains the clues you have heard. <b>👀 Show answer</b> earns no point.</li>
@@ -283,10 +288,11 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
  <li>Every element you track the thief to (without 👀 Show answer) gets a stamp in your 🛂 Passport.</li>
  <li>📅 The Daily Case is the same for everyone and new each day. 🧊 Cold Cases bring back the skills you missed.</li>
  <li>📋 The Detective's Log has your week, a code to send your instructor, and your skill report.</li>
- <li>♿ <b>Support</b> makes the text larger, turns the clock off and adds a Read aloud button.</li>
+ <li>♿ <b>Support mode</b> (in ⚙️ Settings) makes the text larger, turns the clock off and adds a Read aloud button.</li>
  <li>🔁 After a wrong trip, one witness at the next stop has a free clue on the skill you missed. Use it right to win back 4 hours.</li>
- <li>🎬 Each case opens with a short scene, and the Electron Express rolls across the map when you travel. Tap a scene to skip it. <button type="button" class="linkbtn" id="fxBtn" aria-pressed="true">🎬 Scenes: on</button></li>
- <li>🔇 <b>Sound</b> is off until you turn it on. Tap it once for sound effects, twice to add the chase music.</li></ul></details></div>
+ <li>🎬 Each case opens with a short scene, and the Electron Express rolls across the map when you travel. Tap a scene to skip it. You can turn them off in ⚙️ Settings.</li>
+ <li>🔇 <b>Sound</b> is off until you turn it on in ⚙️ Settings: one tap for sound effects, two to add the chase music.</li></ul></section>
+<section class="card panel" id="setPanel" hidden aria-label="Settings"><div class="phead"><h2>⚙️ Settings</h2><button type="button" class="dd-btn-quiet" data-close>✕ Close</button></div><div class="srow"><div><b>♿ Support mode</b><small>Larger text, no clock in any case, and a Read aloud button.</small></div><button type="button" class="sw" id="easyBtn" aria-pressed="false">Off</button></div><div class="srow"><div><b>🔊 Sound and music</b><small>Tap once for sound effects, twice to add the chase music.</small></div><button type="button" class="sw" id="sndBtn" aria-pressed="false">Off</button></div><div class="srow"><div><b>🎬 Scenes and travel animations</b><small>The short scene that opens each case and the train across the map.</small></div><button type="button" class="sw" id="fxBtn" aria-pressed="true">On</button></div></section>
 <nav class="modes" id="modes" aria-label="Choose a mode"></nav>
 <div class="main">
 <section class="card" id="practice">
@@ -988,7 +994,7 @@ let ui={};try{ui=JSON.parse(localStorage.getItem(GAME_KEY+'-ui')||'{}')}catch(e)
    Off when: 🎬 Scenes is turned off, ♿ Support is on, the device asks for reduced motion, or Present to class is running. */
 const FX={t:0,ty:0,timers:[],done:null,busy:0,ready:false,h:null};
 const fxOn=()=>ui.fx!==false&&!ui.easy&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]present\b/.test(location.search)&&!document.querySelector('.cgp-stage,.cgp-on');
-function fxApply(){document.body.classList.toggle('fx',fxOn());const b=$('fxBtn');if(b){b.textContent=ui.fx===false?'🎬 Scenes: off':'🎬 Scenes: on';b.setAttribute('aria-pressed',ui.fx!==false)}}
+function fxApply(){document.body.classList.toggle('fx',fxOn());const b=$('fxBtn');if(b){b.textContent=ui.fx===false?'Off':'On';b.setAttribute('aria-pressed',ui.fx!==false);b.setAttribute('aria-label','Scenes and travel animations: '+(ui.fx===false?'off':'on'))}}
 const fxAt=(ms,fn)=>FX.timers.push(setTimeout(fn,ms));
 function fxType(text,snd){clearInterval(FX.ty);const c=$('scCap');if(!c)return;let i=0;c.textContent='';FX.ty=setInterval(()=>{i+=2;c.textContent=text.slice(0,i);if(snd!==false&&i%6===0)SND.p('type');if(i>=text.length)clearInterval(FX.ty)},34)}
 function endScene(){clearTimeout(FX.t);FX.timers.forEach(clearTimeout);FX.timers=[];clearInterval(FX.ty);const s=$('scene');if(!s||s.classList.contains('hidden'))return;
@@ -1111,7 +1117,7 @@ const SND={ctx:null,gain:null,mus:0,step:0,next:0,
   const hz=n=>440*Math.pow(2,(n-69)/12),dt=.14;this.next=c.currentTime+.1;
   this.mus=setInterval(()=>{if(!this.musicOn()){clearInterval(this.mus);this.mus=0;return}
    while(this.next<c.currentTime+.3){const i=this.step%32,l=this.LEAD[i],b=this.BASS[i],at=this.next-c.currentTime;if(l)this.tone(hz(l),dt*.9,'square',.035,at);if(b)this.tone(hz(b),dt*.8,'triangle',.07,at);if(i%4===2)this.noise(.03,.025,at,4000);this.step++;this.next+=dt}},90)}};
-function sndApply(){const b=$('sndBtn');if(!b)return;const v=ui.snd||0;b.textContent=v===2?'🎵 Sound + music':v===1?'🔊 Sound on':'🔇 Sound';b.setAttribute('aria-pressed',v>0)}
+function sndApply(){const b=$('sndBtn');if(!b)return;const v=ui.snd||0;b.textContent=v===2?'Sounds + music':v===1?'Sounds':'Off';b.setAttribute('aria-pressed',v>0);b.setAttribute('aria-label','Sound and music: '+(v===2?'sound effects and music':v===1?'sound effects':'off'))}
 function sndToggle(){ui.snd=((ui.snd||0)+1)%3;saveUI();sndApply();if(ui.snd){SND.start();SND.p('right')}SND.music();toast(ui.snd===2?'Sound effects and chase music on.':ui.snd===1?'Sound effects on. Tap again to add music.':'Sound off.')}
 $('sndBtn').onclick=sndToggle;$('fxBtn').onclick=()=>{ui.fx=ui.fx===false;saveUI();fxApply();if(ui.fx===false)endScene();toast(ui.fx===false?'Scenes and travel animations off.':'Scenes and travel animations on.')};
 document.addEventListener('visibilitychange',()=>SND.music());
@@ -1307,7 +1313,7 @@ function sayText(){if(!C)return '';let t='';const st=C.stage;
 function sayQ(){const b=$('sayBtn');if(!canSay())return;if(speechSynthesis.speaking){hush();return}const t=sayText();if(!t)return;
  try{const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.lang='en-US';u.onend=u.onerror=()=>{const x=$('sayBtn');if(x)x.textContent='🔊 Read aloud'};speechSynthesis.cancel();speechSynthesis.speak(u);if(b)b.textContent='⏹ Stop reading'}catch(e){}}
 function sayAdd(){const old=$('sayBtn');if(old)old.remove();if(!ui.easy||!canSay())return;const p=$('qArea').querySelector('.prompt');if(!p)return;p.insertAdjacentHTML('beforebegin','<button type="button" class="saybtn" id="sayBtn">🔊 Read aloud</button>');$('sayBtn').onclick=sayQ}
-function easyApply(){document.body.classList.toggle('big',!!ui.easy);const b=$('easyBtn');if(b){b.textContent=ui.easy?'♿ Support on':'♿ Support';b.setAttribute('aria-pressed',!!ui.easy)}}
+function easyApply(){document.body.classList.toggle('big',!!ui.easy);const b=$('easyBtn');if(b){b.textContent=ui.easy?'On':'Off';b.setAttribute('aria-pressed',!!ui.easy);b.setAttribute('aria-label','Support mode: '+(ui.easy?'on':'off'))}}
 function easyToggle(){ui.easy=!ui.easy;saveUI();easyApply();fxApply();if(ui.easy)endScene();SND.music();buildModes();
  if(ui.easy){if(C&&C.hours0!=null&&C.phase!=='won'&&C.phase!=='lost'){C.hours=null;C.hours0=null;drawBar();if(C.phase==='leg'&&!state.done)drawWits()}}else hush();
  sayAdd();toast(ui.easy?'Support on: larger text, no clock, and a Read aloud button.':'Support off. The clock comes back on your next case.')}
@@ -1538,6 +1544,11 @@ $('checkBtn').onclick=checkShow;$('hintBtn').onclick=hint;$('showBtn').onclick=(
 if(!LB.teach&&!matchMedia('(max-width:1000px)').matches){$('journey').open=true}
 $('drillList').onclick=ev=>{const b=ev.target.closest('.dchip');if(!b)return;ui.drill=b.dataset.k;saveUI();$('drillRow').open=false;buildModes();newCase();goTop()};
 $('easyBtn').onclick=easyToggle;
+/* top row: How to play and Settings open as panels (same design as Mole-ky Way! and Trail Mixture!) */
+const PAN={howBtn:'howPanel',setBtn:'setPanel'};
+function panel(id){Object.keys(PAN).forEach(b=>{const p=$(PAN[b]),on=b===id&&p.hidden;p.hidden=!on;$(b).setAttribute('aria-expanded',on)})}
+Object.keys(PAN).forEach(b=>{$(b).onclick=()=>panel(b)});[].forEach.call(document.querySelectorAll('[data-close]'),b=>{b.onclick=()=>{const o=Object.keys(PAN).find(k=>!$(PAN[k]).hidden);panel('');if(o)$(o).focus()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&Object.keys(PAN).some(k=>!$(PAN[k]).hidden))panel('')});
 /* keyboard: Enter travels / arrests (or goes on once answered) */
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target.tagName;if(/^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A)$/.test(t)||e.target.isContentEditable)return;
  if(e.key==='Enter'){e.preventDefault();state.done?nextFocus():checkShow()}});
@@ -1603,8 +1614,8 @@ $('boardPanel').addEventListener('toggle',()=>{if($('boardPanel').open&&!LB.teac
 /* First-time tour (tour.v2.js): runs once for a new student, never in a small frame; 🧭 Tour replays it. */
 const TOUR_STEPS=[
  ['#coursePick','Pick your class first. CHEM 3B has its own three lines: molecules, reactions and functional groups, built around the reactions of metabolism.'],
- ['#easyBtn','♿ Support makes the text larger, turns the clock off in every case, and adds a 🔊 Read aloud button.'],
- ['#sndBtn','🔇 Sound is off until you tap it: once for sound effects, twice to add the chase music. Cases open with a short scene; tap a scene to skip it, or turn scenes off under More tips.'],
+ ['#howBtn','❓ How to play: the three steps and every tip, any time you need them.'],
+ ['#setBtn','⚙️ Settings: ♿ Support mode (larger text, no clock, Read aloud), 🔊 sound and chase music (off until you turn them on), and 🎬 scenes and travel animations.'],
  ['#modes','Pick a case. Start with Detective Training: no clock, and every clue comes with a note. 📅 Daily Case is new every day. 🧊 Cold Cases bring back what you missed. 🎯 Skill Drill lets you pick one skill from a list and practice only that. ☢️ Decay Chase (CHEM 3A) follows a radioactive sample: read the detector, tap the new element, then pick its mass number. Some cases start each stop with a 🛡️ shield test: drag paper, aluminum or lead in front of the counter to find out what the sample gives off. 🚉 More lines opens extra chases on other maps: 🧲 ions, 💧 molecules, ⚗️ reactions, and more for your class. They work the same way: ask, tap a tile, travel. Your first case on each line is a 🎓 training run with no clock. On ⚗️ Reaction Pursuit, each stop ends with a follow-up: the kind of reaction (Scheme 2).'],
  ['#labBox','🧪 The thief left a sample. Pick one test, then do it yourself: drag the tool onto the sample (a tap works too). Watch what happens, then say what it means. You need the results for the arrest.'],
  ['#witnesses','Tap a witness to hear a clue about the next element. On the clock, each one costs 1 hour. After a wrong trip, a free 🔁 Second chance witness shows up at the next stop.'],
