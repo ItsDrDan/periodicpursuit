@@ -2,8 +2,12 @@
 
 A detective chase across the periodic table. Live at https://itsdrdan.github.io/periodicpursuit/
 
-Current version: 1.3
+Current version: 1.4
 
+- v1.4: two additions, and the game is now in the question bank skill map.
+  - 🔁 **Second chance.** After a wrong trip, the next stop marks one witness 🔁: a free clue on the skill that was missed (an existing witness with that skill, or a fourth witness added for it). Hearing it and travelling right on the first try wins back the 4 hours and counts as a right answer for that skill. If the skill cannot apply to the next element, the next missed skill is tried, or it carries to the stop after (`C.again`, `againClue`).
+  - 🔢 **Number clues.** Two new clue types, both courses, never in Detective Training: `pne` (an ion’s electrons and charge, sometimes with neutrons as extra information, give the protons) and `avgmass` (two real isotope masses and percents give the average atomic mass on the map; 11 elements in `ISO2`, checked by `audit()`).
+  - `questionbank/skills.json` lists the six modes (chapters 3A-2 and 1A-2).
 - v1.3: three additions.
   - **Why-not list.** A wrong trip now lists every clue the student has heard, marked ✗ with the reason the picked element fails it or ✓ when it fits. A wrong arrest does the same for every lab test. Every failed clue or test counts as a miss for that skill (before, only the first one did).
   - ♿ **Support mode** (button next to Tour, or `?dsps=1`): larger text, no clock in any case, and a 🔊 Read aloud button that reads the clues heard so far, the lab question or the test results. Stored in `ui.easy`. Copied from Mole-ky Way!.

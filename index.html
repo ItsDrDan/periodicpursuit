@@ -127,6 +127,8 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .bk.boss{grid-column:1/-1}.mugimg{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle}
 .mode.locked{filter:grayscale(.6);opacity:.75}
 /* case report, Detective's Log (proof of practice + skills), class board */
+.tagq{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;background:#efe6ff;border:1px solid #cdb8f0;border-radius:99px;padding:1px 8px;vertical-align:middle}
+.brief.againb{background:linear-gradient(120deg,#f4edff,#fdf3ff);border-color:#cdb8f0}.againok{margin-top:8px;padding:6px 10px;border-radius:10px;background:#efe6ff}
 .why,.fb ul.why{list-style:none;margin:6px 0 0;padding:0}.why li{margin:4px 0;padding:5px 9px;border-radius:9px;font-weight:600}.why li.n{background:#fde9e5}.why li.y{background:#eaf6ec}
 body.big .prompt{font-size:23px;line-height:1.4}body.big .brief,body.big .wit,body.big .sus,body.big .lab,body.big .stage .obs{font-size:17.5px;line-height:1.5}body.big .fb,body.big .hintbox{font-size:18px;line-height:1.6}body.big .tip,body.big .wit .note{font-size:15.5px}body.big .pickline{font-size:18px}
 .saybtn{font:inherit;font-size:15px;font-weight:800;min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid #b9c6e8;background:#f2f5ff;color:inherit;cursor:pointer;margin:10px 0 0}
@@ -189,7 +191,8 @@ body.big .prompt{font-size:23px;line-height:1.4}body.big .brief,body.big .wit,bo
  <li>Every thief you catch goes in your 📒 Case Book. Catch all 10 to open the final case.</li>
  <li>📅 The Daily Case is the same for everyone and new each day. 🧊 Cold Cases bring back the skills you missed.</li>
  <li>📋 The Detective's Log has your week, a code to send your instructor, and your skill report.</li>
- <li>♿ <b>Support</b> makes the text larger, turns the clock off and adds a Read aloud button.</li></ul></details></div>
+ <li>♿ <b>Support</b> makes the text larger, turns the clock off and adds a Read aloud button.</li>
+ <li>🔁 After a wrong trip, one witness at the next stop has a free clue on the skill you missed. Use it right to win back 4 hours.</li></ul></details></div>
 <nav class="modes" id="modes" aria-label="Choose a mode"></nav>
 <div class="main">
 <section class="card" id="practice">
@@ -273,6 +276,10 @@ const ionE=e=>charge(e)==null?null:e.z-charge(e);
 /* =============================== CLUES ===============================
    Each clue: {type, cat, hard, desc (finishes "an element ..."), test(e), ok (why the answer fits), miss(e) (why e does not), tip, video?}
    cat: P = tells the period, G = tells the group, U = points to one element alone; others are extra facts. */
+/* Two main isotopes [mass in amu, percent] for the average-atomic-mass clue. Each pair averages to the mass on the map (audit() checks this). */
+const ISO2={Li:[[6.015,7.59],[7.016,92.41]],B:[[10.013,19.9],[11.009,80.1]],C:[[12.000,98.93],[13.003,1.07]],N:[[14.003,99.64],[15.000,0.36]],Cl:[[34.969,75.76],[36.966,24.24]],K:[[38.964,93.26],[40.962,6.74]],
+ Ga:[[68.926,60.11],[70.925,39.89]],Br:[[78.918,50.69],[80.916,49.31]],Rb:[[84.912,72.17],[86.909,27.83]],In:[[112.904,4.29],[114.904,95.71]],Sb:[[120.904,57.21],[122.904,42.79]]};
+const isoAvg=s=>ISO2[s].reduce((t,x)=>t+x[0]*x[1]/100,0);
 function cluesFor(a,pool,course){
  const C=[],add=c=>C.push(c),p=a.period,g=a.group,v=valence(a),ch=charge(a);
  add({type:'period',cat:'P',desc:pick([`in Period ${p}`,`in row ${p} of the periodic table`,`whose valence electrons are in shell ${p}`]),test:e=>e.period===p,
@@ -295,6 +302,11 @@ function cluesFor(a,pool,course){
   tip:pk===2?`Mass number = protons + neutrons. So protons = mass number − neutrons. Then find that atomic number on the map.`:`The atomic number (the small number in each box) is the number of protons. A neutral atom has the same number of electrons.`});
  if(RAND()<.5)add({type:'mass',cat:'U',desc:`with an atomic mass of ${a.mass} amu`,test:e=>e.z===a.z,ok:`${a.name} has an atomic mass of ${a.mass} amu.`,miss:e=>`${e.name} has an atomic mass of ${e.mass} amu, not ${a.mass}.`,
   tip:`The atomic mass is the decimal number at the bottom of each box on the map.`});
+ if(ISO2[a.sym]&&RAND()<.7){const I=ISO2[a.sym],m=x=>x[0].toFixed(3),f=x=>String(+(x[1]/100).toFixed(4));
+  add({type:'avgmass',cat:'U',hard:true,desc:`with two main isotopes: ${I[0][1]}% has a mass of ${m(I[0])} amu and ${I[1][1]}% has a mass of ${m(I[1])} amu`,test:e=>e.z===a.z,
+   ok:`Average atomic mass = (${f(I[0])} × ${m(I[0])}) + (${f(I[1])} × ${m(I[1])}) = ${a.mass} amu. That is ${a.name}.`,
+   miss:e=>`${e.name} has an atomic mass of ${e.mass} amu. These two isotopes average ${a.mass} amu.`,
+   tip:`Average atomic mass = (fraction × mass) + (fraction × mass). Change each percent to a decimal first (75% → 0.75). The answer is between the two masses, closer to the isotope with the bigger percent. Then find that mass on the map.`})}
  if(ch!=null){const k=Math.abs(ch),f=ch>0?`XCl${sub(k)}`:`Na${sub(k)}X`,form=rnd(0,1);
   const real=e=>{const c=charge(e);return c==null?null:c>0?`${e.sym}Cl${sub(c)}`:`Na${sub(-c)}${e.sym}`};
   add({type:form?'formula':'ion',cat:'G',hard:!!form,video:'ions',desc:form?(ch>0?`whose ionic compound with chlorine is always ${f} (X is the element)`:`whose ionic compound with sodium is always ${f} (X is the element)`):`that always forms a ${chTxt(ch)} ion`,test:e=>charge(e)===ch,
@@ -304,7 +316,12 @@ function cluesFor(a,pool,course){
   const ne=ionE(a);if(NOBLE[ne])add({type:'ionE',cat:'I',hard:true,video:'ions',desc:`whose ion has the same number of electrons as ${NOBLE[ne]} (${ne})`,test:e=>ionE(e)===ne,
    ok:`${a.sym}${k===1?'':sup(k)}${ch>0?'⁺':'⁻'} has ${a.z} ${ch>0?'−':'+'} ${k} = ${ne} electrons, the same as ${NOBLE[ne]}.`,
    miss:e=>ionE(e)==null?`${e.name} does not form a usual ion.`:`The ${e.name.toLowerCase()} ion has ${e.z} ${charge(e)>0?'−':'+'} ${Math.abs(charge(e))} = ${ionE(e)} electrons, not ${ne}.`,
-   tip:`Ions end up with a noble gas number of electrons. Metals drop back to the noble gas <b>before</b> them; nonmetals gain up to the noble gas at the <b>end of their row</b>.`})}
+   tip:`Ions end up with a noble gas number of electrons. Metals drop back to the noble gas <b>before</b> them; nonmetals gain up to the noble gas at the <b>end of their row</b>.`});
+  if(RAND()<.6){const full=rnd(0,1),op=ch>0?'+':'−';
+   add({type:'pne',cat:'U',hard:true,video:'ions',desc:full?`with an ion that has ${pl(ne,'electron')}, ${pl(n,'neutron')} and a ${chTxt(ch)} charge`:`whose ${chTxt(ch)} ion has ${pl(ne,'electron')}`,test:e=>e.z===a.z,
+    ok:`A ${chTxt(ch)} ion has ${ch>0?'lost':'gained'} ${pl(k,'electron')}, so protons = ${ne} ${op} ${k} = ${a.z}. Atomic number ${a.z} is ${a.name}.${full?' The neutrons do not change which element it is.':''}`,
+    miss:e=>`${e.name} has ${pl(e.z,'proton')}. The clue needs ${ne} ${op} ${k} = ${a.z}.`,
+    tip:`Protons = electrons + charge. A ${chTxt(ch)} ion ${ch>0?`lost ${pl(k,'electron')}, so add ${k} to the electrons`:`gained ${pl(k,'electron')}, so subtract ${k} from the electrons`}. That gives the protons. Then find that atomic number on the map.${full?' Neutrons do not change the element.':''}`})}}
  const c=cls(a);add({type:'class',cat:'X1',desc:`that is ${an(c)}`,test:e=>cls(e)===c,ok:`${a.name} is ${an(c)}.`,miss:e=>`${e.name} is ${an(cls(e))}, not ${an(c)}.`,
   tip:`On the map, metals are blue, metalloids are green (B, Si, Ge, As, Sb, Te) and nonmetals are yellow.`});
  const st=stateOf(a);add({type:'state',cat:'X2',desc:`that is a ${st} at room temperature`,test:e=>stateOf(e)===st,ok:`${a.name} is a ${st} at room temperature.`,miss:e=>`${e.name} is a ${stateOf(e)} at room temperature, not a ${st}.`,
@@ -334,7 +351,7 @@ function pickClues(a,pool,mode,course,want,tries){   /* want = {type:1}: Cold Ca
   if(new Set(t.map(c=>c.cat)).size<3||!fits(t))continue;
   const hard=t.filter(c=>c.hard).length,solo=t.filter(c=>c.u).length;
   if(mode==='train'&&(hard||solo>1))continue;
-  if(mode==='case'&&i<400&&(solo>(t.some(c=>c.type==='isotope')?1:0)||hard>1))continue;
+  if(mode==='case'&&i<400&&(solo>(t.some(c=>c.type==='isotope'||c.type==='pne'||c.type==='avgmass')?1:0)||hard>1))continue;
   if(mode==='chief'&&i<300&&hard<2)continue;if(mode==='chief'&&i<500&&hard<1)continue;
   if(!want)return t;const sc=t.filter(c=>want[c.type]).length;if(sc>bs){best=t;bs=sc}if(bs>=3||(bs>=2&&i>200))break}
  if(want&&bs<1&&(tries|0)<8)return pickClues(a,pool,mode,course,want,(tries|0)+1);   /* some clues are only offered some of the time: draw again */
@@ -396,7 +413,10 @@ const SAY=[d=>`“They said they were headed to an element ${d}.”`,d=>`“I sa
 const RANKS=[[0,'Rookie'],[1,'Investigator'],[3,'Detective'],[6,'Inspector'],[10,'Chief']];
 const rankOf=n=>RANKS.filter(r=>n>=r[0]).pop()[1];
 /* Skills: one entry per clue type and per lab test. r = right, w = wrong, m = "owed" practice (a miss adds 2, a right answer pays back 1). */
-const SKN={period:'Periods (rows)',group:'Groups and families',valence:'Valence electrons and Lewis dots',protons:'Protons and electrons',isotope:'Mass number and neutrons',mass:'Atomic mass',
+/* Second chance: after a wrong trip, the next stop gets one extra, free witness with a fresh clue of the missed type (when that type exists for the next element). */
+function againClue(leg,type,pool,course){for(let i=0;i<10;i++){const c=cluesFor(leg.a,pool,course).find(x=>x.type===type&&!leg.clues.some(y=>y.desc===x.desc));
+  if(c)return {...c,who:pick(WHO.filter(w=>!leg.clues.some(y=>y.who===w))),line:pick(SAY)(c.desc),again:true}}return null}
+const SKN={pne:'Protons from an ion (electrons and charge)',avgmass:'Average atomic mass',period:'Periods (rows)',group:'Groups and families',valence:'Valence electrons and Lewis dots',protons:'Protons and electrons',isotope:'Mass number and neutrons',mass:'Atomic mass',
  'class':'Metal, nonmetal or metalloid',state:'State at room temperature',diatomic:'Diatomic elements',ion:'Ion charges',formula:'Ionic formulas',ionE:'Electrons in an ion',
  config:'Electron configurations',valcfg:'Valence configurations',unpaired:'Unpaired electrons',radius:'Atomic radius',
  'lab:sol':'Lab: does it dissolve?','lab:bulb':'Lab: bulb test (electrolytes)','lab:lit':'Lab: litmus (acid or base)','lab:flame':'Lab: flame colors','lab:fizz':'Lab: acid on a carbonate'};
@@ -416,7 +436,7 @@ function makeCase0(modeId,course){const m=MODES.find(x=>x.id===modeId),pool=pool
  const hrs=ui.easy?null:m.hours;   /* ♿ Support mode: no clock in any case */
  return {mode:modeId,course,pool,L:m.legs,hours:hrs,hours0:hrs,route,culprit,item:pick(ITEMS),place:pick(PLACES),day:today(),force,rep:{},legMiss:{},arrMiss:{},
   legs:route.map(a=>{const cl=pickClues(a,pool,cm,course,cold?cold.want:null),who=shuf(WHO).slice(0,3),say=shuf(SAY);return {a,clues:cl.map((c,i)=>({...c,who:who[i],line:say[i](c.desc)}))}}),
-  samples:Math.min(m.legs,4),tests:[],ran:[],sampleUsed:false,stage:null,leg:0,phase:'leg',heard:[false,false,false],tried:[],sel:null,wrong:0,help:0,susTried:[]}}
+  again:null,samples:Math.min(m.legs,4),tests:[],ran:[],sampleUsed:false,stage:null,leg:0,phase:'leg',heard:[false,false,false],tried:[],sel:null,wrong:0,help:0,susTried:[]}}
 
 /* ============================ ENGINE ============================ */
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -653,15 +673,20 @@ function mapHTML(){const pool=C.pool,maxP=Math.max(...pool.map(e=>e.period)),col
  return h}
 function drawMap(){const m=$('map');if(!m)return;m.innerHTML=mapHTML();m.querySelectorAll('.el').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=C.pool.find(e=>e.z===+b.dataset.z);drawMap();$('pickLine').innerHTML=`Selected: <b>${nm(C.sel)}</b>`})}
 function drawBar(){const b=$('caseBar');if(b)b.innerHTML=barHTML()}
-function witHTML(c,i){const heard=C.heard[i];return heard?`<div class="wit heard"><span class="who">${c.who}</span><span class="say">${c.line}</span>${C.mode==='train'||state.done?`<span class="note">📝 ${c.tip}</span>`:''}</div>`:
- `<button type="button" class="wit" data-w="${i}"><span class="who">${c.who}</span><span class="ask">🗣 Tap to ask${C.hours0!=null?' (1 hour)':''}</span></button>`}
+function witHTML(c,i){const heard=C.heard[i],tag=c.again?'<span class="tagq">🔁 Second chance</span>':'';return heard?`<div class="wit heard"><span class="who">${c.who}${tag}</span><span class="say">${c.line}</span>${C.mode==='train'||state.done?`<span class="note">📝 ${c.tip}</span>`:''}</div>`:
+ `<button type="button" class="wit" data-w="${i}"><span class="who">${c.who}${tag}</span><span class="ask">🗣 Tap to ask${c.again?' (free)':C.hours0!=null?' (1 hour)':''}</span></button>`}
 function drawWits(){const w=$('witnesses');if(!w)return;const leg=C.legs[C.leg];w.innerHTML=leg.clues.map(witHTML).join('');
- w.querySelectorAll('button.wit').forEach(b=>b.onclick=()=>{if(state.done)return;const i=+b.dataset.w;C.heard[i]=true;if(C.hours0!=null&&C.hours>1)C.hours-=COST.ask;drawWits();drawBar();if($('hintBox').classList.contains('on'))hint()})}
-function renderLeg(){const leg=C.legs[C.leg],here=hereEl();hush();state.q={topic:SKN[leg.clues[0].type]||'Periodic table clues',video:(leg.clues.find(c=>c.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();C.heard=[false,false,false];C.tried=[];C.sel=null;C.sampleUsed=false;C.stage=null;C.legMiss={};
+ w.querySelectorAll('button.wit').forEach(b=>b.onclick=()=>{if(state.done)return;const i=+b.dataset.w;C.heard[i]=true;if(C.hours0!=null&&C.hours>1&&!leg.clues[i].again)C.hours-=COST.ask;drawWits();drawBar();if($('hintBox').classList.contains('on'))hint()})}
+function renderLeg(){const leg=C.legs[C.leg],here=hereEl();hush();state.q={topic:SKN[leg.clues[0].type]||'Periodic table clues',video:(leg.clues.find(c=>c.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();
+ let againT='';if(C.again&&C.again.length&&!leg.bt){leg.bt=1;   /* a witness here already has that skill: mark it; if not, add a fourth witness; if the skill cannot apply to this element, try the next missed skill or carry it on */
+  for(const t of C.again){const ex=leg.clues.find(c=>c.type===t);if(ex){ex.again=true;againT=t;break}const b=againClue(leg,t,C.pool,C.course);if(b){leg.clues.push(b);againT=t;break}}
+  if(againT)C.again=null}
+ C.heard=leg.clues.map(()=>false);C.tried=[];C.sel=null;C.sampleUsed=false;C.stage=null;C.legMiss={};
  $('checkBtn').textContent='🚆 Travel there';$('nextBottom').textContent=C.leg===C.L-1?'Make the arrest →':'Next stop →';
  const where=here?`<b class="where">📍 ${here.name} Station (${here.sym})</b><br>You picked up the trail. The thief already left on the Electron Express.`:
   `<b class="where">📍 Crime scene: ${C.place}</b><br>${C.mode==='boss'?`<b>The Catalyst</b>, ringleader of the Free Radicals, stole ${C.item}! A catalyst is never used up, and this one has never been caught. It carries one gang member's substance as a disguise.`:`A masked raccoon from the <b>Free Radicals</b> gang stole ${C.item}! The thief jumped on the Electron Express, which stops at every element.`}${C.mode==='daily'?`<br><b>📅 Daily Case for ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}.</b> Everyone gets this same case today.${J.daily.last===today()?' You already solved it, so this replay is just for practice.':''}`:C.mode==='cold'?'<br><b>🧊 Cold case.</b> These clues come from the skills you missed before. No clock.':''}`;
- $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief">${where}</div><div class="lab" id="labBox"></div>
+ const again=againT?`<div class="brief againb"><b>🔁 Second chance.</b> You missed a clue on <b>${SKN[againT]}</b> at the last stop. The witness marked 🔁 has a new clue on that skill, and it is free to ask. ${C.hours0!=null?`Use it and travel right on the first try to win back ${COST.wrong} hours.`:'Use it and travel right on the first try to clear the miss.'}</div>`:'';
+ $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief">${where}</div>${again}<div class="lab" id="labBox"></div>
   <p class="prompt">Ask the witnesses. Where did the thief go next?</p><div class="wits" id="witnesses"></div>
   <p class="tip">Tap the element that fits <b>all</b> the clues.</p><div class="map" id="map" role="group" aria-label="Periodic table map. Tap an element to choose it."></div>
   <div class="legend"><span><i style="background:#eaf3fc"></i>metal</span><span><i style="background:#e6f5e6"></i>metalloid</span><span><i style="background:#fff6da"></i>nonmetal</span><span>Each box: atomic number, symbol, atomic mass</span>${C.pool.some(e=>e.period>=4)?'<span>⋯ transition metals (not in this chase)</span>':''}</div>
@@ -683,11 +708,12 @@ function spend(h){if(C.hours0==null)return false;C.hours-=h;drawBar();return C.h
 function miss(msg){if(!state.missed){state.missed=true;ddLog(false,'')}state.streak=0;stats();fb('bad',msg)}
 function endRow(){state.done=true;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);$('btnRow').classList.add('hidden');$('newBtn').hidden=true;$('nextBottom').classList.remove('hidden');$('hintBox').className='hintbox';
  const a=document.activeElement;if(!a||a===document.body||a.disabled)$('nextBottom').focus({preventScroll:true})}
-function finishLeg(revealed){const leg=C.legs[C.leg],a=leg.a;if(C.stage&&C.stage.pending)closeStage(false);leg.clues.forEach(c=>sk(c.type,!(revealed||C.legMiss[c.type])));ddLog(!revealed&&!state.missed,revealed?'shown':'');endRow();C.heard=[true,true,true];C.sel=a;drawLab();drawWits();drawMap();
+function finishLeg(revealed){const leg=C.legs[C.leg],a=leg.a;if(C.stage&&C.stage.pending)closeStage(false);leg.clues.forEach(c=>sk(c.type,!(revealed||C.legMiss[c.type])));ddLog(!revealed&&!state.missed,revealed?'shown':'');endRow();const bi=leg.clues.findIndex(c=>c.again),won2=bi>=0&&!revealed&&!state.missed&&C.heard[bi],mk=Object.keys(C.legMiss).filter(k=>SKN[k]);if(mk.length&&!revealed)C.again=mk;C.heard=leg.clues.map(()=>true);C.sel=a;drawLab();drawWits();drawMap();
  const hit=$('map').querySelector(`.el[data-z="${a.z}"]`);if(hit){hit.classList.remove('sel');hit.classList.add('hit')}$('pickLine').innerHTML=`The trail leads to <b>${nm(a)}</b>.`;
  const why=`<ul>${leg.clues.map(c=>`<li>${c.ok}</li>`).join('')}</ul>`;
  if(revealed){state.assist++;state.streak=0;C.help++;fb('good',`👀 The thief went to <b>${nm(a)}</b>.${why}<small>Assisted: no point this time.</small>`);award(true)}
- else{spend(COST.trip);if(!state.missed){state.correct++;state.streak++;confetti();award(false)}fb('good',`✅ ${state.missed?'There it is.':'Right on the trail!'} The thief went to <b>${nm(a)}</b>.${why}`)}stats();buildModes()}
+ else{spend(COST.trip);if(won2&&C.hours0!=null){C.hours=Math.min(C.hours0,C.hours+COST.wrong);drawBar()}if(!state.missed){state.correct++;state.streak++;confetti();award(false)}
+  fb('good',`✅ ${state.missed?'There it is.':'Right on the trail!'} The thief went to <b>${nm(a)}</b>.${why}${won2?`<div class="againok">🔁 <b>Second chance cleared${C.hours0!=null?`: +${COST.wrong} hours back`:''}.</b> You used the clue on ${SKN[leg.clues[bi].type]} correctly this time.</div>`:''}`)}stats();buildModes()}
 function lose(){state.done=true;C.phase='lost';ddLog(false,'time');endRow();$('nextBottom').textContent='New case →';const rest=C.route.slice(C.leg).map(nm).join(' → ');drawBar();
  if(C.stage&&C.stage.pending)C.stage=null;drawLab();if($('map'))drawMap();if($('lineup'))drawLineup();
  fb('bad',`⏰ <b>Out of time.</b> The thief got away with ${C.item}.<br>${rest?`The rest of the trail was: <b>${rest}</b>.<br>`:''}The thief was <b>${C.culprit.who}</b> (${C.culprit.f}):<ul>${evidenceFor(C.culprit).filter(x=>x.cat!=='comp').map(x=>`<li>${x.why(C.culprit)}.</li>`).join('')}</ul>Try a new case. Ask fewer witnesses only when you are sure, and use 💡 Hint: it is free.${reportHTML()}`);
@@ -724,7 +750,7 @@ function check(){if(state.done)return;if(C.stage&&C.stage.pending)return fb('bad
   return miss(`🔎 ${s.who} has an alibi${C.hours0!=null?` (−${COST.warrant} hours)`:''}. `+(bad?`${s.f} does not match ${bads.length>1?bads.length+' of your tests':evs.length>1?'one of your tests':'your test'}.${list}`:`${s.f} fits every test you have run, but so does at least one other suspect. Run another test to tell them apart.`))}}
 function hint(){if(state.done)return;let h;const lab=C.stage&&C.stage.pending?`For the crime lab question: ${C.stage.ev.tip}<br>`:'';
  if(C.phase==='leg'){const heard=C.legs[C.leg].clues.filter((c,i)=>C.heard[i]);
-  h=heard.length?`How to use your clue${heard.length>1?'s':''}:<ul>${heard.map(c=>`<li>${c.tip}</li>`).join('')}</ul>${heard.length<3?'Still more than one choice? Ask another witness.':'Find the one box that fits all three.'}`:'Tap a witness card to hear a clue. Then tap 💡 Hint again to see how to use it.'}
+  h=heard.length?`How to use your clue${heard.length>1?'s':''}:<ul>${heard.map(c=>`<li>${c.tip}</li>`).join('')}</ul>${heard.length<C.legs[C.leg].clues.length?'Still more than one choice? Ask another witness.':'Find the one box that fits every clue.'}`:'Tap a witness card to hear a clue. Then tap 💡 Hint again to see how to use it.'}
  else h=C.tests.length?`Check each test result against the formulas:<ul>${C.tests.map(t=>`<li>${t.ev.tip}</li>`).join('')}</ul>Cross off suspects one test at a time. If more than one still fits, run another test.`:'You have no test results yet. Run a test in the 🧪 Crime lab box.';
  h=lab+h;
  const v=VIDEO_FOR[state.q.video];$('hintBox').innerHTML='💡 '+h+(v?` <button class="linkbtn" onclick="openVideo()">🎥 Watch Dr. Dan explain it</button>`:'');$('hintBox').className='hintbox on'}
@@ -739,7 +765,8 @@ function openVideo(){$('videoPanel').open=true;$('player').src=$('player').datas
 $('videoPanel').addEventListener('toggle',()=>{if($('videoPanel').open&&!$('player').src)$('player').src=$('player').dataset.want});
 function buildRef(){const R=[['Rows and columns','Periods = rows (the shell of the valence electrons). Groups = columns.'],
  ['Valence electrons','Use the A number: 1A = 1, 2A = 2, 3A = 3 … 8A = 8. Helium has 2.'],
- ['Protons, neutrons, electrons','Atomic number = protons. Neutral atom: electrons = protons. Mass number = protons + neutrons.'],
+ ['Protons, neutrons, electrons','Atomic number = protons. Neutral atom: electrons = protons. Mass number = protons + neutrons. For an ion: protons = electrons + charge (18 electrons and 1− → 17 protons).'],
+ ['Average atomic mass','(fraction × mass) + (fraction × mass). Change each percent to a decimal first. It is the decimal number in each box on the map.'],
  ['Ion charges','Group 1: 1+ · Group 2: 2+ · Al: 3+ · Group 15: 3− · Group 16: 2− · Group 17: 1−. Ions match a noble gas electron count.'],
  ['Families','Alkali metals: Group 1 (not H) · Alkaline earth metals: Group 2 · Halogens: Group 17 · Noble gases: Group 18'],
  ['Diatomic elements','H₂ N₂ O₂ F₂ Cl₂ Br₂ I₂'],
@@ -778,6 +805,10 @@ function audit(n=300){const bad=[],note=m=>{if(bad.length<40)bad.push(m)};let ca
    l.clues.forEach(x=>{if(!x.test(l.a))note(`${l.a.sym}: clue ${x.type} is false for the answer`);if(!x.ok||!x.tip||!x.line)note(`${l.a.sym}: clue ${x.type} missing text`);
     c.pool.forEach(e=>{if(!x.test(e)){const t=x.miss(e);if(!t||/undefined|null|NaN/.test(t))note(`${l.a.sym} ${x.type}: bad miss text for ${e.sym}: ${t}`)}});if(/undefined|null|NaN/.test(x.line+x.ok+x.tip))note(`${l.a.sym} ${x.type}: bad text`)})});
   }
+ Object.keys(ISO2).forEach(s=>{const e=ALL.find(x=>x.sym===s);if(!e||Math.abs(isoAvg(s)-(+e.mass))>.006||Math.abs(ISO2[s][0][1]+ISO2[s][1][1]-100)>.011)note(`isotopes of ${s} do not average to the map mass`)});
+ for(const course of COURSES){const pool=poolFor(course);for(let i=0;i<n;i++){const a=pick(pool),leg={a,clues:pickClues(a,pool,'case',course).map((c,j)=>({...c,who:WHO[j],line:SAY[j](c.desc)}))};
+   Object.keys(SKN).filter(k=>k.indexOf('lab:')).forEach(k=>{const b=againClue(leg,k,pool,course);if(!b)return;if(!b.test(a))note(`${a.sym}: second-chance ${k} is false for the answer`);if(!b.who||leg.clues.some(c=>c.who===b.who||c.desc===b.desc)||/undefined|null|NaN/.test(b.line+b.ok+b.tip))note(`${a.sym}: bad second-chance ${k}`);
+    pool.forEach(e=>{if(!b.test(e)){const t=b.miss(e);if(!t||/undefined|null|NaN/.test(t))note(`${a.sym} ${k}: bad miss text for ${e.sym}`)}})})}}
  /* lab bench: the five tests together must single out every suspect, and every test must have a sound question */
  SUS.forEach(c=>{const ev=evidenceFor(c).filter(x=>x.cat!=='comp'),fit=SUS.filter(x=>ev.every(t=>t.test(x)));if(fit.length!==1||fit[0]!==c)note(`${c.id}: all tests fit ${fit.map(x=>x.id).join(',')}`);
   TESTS.forEach(t=>{const eff=!c.sol&&t.cat!=='flame'&&t.cat!=='fizz'?'sol':t.cat,e=evidenceFor(c).find(x=>x.cat===eff),q=interp(eff,c);if(!e)return note(`${c.id}: no result for ${t.cat}`);
@@ -797,7 +828,7 @@ const TOUR_STEPS=[
  ['#easyBtn','♿ Support makes the text larger, turns the clock off in every case, and adds a 🔊 Read aloud button.'],
  ['#modes','Pick a case. Start with Detective Training: no clock, and every clue comes with a note. 📅 Daily Case is new every day. 🧊 Cold Cases bring back what you missed.'],
  ['#labBox','🧪 The thief left a sample. Pick one test, watch it, then say what it means. You need the results for the arrest.'],
- ['#witnesses','Tap a witness to hear a clue about the next element. On the clock, each one costs 1 hour.'],
+ ['#witnesses','Tap a witness to hear a clue about the next element. On the clock, each one costs 1 hour. After a wrong trip, a free 🔁 Second chance witness shows up at the next stop.'],
  ['#map','This periodic table is your map. Tap the one element that fits all the clues.'],
  ['#btnRow','Travel there, get a free 💡 Hint, or 👀 Show answer (no point). A wrong trip costs 4 hours, and you see which clue the element did not fit.'],
  ['#refPanel','The Detective\'s Handbook has the rule behind every clue and lab test.'],

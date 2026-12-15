@@ -23,7 +23,7 @@
     "detective",
     "mystery"
   ],
-  "version": "1.3",
+  "version": "1.4",
   "status": "working",
   "provides": [
     {
@@ -60,6 +60,16 @@
       "what": "Why-not checklist on a wrong answer: every clue or test result the student has seen, marked fits / does not fit with the reason",
       "where": "index.html (check(), .why list; each clue has miss(e), each test has why(s))",
       "use": "Copy the pattern into any game where an answer must satisfy several conditions at once"
+    },
+    {
+      "what": "Second-chance retry: after a miss, the next question carries one free, marked clue on the missed skill, and using it right refunds the penalty",
+      "where": "index.html (againClue, C.again, renderLeg, finishLeg)",
+      "use": "Same idea as the Mole-ky Way! second chance, for games where a question is built from several clues"
+    },
+    {
+      "what": "Isotope table for average-atomic-mass questions: two main isotopes (mass, percent) for 11 main-group elements, each pair averaging to the periodic-table mass",
+      "where": "index.html (ISO2, isoAvg)",
+      "use": "Copy ISO2 for any average atomic mass question that should use real isotopes"
     }
   ]
 }
