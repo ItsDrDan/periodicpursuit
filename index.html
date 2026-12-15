@@ -51,8 +51,8 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .mode .ic{grid-row:span 2;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--ma);color:#fff;font-size:22px}
 .mode b{font-size:17px;line-height:1.2}.mode small{font-size:12px;color:#4c5a65;font-weight:600}
 /* layout */
-.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"card ref" "card jour" "card vid";gap:14px;align-items:start;margin-top:10px}
-#practice{grid-area:card;position:relative;overflow:hidden}#refPanel{grid-area:ref}#journey{grid-area:jour}#videoPanel{grid-area:vid}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"card ref" "card book" "card jour" "card vid";gap:14px;align-items:start;margin-top:10px}
+#practice{grid-area:card;position:relative;overflow:hidden}#refPanel{grid-area:ref}#bookPanel{grid-area:book}#journey{grid-area:jour}#videoPanel{grid-area:vid}
 #practice:before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#e0675a,#f7c968,#43b6a8,#2f8fd0,#ad8cce)}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .toprow h2{margin:0;font-size:27px;font-weight:900}
@@ -105,11 +105,31 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .sus{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:center;text-align:left;background:#fff;border:2px solid #dcd6c8;border-bottom-width:4px;border-radius:16px;padding:8px 12px;min-height:60px;cursor:pointer;font-size:15px}
 .sus .mug{grid-row:span 2;font-size:26px}.sus small{display:block;font-size:12.5px;font-weight:600;color:#5c6a75;line-height:1.2}.sus b{font-size:15.5px;line-height:1.15}.sus span.f{font-size:14.5px;color:#3d4b55;font-weight:700}
 .sus.sel{border-color:var(--blue);background:#eaf5fd}.sus.right{border-color:#4fa36a;background:#e8f7ec}.sus.wrong{border-color:#d9776f;background:#fdeeed;opacity:.7}
+/* crime lab bench */
+.lab{background:#f2fbf7;border:2px solid #bfe3d4;border-left-width:7px;border-radius:14px;padding:9px 12px;margin:8px 0;font-size:15.5px}
+.lab>small{display:block;font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.03em;color:#2e8a6b}
+.lab ol{margin:4px 0 0;padding-left:22px}.lab li{margin:2px 0}.lab .fit{font-size:13.5px;font-weight:800;color:#2e6f8a;margin:4px 0 0}
+.tests{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 2px}
+.tbtn{min-height:58px;border:2px solid #9fd0bd;border-bottom-width:4px;border-radius:14px;background:#fff;cursor:pointer;font-weight:800;font-size:13px;line-height:1.15;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tbtn span{font-size:21px}.tbtn:disabled{opacity:.4;cursor:default}
+.stage{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;background:#fff;border:1px solid #cfe6dc;border-radius:12px;padding:8px 10px;margin-top:8px}
+.stage svg{width:100%;height:auto;display:block}.stage .obs{font-weight:700}.stage .iq{font-weight:900;margin:6px 0 4px}
+.ichoices{display:grid;gap:6px}.ich{text-align:left;min-height:44px;border:2px solid #dcd6c8;border-bottom-width:4px;border-radius:12px;background:#fff;padding:6px 10px;font-weight:700;font-size:14.5px;cursor:pointer}
+.ich.right{border-color:#4fa36a;background:#e8f7ec}.ich.wrong{border-color:#d9776f;background:#fdeeed}.ich:disabled{cursor:default}
+.stage .iwhy{font-size:14px;margin-top:6px}
+@keyframes flick{50%{transform:scale(1.06,1.12)}}@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-46px);opacity:0}}@keyframes fadein{from{opacity:0}}@keyframes glow{50%{opacity:.55}}
+.fl{transform-origin:50% 100%;transform-box:fill-box;animation:flick .5s ease-in-out infinite}.bub{animation:rise 1.3s linear infinite}.fin{animation:fadein 1.2s ease-out both}.halo{animation:glow 1.4s ease-in-out infinite}
+/* case book */
+.bookgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.bk{border:2px dashed #d5dce2;border-radius:12px;padding:6px 8px;font-size:12.5px;background:#fff;line-height:1.25}.bk b{display:block;font-size:13.5px}
+.bk.got{border:2px solid #f0cf86;background:#fff8e6}.bk .rap{display:block;margin-top:3px;color:#4c5a65}.bk .tag{display:block;font-weight:900;color:#b0563c}.bk.got .tag{color:#2e8a6b}
+.bk.boss{grid-column:1/-1}.mugimg{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle}
+.mode.locked{filter:grayscale(.6);opacity:.75}
 /* side panels */
 .side{padding:0}.side>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:900;font-size:17px;min-height:48px;display:flex;align-items:center;gap:8px;border-radius:22px}
 .side>summary::-webkit-details-marker{display:none}.side>summary:after{content:'▸';margin-left:auto;transition:transform .15s}.side[open]>summary:after{transform:rotate(90deg)}
 .side>.body{padding:6px 16px 14px}
-#refPanel>summary{background:linear-gradient(120deg,#f2ecff,#eaf5ff)}#videoPanel>summary{background:linear-gradient(120deg,#fff1e6,#fdeef2)}#journey>summary{background:linear-gradient(120deg,#fff8e6,#eef6ff)}
+#refPanel>summary{background:linear-gradient(120deg,#f2ecff,#eaf5ff)}#bookPanel>summary{background:linear-gradient(120deg,#fff3e0,#f3ecff)}#videoPanel>summary{background:linear-gradient(120deg,#fff1e6,#fdeef2)}#journey>summary{background:linear-gradient(120deg,#fff8e6,#eef6ff)}
 .refcard{background:#fff;border:1px solid #e6e0d2;border-left:5px solid #82afd2;border-radius:12px;padding:7px 10px;font-size:13.5px;margin-bottom:7px}
 .xprow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-weight:800;font-size:14px}
 .track{height:12px;background:#ece5d6;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#8fd8c8,#f7c968);transition:width .3s}
@@ -120,10 +140,10 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .vwrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222}.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50}.toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(calc(var(--ddVh,1vh)*105)) rotate(720deg)}}
-@media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "jour" "vid"}}
+@media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "book" "jour" "vid"}}
 @media(max-width:700px){.app{padding:10px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:64px;flex-basis:64px}.stats{width:100%}.stat{flex:1}
  .btnrow{grid-template-columns:1fr 1fr}.btnrow #checkBtn{grid-column:1/-1}.toprow h2{font-size:23px}.prompt{font-size:18px}
- #practice{padding:14px 10px}.wits{grid-template-columns:1fr}.wit{min-height:52px}.lineup{gap:6px}.sus{grid-template-columns:1fr;padding:7px 10px}.sus .mug{display:none}.map{gap:2px;grid-template-columns:13px repeat(2,minmax(0,1fr)) 6px repeat(6,minmax(0,1fr))}.el .s{font-size:16px}}
+ #practice{padding:14px 10px}.stage{grid-template-columns:104px 1fr}.tbtn{font-size:11.5px}.wits{grid-template-columns:1fr}.wit{min-height:52px}.lineup{gap:6px}.sus{grid-template-columns:1fr;padding:7px 10px}.sus .mug{display:none}.map{gap:2px;grid-template-columns:13px repeat(2,minmax(0,1fr)) 6px repeat(6,minmax(0,1fr))}.el .s{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <!-- shared brand sheet: colors, fonts and the button + directions standard. Loaded AFTER this page's own <style>. -->
@@ -143,13 +163,13 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
  <circle cx="56" cy="50" r="15" fill="#ffffffb0" stroke="#2f6f9f" stroke-width="4"/><path d="M67 61 80 76" stroke="#2f6f9f" stroke-width="6" stroke-linecap="round"/>
  <text x="56" y="56" text-anchor="middle" font-size="16" font-weight="900" fill="#e0675a" font-family="system-ui,sans-serif">?</text></svg></div>
 </section>
-<ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Ask the witnesses</span></li><li><i>2</i><span>Tap the element, then <b>Travel</b></span></li><li><i>3</i><span>Use the lab reports to <b>arrest</b></span></li></ol>
+<ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Ask the witnesses</span></li><li><i>2</i><span>Tap the element, then <b>Travel</b></span></li><li><i>3</i><span>Run lab tests, then <b>arrest</b></span></li></ol>
 <div class="dd-help"><span id="tourSlot"></span><details class="dd-tips"><summary>More tips</summary><ul>
  <li>New here? Start with <b>Detective Training</b>: no clock, and every clue comes with a note.</li>
  <li>Each witness costs 1 hour. A trip costs 3. A wrong trip costs 4.</li>
- <li>Use all the clues together. Only one element fits them all.</li>
  <li><b>💡 Hint</b> explains the clues you have heard. <b>👀 Show answer</b> earns no point.</li>
- <li>Read every 🧪 lab report. They tell you who the thief is.</li></ul></details></div>
+ <li>🧪 One lab test per stop. Pick tests that split the suspects.</li>
+ <li>Every thief you catch goes in your 📒 Case Book. Catch all 10 to open the final case.</li></ul></details></div>
 <nav class="modes" id="modes" aria-label="Choose a mode"></nav>
 <div class="main">
 <section class="card" id="practice">
@@ -162,6 +182,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
  <button class="btn dd-btn dd-wide hidden" id="nextBottom">Next stop →</button>
 </section>
 <details class="card side" id="refPanel"><summary>🧠 Detective's Handbook</summary><div class="body" id="refBody"></div></details>
+<details class="card side" id="bookPanel"><summary>📒 Case Book <span class="badge" id="bookChip" style="margin-left:auto;margin-right:6px">0 / 10</span></summary><div class="body"><p class="tip" style="margin-top:0">Catch all 10 Free Radicals to open the final case.</p><div class="bookgrid" id="bookGrid"></div></div></details>
 <details class="card side" id="journey"><summary>🧭 Chemistry Journey <span class="badge" id="jChip" style="margin-left:auto;margin-right:6px">Level 1</span></summary><div class="body">
  <div class="xprow"><span id="lvl">Level 1</span><div class="track"><div class="fill" id="xpFill"></div></div><span id="xpTxt">0 / 100 XP</span></div>
  <p class="tip" id="rankLine"></p>
@@ -180,9 +201,12 @@ const PLAYLIST='PLEaxsqCAZKoCKsxdsJLMbZTqSuBQF2z2f';
 const MODES=[
  {id:'train',title:'Detective Training',short:'Short case, no clock, a note on every clue',icon:'🔎',mb:'#e7f6e9',ma:'#7caf86',group:'Learn',legs:3,hours:null},
  {id:'case',title:'Case Files',short:'4 stops, 36 hours on the clock',icon:'🗂️',mb:'#e6f2ff',ma:'#82afd2',group:'Practice',legs:4,hours:36},
- {id:'chief',title:"Chief's Challenge",short:'5 stops, tougher clues, 38 hours',icon:'🚨',mb:'#fdeeed',ma:'#d98f87',group:'Test yourself',legs:5,hours:38}];
+ {id:'chief',title:"Chief's Challenge",short:'5 stops, tougher clues, 38 hours',icon:'🚨',mb:'#fdeeed',ma:'#d98f87',group:'Test yourself',legs:5,hours:38},
+ {id:'boss',title:'The Ringleader',short:'Final case: 6 stops, 44 hours',icon:'🎩',mb:'#f1eafc',ma:'#a58ad0',group:'Test yourself',legs:6,hours:44}];
 const GROUPS=['Learn','Practice','Test yourself'];
-const COST={ask:1,trip:3,wrong:4,warrant:3};
+const COST={ask:1,trip:3,wrong:4,warrant:3,test:2};
+/* Painted art (see ART-BRIEF.md): add a suspect id here once assets/sus-<id>.webp is in the repo; until then a raccoon emoji shows */
+const ART=[];
 const VIDEO_FOR={ions:['jNh0S62GrHg',0,'Cations and anions: finding the charges'],trends:['T6j9Gw1EyPU',0,'Periodic table trends'],
  electrolytes:['dtdiKtrVQ5Y',0,'Strong, weak and non electrolytes'],acidbase:['_3MEHX5yvzQ',0,'Properties of acids and bases']};
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
@@ -304,7 +328,7 @@ const SOL_WHY=s=>s.sol?`${s.f} dissolves in water`:`${s.f} does not dissolve in 
 const FIZZ_WHY=s=>s.fizz?`${s.f} is a carbonate: acid turns CO₃²⁻ into CO₂ gas, so it fizzes`:`${s.f} has no carbonate (CO₃²⁻), so acid makes no gas`;
 const COMP_WHY=s=>s.ionic?`${s.f} has a metal with nonmetals (ionic)`:`${s.f} has only nonmetals (molecular)`;
 function evidenceFor(c){const L=[];
- L.push({cat:'sol',text:c.sol?'A pinch of the sample <b>dissolved</b> in water.':'The sample would <b>not dissolve</b> in water.',test:s=>s.sol===c.sol,why:SOL_WHY,tip:'Solubility (Green Sheet): Na⁺, K⁺ and NH₄⁺ compounds dissolve. Most chlorides dissolve. Most carbonates do <b>not</b>. Sugar, acids and ammonia dissolve.'});
+ L.push({cat:'sol',text:c.sol?'A little of the sample <b>dissolved</b> in water.':'The sample would <b>not dissolve</b> in water.',test:s=>s.sol===c.sol,why:SOL_WHY,tip:'Solubility (Green Sheet): Na⁺, K⁺ and NH₄⁺ compounds dissolve. Most chlorides dissolve. Most carbonates do <b>not</b>. Sugar, acids and ammonia dissolve.'});
  if(c.bulb)L.push({cat:'bulb',video:'electrolytes',text:c.bulb==='bright'?'In water, it made the conductivity bulb glow <b>brightly</b>.':c.bulb==='dim'?'In water, it made the conductivity bulb glow <b>dimly</b>.':'In water, the conductivity bulb stayed <b>dark</b>.',test:s=>s.bulb===c.bulb,why:BULB_WHY,
   tip:'Bulb test: bright = strong electrolyte (soluble ionic compounds, strong acids and bases). Dim = weak electrolyte (weak acids and bases, like vinegar and ammonia). Dark = nonelectrolyte (molecular, like sugar).'});
  if(c.lit)L.push({cat:'lit',video:'acidbase',text:c.lit==='red'?'Its solution turned <b>blue litmus red</b>.':c.lit==='blue'?'Its solution turned <b>red litmus blue</b>.':'Its solution did <b>not change</b> red or blue litmus.',test:s=>s.lit===c.lit,why:LIT_WHY,
@@ -313,6 +337,18 @@ function evidenceFor(c){const L=[];
  L.push({cat:'fizz',text:c.fizz?'It <b>fizzed</b> when a drop of acid was added.':'It did <b>not fizz</b> when a drop of acid was added.',test:s=>s.fizz===c.fizz,why:FIZZ_WHY,tip:'Carbonates (CO₃²⁻) fizz with acid: they give off CO₂ gas.'});
  L.push({cat:'comp',text:c.ionic?'Element analysis: it contains a <b>metal</b> and at least one nonmetal.':'Element analysis: it contains <b>only nonmetals</b>.',test:s=>s.ionic===c.ionic,why:COMP_WHY,tip:'Metal + nonmetal = ionic compound. Only nonmetals = molecular compound (acids and ammonia are molecular).'});
  return L}
+/* The five bench tests. A test that needs a solution (bulb, litmus) on a sample that will not dissolve reports "did not dissolve" instead. */
+const TESTS=[{cat:'sol',icon:'💧',name:'Add water'},{cat:'bulb',icon:'🔌',name:'Bulb test'},{cat:'lit',icon:'📄',name:'Litmus'},{cat:'flame',icon:'🔥',name:'Flame test'},{cat:'fizz',icon:'🧴',name:'Acid drop'}];
+const SHORT={sol:s=>s.sol?'dissolves':'does not dissolve',bulb:s=>s.bulb?s.bulb+' bulb':'no solution',lit:s=>s.lit==='red'?'blue litmus → red':s.lit==='blue'?'red litmus → blue':s.lit==='none'?'litmus no change':'no solution',flame:s=>s.flame==='none'?'no flame color':s.flame+' flame',fizz:s=>s.fizz?'fizzes':'no fizz'};
+/* the question asked after a test: what does the result mean? */
+function interp(cat,c){
+ if(cat==='flame'){const O={yellow:'Sodium ions, Na⁺',lilac:'Potassium ions, K⁺','orange-red':'Calcium ions, Ca²⁺',none:'No Na⁺, K⁺ or Ca²⁺ ions'};
+  return {q:c.flame==='none'?'No new flame color. What does that tell you?':`${/^[aeio]/.test(c.flame)?'An':'A'} ${c.flame} flame. Which ion is in the sample?`,options:Object.values(O),answer:O[c.flame],why:'Each metal ion gives its own flame color: Na⁺ yellow, K⁺ lilac, Ca²⁺ orange-red.'}}
+ if(cat==='lit'){const O={red:'It is an acid',blue:'It is a base',none:'It is neutral'};return {q:'What does the litmus tell you?',options:Object.values(O),answer:O[c.lit],why:'Acids turn blue litmus red. Bases turn red litmus blue. Neutral solutions change neither.'}}
+ if(cat==='bulb'){const O={bright:'Many ions: a strong electrolyte',dim:'A few ions: a weak electrolyte',dark:'No ions: a nonelectrolyte'};return {q:'What does the bulb tell you?',options:Object.values(O),answer:O[c.bulb],why:'Ions carry the current. More ions in the water, brighter bulb.'}}
+ if(cat==='fizz')return c.fizz?{q:'It fizzed. What made the gas?',options:['Carbonate, CO₃²⁻ (the gas is CO₂)','Chloride, Cl⁻','Hydroxide, OH⁻'],answer:'Carbonate, CO₃²⁻ (the gas is CO₂)',why:'Acid + carbonate makes CO₂ gas and water. Chlorides and hydroxides make no gas with acid.'}:
+  {q:'No fizz. What does that tell you?',options:['It has no carbonate, CO₃²⁻','It must be an acid','It will not dissolve in water'],answer:'It has no carbonate, CO₃²⁻',why:'Only carbonates fizz with acid. No fizz rules out CaCO₃ and Na₂CO₃, nothing more.'};
+ return {q:c.sol?'It dissolved. Which suspect does that clear?':'It did not dissolve. Which suspect fits?',options:['Lyme Stone, CaCO₃','Ash Soda, Na₂CO₃','Sal Tee, NaCl'],answer:'Lyme Stone, CaCO₃',why:'Most carbonates do not dissolve in water, so CaCO₃ is the only suspect that stays solid. Na₂CO₃ does dissolve: sodium compounds are soluble.'}}
 function pickEvidence(c,k){const all=evidenceFor(c);k=Math.min(k,all.length);const fits=t=>SUS.filter(s=>t.every(x=>x.test(s))).length===1,solo=x=>SUS.filter(x.test).length===1;
  for(let i=0;i<300;i++){const t=shuf(all).slice(0,k);if(!fits(t))continue;if(i<200&&t.some(solo))continue;return t}
  for(let i=0;i<300;i++){const t=shuf(all).slice(0,k);if(fits(t))return t}return all}
@@ -324,10 +360,11 @@ const WHO=['👩‍🔬 Lab tech','🧹 Custodian','🎓 Grad student','💂 Sec
 const SAY=[d=>`“They said they were headed to an element ${d}.”`,d=>`“I saw the ticket. It was for an element ${d}.”`,d=>`“All I caught was this: the next stop is an element ${d}.”`,d=>`“They asked which train goes to an element ${d}.”`];
 const RANKS=[[0,'Rookie'],[1,'Investigator'],[3,'Detective'],[6,'Inspector'],[10,'Chief']];
 const rankOf=n=>RANKS.filter(r=>n>=r[0]).pop()[1];
-function makeCase(modeId,course){const m=MODES.find(x=>x.id===modeId),pool=poolFor(course),route=shuf(pool).slice(0,m.legs),culprit=pick(SUS);
+function makeCase(modeId,course){const m=MODES.find(x=>x.id===modeId),pool=poolFor(course),route=shuf(pool).slice(0,m.legs),cm=modeId==='boss'?'chief':modeId,
+  fresh=SUS.filter(x=>!(J.caught||{})[x.id]),culprit=modeId!=='boss'&&fresh.length&&Math.random()<.75?pick(fresh):pick(SUS);   /* thieves not yet in the Case Book come up more often */
  return {mode:modeId,course,pool,L:m.legs,hours:m.hours,hours0:m.hours,route,culprit,item:pick(ITEMS),place:pick(PLACES),
-  legs:route.map(a=>{const cl=pickClues(a,pool,modeId,course),who=shuf(WHO).slice(0,3),say=shuf(SAY);return {a,clues:cl.map((c,i)=>({...c,who:who[i],line:say[i](c.desc)}))}}),
-  evid:pickEvidence(culprit,Math.min(m.legs,4)),leg:0,phase:'leg',heard:[false,false,false],tried:[],sel:null,wrong:0,help:0,susTried:[]}}
+  legs:route.map(a=>{const cl=pickClues(a,pool,cm,course),who=shuf(WHO).slice(0,3),say=shuf(SAY);return {a,clues:cl.map((c,i)=>({...c,who:who[i],line:say[i](c.desc)}))}}),
+  samples:Math.min(m.legs,4),tests:[],ran:[],sampleUsed:false,stage:null,leg:0,phase:'leg',heard:[false,false,false],tried:[],sel:null,wrong:0,help:0,susTried:[]}}
 
 /* ============================ ENGINE ============================ */
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -338,10 +375,16 @@ let C=null;   /* the case being played */
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(window.ddParty&&ddParty.celebrate())return;const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<50;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
 /* journey */
-const JK=GAME_KEY+'-journey',jBlank=()=>({xp:0,correct:0,best:0,cases:0,clean:0,chief:0,modes:{},badges:{}});let J=jBlank();try{J=Object.assign(jBlank(),JSON.parse(localStorage.getItem(JK)||'{}'))}catch(e){}
+const JK=GAME_KEY+'-journey',jBlank=()=>({xp:0,correct:0,best:0,cases:0,clean:0,chief:0,boss:0,caught:{},modes:{},badges:{}});let J=jBlank();try{J=Object.assign(jBlank(),JSON.parse(localStorage.getItem(JK)||'{}'))}catch(e){}
+const caughtN=j=>SUS.filter(x=>j.caught&&j.caught[x.id]).length,bossOpen=()=>caughtN(J)>=SUS.length,locked=m=>m.id==='boss'&&!bossOpen();
+if(locked({id:state.mode}))state.mode=MODES[0].id;
+const mug=x=>ART.includes(x.id)?`<img class="mugimg" src="assets/sus-${x.id}.webp" alt="">`:'🦝';
 const BADGES=[['first','🌱 First Lead','Find one stop on your own',j=>j.correct>=1],['ten','🔟 Ten Leads','10 stops on your own',j=>j.correct>=10],['fifty','🏅 Fifty Leads','50 stops on your own',j=>j.correct>=50],
  ['s5','🔥 Hot Trail','5 in a row',j=>j.best>=5],['case1','🕵️ Case Closed','Catch your first thief',j=>j.cases>=1],['case5','📁 Five Cases','Close 5 cases',j=>j.cases>=5],
- ['clean','✨ Clean Chase','Close a case with no wrong trips',j=>j.clean>=1],['chief','🚨 Chief Material',"Close a Chief's Challenge",j=>j.chief>=1],['all','🧭 Explorer','Every mode',j=>MODES.every(m=>j.modes[m.id])]];
+ ['clean','✨ Clean Chase','Close a case with no wrong trips',j=>j.clean>=1],['chief','🚨 Chief Material',"Close a Chief's Challenge",j=>j.chief>=1],['book','📒 Full Case Book','Catch all 10 Free Radicals',j=>caughtN(j)>=SUS.length],['boss','🎩 Caught the Catalyst','Close the final case',j=>j.boss>=1],['all','🧭 Explorer','Training, Case Files and Chief',j=>MODES.every(m=>m.id==='boss'||j.modes[m.id])]];
+function renderBook(){const n=caughtN(J);$('bookChip').textContent=`${n} / ${SUS.length}`;
+ $('bookGrid').innerHTML=SUS.map(x=>{const k=J.caught[x.id]||0;return `<div class="bk ${k?'got':''}"><b>${k?mug(x):'❔'} ${x.who}</b>${x.f} · ${x.what}<span class="tag">${k?`Caught${k>1?' ×'+k:''}`:'At large'}</span>${k?`<span class="rap">${TESTS.map(t=>t.icon+' '+SHORT[t.cat](x)).join('<br>')}</span>`:''}</div>`}).join('')+
+  `<div class="bk boss ${J.boss?'got':''}"><b>🎩 The Catalyst</b>The ringleader. Never used up, never caught.<span class="tag">${J.boss?`Caught${J.boss>1?' ×'+J.boss:''}`:n>=SUS.length?'The final case is open: pick The Ringleader':`Locked: catch ${SUS.length-n} more`}</span></div>`}
 function saveJ(){try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}}
 function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textContent=`Level ${l} • ${J.xp} XP`;$('lvl').textContent='Level '+l;$('xpFill').style.width=i+'%';$('xpTxt').textContent=i+' / 100 XP';
  $('rankLine').innerHTML=`Rank: <b>${rankOf(J.cases)}</b> · Cases closed: <b>${J.cases}</b>`;
@@ -353,8 +396,8 @@ function fb(k,h){$('fb').className='fb '+k;$('fb').innerHTML=h}
 /* Stats (track.js): ONE ddTrack per question (each stop, and the arrest), at the first miss or when it ends */
 function ddLog(ok,slip){try{const q=state.q;if(!q||q.ddLogged)return;q.ddLogged=1;if(!window.ddTrack)return;const m=MODES.find(x=>x.id===state.mode);
  window.ddTrack({game:GAME_ID,course:state.course,mode:m?m.title:state.mode,topic:q.topic,correct:!!ok,slip:ok?'':(slip||'other'),sec:Math.round((Date.now()-(state.t0||Date.now()))/1000)})}catch(e){}}
-function buildModes(){const fresh=!J.xp&&!J.correct;$('modes').innerHTML=GROUPS.map(g=>[g,MODES.filter(m=>m.group===g)]).filter(([,ms])=>ms.length).map(([g,ms],gi)=>`<h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode ${m.id===state.mode?'on':''}" aria-pressed="${m.id===state.mode}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic">${m.icon}</span><b>${m.title}${fresh&&m===MODES[0]?'<span class="dd-start">Start here</span>':''}</b><small>${m.short}</small></button>`).join('')).join('');
- $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{state.mode=b.dataset.m;ui.mode=state.mode;saveUI();buildModes();newCase();goTop()})}
+function buildModes(){const fresh=!J.xp&&!J.correct;$('modes').innerHTML=GROUPS.map(g=>[g,MODES.filter(m=>m.group===g)]).filter(([,ms])=>ms.length).map(([g,ms],gi)=>`<h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode ${m.id===state.mode?'on':''}${locked(m)?' locked':''}" aria-pressed="${m.id===state.mode}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic">${m.icon}</span><b>${m.title}${fresh&&m===MODES[0]?'<span class="dd-start">Start here</span>':''}</b><small>${locked(m)?`🔒 Catch all 10 thieves first (${caughtN(J)}/${SUS.length})`:m.short}</small></button>`).join('')).join('');
+ $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{if(b.classList.contains('locked')){toast('Catch all 10 Free Radicals first. Your Case Book shows who is left.');return}state.mode=b.dataset.m;ui.mode=state.mode;saveUI();buildModes();newCase();goTop()})}
 /* Scrolling: only through ddView (embed.js), never scrollIntoView */
 function goTop(){if(window.ddView){ddView.toQuestion($('practice'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion($('practice'),{behavior:'auto'}),250)}}
 function buildCourses(){$('coursePick').innerHTML=COURSES.map(c=>`<button type="button" class="${c===state.course?'on':''}" aria-pressed="${c===state.course}" data-c="${c}">CHEM ${c}</button>`).join('');
@@ -365,8 +408,43 @@ const hereEl=()=>C.leg>0?C.route[C.leg-1]:null;
 function barHTML(){const steps=C.L+1,cur=C.phase==='leg'?C.leg:C.L;
  return `<span class="chip">📁 ${C.phase==='leg'?`Stop ${C.leg+1} of ${C.L}`:'The arrest'} <span class="dots" aria-hidden="true">${Array.from({length:steps},(_,i)=>`<i class="${i<cur||C.phase==='won'?'done':i===cur?'now':''}"></i>`).join('')}</span></span>`+
   (C.hours0==null?'<span class="chip">⏱ No clock in training</span>':`<span class="chip clock ${C.hours<=8?'low':''}">⏱ <span id="hrs">${Math.max(0,C.hours)}</span> hours left</span>`)}
-function evHTML(){const n=Math.min(C.evid.length,(C.phase==='leg'?C.leg:C.L)+1);if(!n)return '';const fresh=C.phase==='leg'&&C.leg<C.evid.length;
- return `<div class="ev" id="evBox"><small>🧪 Lab reports on the thief's substance (${n} of ${C.evid.length})</small><ol>${C.evid.slice(0,n).map((x,i)=>`<li>${x.text}${fresh&&i===n-1?' <b style="color:#2e8a6b">New</b>':''}</li>`).join('')}</ol></div>`}
+/* ---------- crime lab bench ---------- */
+const sampleHere=()=>C.phase==='leg'&&C.leg<C.samples&&!C.sampleUsed;
+const fitN=()=>SUS.filter(x=>C.tests.every(t=>t.ev.test(x))).length;
+function benchSVG(cat,c){const W='viewBox="0 0 150 120" role="img"',beaker=liq=>`<path d="M45 30v70a8 8 0 0 0 8 8h44a8 8 0 0 0 8-8V30" fill="#fff" stroke="#7fa6c2" stroke-width="3"/><path d="M47 58h56v42a6 6 0 0 1-6 6H53a6 6 0 0 1-6-6z" fill="${liq}"/>`;
+ if(cat==='flame'){const col={yellow:'#f6c531',lilac:'#b99be6','orange-red':'#f0652f',none:'#7cb9f2'}[c.flame];
+  return `<svg ${W} aria-label="Flame test"><rect x="62" y="84" width="26" height="26" rx="3" fill="#9aa7b2"/><rect x="52" y="108" width="46" height="6" rx="3" fill="#6f7c87"/><path class="fl" d="M75 20c14 18 20 30 20 42a20 20 0 0 1-40 0c0-12 6-24 20-42z" fill="${col}" opacity=".92"/><path class="fl" d="M75 50c7 9 9 14 9 19a9 9 0 0 1-18 0c0-5 2-10 9-19z" fill="#e6f4ff"/><path d="M122 36 90 60" stroke="#5c6a75" stroke-width="3" stroke-linecap="round"/><circle cx="88" cy="61" r="4" fill="none" stroke="#5c6a75" stroke-width="2.5"/></svg>`}
+ if(cat==='bulb'){const b=c.bulb,fill=b==='bright'?'#ffe14d':b==='dim'?'#f1e3a0':'#dfe3e7';
+  return `<svg ${W} aria-label="Conductivity bulb test">${beaker('#d8eefb')}<path d="M62 50v40M88 50v40" stroke="#5c6a75" stroke-width="4" stroke-linecap="round"/><path d="M62 50V30h8M88 50V30h-8" fill="none" stroke="#5c6a75" stroke-width="2.5"/>${b==='dark'?'':`<circle class="halo" cx="75" cy="18" r="${b==='bright'?17:12}" fill="#ffe98a" opacity="${b==='bright'?.8:.35}"/>`}<circle cx="75" cy="18" r="9" fill="${fill}" stroke="#8a8f94" stroke-width="2"/><rect x="70" y="26" width="10" height="6" rx="1.5" fill="#8a8f94"/></svg>`}
+ if(cat==='lit'){const red='#e9837b',blue='#7ea8e8',rTip=c.lit==='blue'?blue:red,bTip=c.lit==='red'?red:blue;
+  return `<svg ${W} aria-label="Litmus test">${beaker('#d8eefb')}<rect x="58" y="12" width="11" height="74" rx="2" fill="${red}"/><rect class="fin" x="58" y="60" width="11" height="26" rx="2" fill="${rTip}"/><rect x="82" y="12" width="11" height="74" rx="2" fill="${blue}"/><rect class="fin" x="82" y="60" width="11" height="26" rx="2" fill="${bTip}"/><text x="53" y="22" text-anchor="end" font-size="10" font-weight="700" fill="#b0463c">red</text><text x="98" y="22" font-size="10" font-weight="700" fill="#3c64b0">blue</text></svg>`}
+ if(cat==='fizz'){const bubs=c.fizz?[[62,0],[75,.3],[88,.6],[69,.9],[82,1.1]].map(([x,d])=>`<circle class="bub" cx="${x}" cy="88" r="4" fill="#fff" stroke="#7fa6c2" stroke-width="1.5" style="animation-delay:${d}s"/>`).join(''):'';
+  return `<svg ${W} aria-label="Acid drop test"><path d="M30 92q45 26 90 0" fill="#fff" stroke="#7fa6c2" stroke-width="3"/><ellipse cx="75" cy="95" rx="22" ry="6" fill="#e3e8ec"/><path d="M75 16v32" stroke="#7fa6c2" stroke-width="7" stroke-linecap="round"/><path d="M75 8v8" stroke="#e0675a" stroke-width="11" stroke-linecap="round"/><path class="fin" d="M75 56c4 6 5 8 5 11a5 5 0 0 1-10 0c0-3 1-5 5-11z" fill="#f3c56b"/>${bubs}</svg>`}
+ return `<svg ${W} aria-label="Add water test">${beaker('#d8eefb')}${c.sol?'<text x="75" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#4c7f9f">clear</text>':'<path class="fin" d="M52 104q23-20 46 0z" fill="#f6f6f2" stroke="#aab2b9" stroke-width="1.5"/>'}<path d="M114 20 97 50" stroke="#9aa7b2" stroke-width="4" stroke-linecap="round"/></svg>`}
+function stageHTML(st){return `<div class="stage"><div>${benchSVG(st.eff,C.culprit)}</div><div>`+(st.pending?`<div class="obs">${st.note}${st.ev.text}</div><div class="iq">${st.q.q}</div><div class="ichoices">${st.q.options.map((o,i)=>`<button type="button" class="ich${st.wrong.includes(o)?' wrong':''}" data-i="${i}" ${st.wrong.includes(o)?'disabled':''}>${o}</button>`).join('')}</div>${st.wrong.length?`<div class="iwhy">🔎 Not quite. ${st.ev.tip}</div>`:''}`:
+ `<div class="iwhy" style="margin-top:0">${st.note}${st.first?'✅':'👉'} <b>${st.q.answer}.</b> ${st.q.why}</div>`)+'</div></div>'}
+function labHTML(){const st=C.stage,busy=st&&st.pending,can=!state.done&&!busy&&(sampleHere()||C.phase==='warrant')&&TESTS.some(t=>!C.ran.includes(t.cat));
+ let h=`<small>🧪 Crime lab${C.tests.length?` · ${pl(C.tests.length,'test')} run`:''}</small>`;
+ if(C.tests.length)h+=`<ol>${C.tests.map(t=>`<li>${t.ev.text}</li>`).join('')}</ol>`;
+ if(C.mode==='train'&&C.tests.length)h+=`<p class="fit">Suspects that still fit: ${fitN()} of ${SUS.length}</p>`;
+ if(can)h+=`<div>${C.phase==='leg'?'The thief left a sample here. There is enough for <b>one</b> test. Pick it:':`Not sure yet? Run another test${C.hours0!=null?` (${COST.test} hours each)`:''}:`}</div><div class="tests">${TESTS.map(t=>`<button type="button" class="tbtn" data-t="${t.cat}" ${C.ran.includes(t.cat)?'disabled':''}><span aria-hidden="true">${t.icon}</span>${t.name}</button>`).join('')}</div>`;
+ else if(C.phase==='leg'&&!st&&C.leg>=C.samples)h+='<div>No sample at this stop. The trail is hot: keep moving!</div>';
+ else if(C.phase==='leg'&&!st&&!C.tests.length&&state.done)h+='<div>The sample here was not tested.</div>';
+ if(st)h+=stageHTML(st);return h}
+function drawLab(){const b=$('labBox');if(!b)return;b.innerHTML=labHTML();b.querySelectorAll('.tbtn').forEach(x=>x.onclick=()=>runTest(x.dataset.t));b.querySelectorAll('.ich').forEach(x=>x.onclick=()=>answerLab(+x.dataset.i))}
+function trackLab(ok){try{if(!window.ddTrack)return;const m=MODES.find(x=>x.id===state.mode);window.ddTrack({game:GAME_ID,course:state.course,mode:m.title,topic:'Lab tests',correct:!!ok,slip:ok?'':'other',sec:Math.round((Date.now()-C.stage.t0)/1000)})}catch(e){}}
+function runTest(cat){if(state.done||(C.stage&&C.stage.pending)||C.ran.includes(cat))return;
+ if(C.phase==='warrant'){if(spend(COST.test))return lose()}else if(sampleHere())C.sampleUsed=true;else return;
+ const c=C.culprit,noSol=!c.sol&&cat!=='flame'&&cat!=='fizz',eff=noSol?'sol':cat;   /* bulb and litmus need a solution */
+ (noSol?['sol','bulb','lit']:[cat]).forEach(x=>C.ran.includes(x)||C.ran.push(x));
+ const ev=evidenceFor(c).find(x=>x.cat===eff),q=interp(eff,c);q.options=shuf(q.options);
+ C.stage={cat,eff,ev,q,pending:true,wrong:[],first:false,t0:Date.now(),note:noSol&&cat!=='sol'?`You stirred it into water for the ${cat==='bulb'?'bulb':'litmus'} test. `:''};
+ if($('hintBox').classList.contains('on'))hint();fb('','');drawLab()}
+function closeStage(first){const st=C.stage;st.pending=false;st.first=first;C.tests.push({cat:st.eff,ev:st.ev})}
+function answerLab(i){const st=C.stage;if(!st||!st.pending)return;const o=st.q.options[i];
+ if(o!==st.q.answer){if(!st.wrong.length)trackLab(false);st.wrong.push(o)}
+ else{const first=!st.wrong.length;if(first){trackLab(true);J.xp+=5;saveJ();renderJ()}closeStage(first);$('hintBox').className='hintbox'}
+ drawLab()}
 function mapHTML(){const pool=C.pool,maxP=Math.max(...pool.map(e=>e.period)),cols=[1,2,0,13,14,15,16,17,18],here=hereEl(),seen=C.route.slice(0,Math.max(0,C.leg-1));
  let h='<span class="gh"></span>'+cols.map(g=>g?`<span class="gh">${g}<br>${GA(g)}</span>`:'<span class="gh"></span>').join('');
  for(let p=1;p<=maxP;p++){h+=`<span class="ph" title="Period ${p}">${p}</span>`;
@@ -380,21 +458,21 @@ function witHTML(c,i){const heard=C.heard[i];return heard?`<div class="wit heard
  `<button type="button" class="wit" data-w="${i}"><span class="who">${c.who}</span><span class="ask">🗣 Tap to ask${C.hours0!=null?' (1 hour)':''}</span></button>`}
 function drawWits(){const w=$('witnesses');if(!w)return;const leg=C.legs[C.leg];w.innerHTML=leg.clues.map(witHTML).join('');
  w.querySelectorAll('button.wit').forEach(b=>b.onclick=()=>{if(state.done)return;const i=+b.dataset.w;C.heard[i]=true;if(C.hours0!=null&&C.hours>1)C.hours-=COST.ask;drawWits();drawBar();if($('hintBox').classList.contains('on'))hint()})}
-function renderLeg(){const leg=C.legs[C.leg],here=hereEl();state.q={topic:'Periodic table clues',video:(leg.clues.find(c=>c.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();C.heard=[false,false,false];C.tried=[];C.sel=null;
+function renderLeg(){const leg=C.legs[C.leg],here=hereEl();state.q={topic:'Periodic table clues',video:(leg.clues.find(c=>c.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();C.heard=[false,false,false];C.tried=[];C.sel=null;C.sampleUsed=false;C.stage=null;
  $('checkBtn').textContent='🚆 Travel there';$('nextBottom').textContent=C.leg===C.L-1?'Make the arrest →':'Next stop →';
  const where=here?`<b class="where">📍 ${here.name} Station (${here.sym})</b><br>You picked up the trail. The thief already left on the Electron Express.`:
-  `<b class="where">📍 Crime scene: ${C.place}</b><br>A masked raccoon from the <b>Free Radicals</b> gang stole ${C.item}! The thief jumped on the Electron Express, which stops at every element.`;
- $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief">${where}</div>${evHTML()}
+  `<b class="where">📍 Crime scene: ${C.place}</b><br>${C.mode==='boss'?`<b>The Catalyst</b>, ringleader of the Free Radicals, stole ${C.item}! A catalyst is never used up, and this one has never been caught. It carries one gang member's substance as a disguise.`:`A masked raccoon from the <b>Free Radicals</b> gang stole ${C.item}! The thief jumped on the Electron Express, which stops at every element.`}`;
+ $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief">${where}</div><div class="lab" id="labBox"></div>
   <p class="prompt">Ask the witnesses. Where did the thief go next?</p><div class="wits" id="witnesses"></div>
   <p class="tip">Tap the element that fits <b>all</b> the clues.</p><div class="map" id="map" role="group" aria-label="Periodic table map. Tap an element to choose it."></div>
   <div class="legend"><span><i style="background:#eaf3fc"></i>metal</span><span><i style="background:#e6f5e6"></i>metalloid</span><span><i style="background:#fff6da"></i>nonmetal</span><span>Each box: atomic number, symbol, atomic mass</span>${C.pool.some(e=>e.period>=4)?'<span>⋯ transition metals (not in this chase)</span>':''}</div>
   <p class="pickline" id="pickLine" aria-live="polite">Selected: none yet</p>`;
- drawWits();drawMap();resetRow();video();stats()}
-function renderWarrant(){state.q={topic:'Substance tests',video:(C.evid.find(x=>x.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();C.sel=null;C.susTried=[];const here=hereEl();
+ drawLab();drawWits();drawMap();resetRow();video();stats()}
+function renderWarrant(){state.q={topic:'Substance tests',video:(C.tests.map(t=>t.ev).find(x=>x.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();C.sel=null;C.susTried=[];C.stage=null;const here=hereEl();
  $('checkBtn').textContent='🚨 Make the arrest';$('nextBottom').textContent='New case →';
- $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief"><b class="where">📍 ${here.name} Station (${here.sym})</b><br>The trail ends here. The thief is hiding in the station lab! Every Free Radical carries one signature substance. Which one matches the lab reports?</div>${evHTML()}
-  <p class="prompt">Who is the thief?</p><div class="lineup" id="lineup"></div>`;
- drawLineup();resetRow();video();stats()}
+ $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief"><b class="where">📍 ${here.name} Station (${here.sym})</b><br>The trail ends here. ${C.mode==='boss'?'The Catalyst is hiding in the station lab, disguised as one of the gang. Which substance matches your lab tests?':'The thief is hiding in the station lab! Every Free Radical carries one signature substance. Which one matches your lab tests?'}</div><div class="lab" id="labBox"></div>
+  <p class="prompt">${C.mode==='boss'?'Who is The Catalyst disguised as?':'Who is the thief?'}</p><div class="lineup" id="lineup"></div>`;
+ drawLab();drawLineup();resetRow();video();stats()}
 function drawLineup(){const l=$('lineup');l.innerHTML=SUS.map(s=>{const no=C.susTried.includes(s);return `<button type="button" class="sus${C.sel===s?' sel':''}${no?' wrong':''}${state.done&&s===C.culprit?' right':''}" data-s="${s.id}" aria-pressed="${C.sel===s}" ${no||state.done?'disabled':''}><span class="mug" aria-hidden="true">🦝</span><b>${s.who}</b><span class="f">${s.f} <small>${s.what}</small></span></button>`}).join('');
  l.querySelectorAll('.sus').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=SUS.find(s=>s.id===b.dataset.s);drawLineup()})}
 function resetRow(){$('hintBox').className='hintbox';$('hintBox').innerHTML='';fb('','');$('nextBottom').classList.add('hidden');$('btnRow').classList.remove('hidden');$('newBtn').hidden=false;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=false);
@@ -406,21 +484,22 @@ function spend(h){if(C.hours0==null)return false;C.hours-=h;drawBar();return C.h
 function miss(msg){if(!state.missed){state.missed=true;ddLog(false,'')}state.streak=0;stats();fb('bad',msg)}
 function endRow(){state.done=true;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);$('btnRow').classList.add('hidden');$('newBtn').hidden=true;$('nextBottom').classList.remove('hidden');$('hintBox').className='hintbox';
  const a=document.activeElement;if(!a||a===document.body||a.disabled)$('nextBottom').focus({preventScroll:true})}
-function finishLeg(revealed){const leg=C.legs[C.leg],a=leg.a;ddLog(!revealed&&!state.missed,revealed?'shown':'');endRow();C.heard=[true,true,true];C.sel=a;drawWits();drawMap();
+function finishLeg(revealed){const leg=C.legs[C.leg],a=leg.a;if(C.stage&&C.stage.pending)closeStage(false);ddLog(!revealed&&!state.missed,revealed?'shown':'');endRow();C.heard=[true,true,true];C.sel=a;drawLab();drawWits();drawMap();
  const hit=$('map').querySelector(`.el[data-z="${a.z}"]`);if(hit){hit.classList.remove('sel');hit.classList.add('hit')}$('pickLine').innerHTML=`The trail leads to <b>${nm(a)}</b>.`;
  const why=`<ul>${leg.clues.map(c=>`<li>${c.ok}</li>`).join('')}</ul>`;
  if(revealed){state.assist++;state.streak=0;C.help++;fb('good',`👀 The thief went to <b>${nm(a)}</b>.${why}<small>Assisted: no point this time.</small>`);award(true)}
  else{spend(COST.trip);if(!state.missed){state.correct++;state.streak++;confetti();award(false)}fb('good',`✅ ${state.missed?'There it is.':'Right on the trail!'} The thief went to <b>${nm(a)}</b>.${why}`)}stats()}
 function lose(){state.done=true;C.phase='lost';ddLog(false,'time');endRow();$('nextBottom').textContent='New case →';const rest=C.route.slice(C.leg).map(nm).join(' → ');drawBar();
- if($('map'))drawMap();if($('lineup'))drawLineup();
- fb('bad',`⏰ <b>Out of time.</b> The thief got away with ${C.item}.<br>${rest?`The rest of the trail was: <b>${rest}</b>.<br>`:''}The thief was <b>${C.culprit.who}</b> (${C.culprit.f}):<ul>${C.evid.map(x=>`<li>${x.why(C.culprit)}.</li>`).join('')}</ul>Try a new case. Ask fewer witnesses only when you are sure, and use 💡 Hint: it is free.`)}
-function win(revealed){C.phase='won';ddLog(!revealed&&!state.missed,revealed?'shown':'');endRow();drawLineup();drawBar();const s=C.culprit,why=`<ul>${C.evid.map(x=>`<li>${x.why(s)}.</li>`).join('')}</ul>`;
- if(revealed){state.assist++;state.streak=0;fb('good',`👀 The thief is <b>${s.who}</b>, who carries ${s.f} (${s.what}).${why}<small>Assisted: this case does not count toward your rank.</small>`);award(true);stats();return}
+ if(C.stage&&C.stage.pending)C.stage=null;drawLab();if($('map'))drawMap();if($('lineup'))drawLineup();
+ fb('bad',`⏰ <b>Out of time.</b> The thief got away with ${C.item}.<br>${rest?`The rest of the trail was: <b>${rest}</b>.<br>`:''}The thief was <b>${C.culprit.who}</b> (${C.culprit.f}):<ul>${evidenceFor(C.culprit).filter(x=>x.cat!=='comp').map(x=>`<li>${x.why(C.culprit)}.</li>`).join('')}</ul>Try a new case. Ask fewer witnesses only when you are sure, and use 💡 Hint: it is free.`)}
+function win(revealed){C.phase='won';ddLog(!revealed&&!state.missed,revealed?'shown':'');if(C.stage&&C.stage.pending)closeStage(false);endRow();drawLab();drawLineup();drawBar();const s=C.culprit,why=`<ul>${(C.tests.length?C.tests.map(t=>t.ev):evidenceFor(s).filter(x=>x.cat!=='comp')).map(x=>`<li>${x.why(s)}.</li>`).join('')}</ul>`;
+ if(revealed){state.assist++;state.streak=0;fb('good',`👀 The thief is <b>${s.who}</b>, who carries ${s.f} (${s.what}).${why}<small>Assisted: this case does not count toward your rank or Case Book.</small>`);award(true);stats();return}
  const first=!state.missed,r0=rankOf(J.cases);if(first){state.correct++;state.streak++}
- if(!C.help){J.cases++;if(!C.wrong&&first)J.clean++;if(C.mode==='chief')J.chief++}
- if(window.ddParty&&ddParty.big)try{ddParty.big()}catch(e){}confetti();award(!first,first?20:0);const r1=rankOf(J.cases);
- fb('good',`🎉 <b>Case closed!</b> You caught <b>${s.who}</b> with ${C.item}${C.hours0!=null?` and ${Math.max(0,C.hours)} hours to spare`:''}.${why}${C.help?'<small>You used Show answer on this case, so it does not count toward your rank.</small>':r1!==r0?`<b>Promotion: you are now ${an(r1)}!</b>`:`Rank: <b>${r1}</b> · Cases closed: ${J.cases}`}`);stats()}
-function check(){if(state.done)return;
+ const open0=bossOpen();if(!C.help){J.cases++;if(!C.wrong&&first)J.clean++;if(C.mode==='chief')J.chief++;if(C.mode==='boss')J.boss++;else J.caught[s.id]=(J.caught[s.id]||0)+1}
+ if(window.ddParty&&ddParty.big)try{ddParty.big()}catch(e){}confetti();award(!first,first?20:0);renderBook();if(!open0&&bossOpen()){buildModes();toast('🎩 All 10 caught! The Ringleader case is open.')}const r1=rankOf(J.cases);
+ fb('good',`🎉 <b>Case closed!</b> You caught <b>${C.mode==='boss'?`The Catalyst</b>, disguised as <b>${s.who}`:s.who}</b> with ${C.item}${C.hours0!=null?` and ${Math.max(0,C.hours)} hours to spare`:''}.${why}${!C.help&&C.mode!=='boss'?`📒 ${s.who} is in your Case Book: ${caughtN(J)} of ${SUS.length} caught.<br>`:''}${C.help?'<small>You used Show answer on this case, so it does not count toward your rank or Case Book.</small>':r1!==r0?`<b>Promotion: you are now ${an(r1)}!</b>`:`Rank: <b>${r1}</b> · Cases closed: ${J.cases}`}`);stats()}
+function check(){if(state.done)return;if(C.stage&&C.stage.pending)return fb('bad','Answer the crime lab question first.');
+ if(sampleHere())return fb('bad','Run one lab test on the sample first. Tap a test in the 🧪 Crime lab box.');
  if(C.phase==='leg'){const leg=C.legs[C.leg],e=C.sel;
   if(!C.heard.some(Boolean))return fb('bad','Ask at least one witness first. Tap a witness card.');
   if(!e)return fb('bad','Tap an element on the map first.');
@@ -430,13 +509,14 @@ function check(){if(state.done)return;
   return miss(`🔎 No sign of the thief at ${e.name}${C.hours0!=null?` (−${COST.wrong} hours)`:''}. `+(bad?`${bad.miss(e)} Check that clue again.`:`${e.name} fits the clue${heard.length>1?'s':''} you have heard, but so do other elements. Ask another witness to narrow it down.`))}
  if(C.phase==='warrant'){const s=C.sel;if(!s)return fb('bad','Tap a suspect first.');
   if(s===C.culprit)return win(false);
-  C.susTried.push(s);C.sel=null;const bad=C.evid.find(x=>!x.test(s)),out=spend(COST.warrant);drawLineup();
+  C.susTried.push(s);C.sel=null;const bad=C.tests.map(t=>t.ev).find(x=>!x.test(s)),out=spend(COST.warrant);drawLineup();
   if(out)return lose();
-  return miss(`🔎 ${s.who} has an alibi${C.hours0!=null?` (−${COST.warrant} hours)`:''}. ${bad.why(s)}. That does not match the report: “${bad.text.replace(/<\/?b>/g,'')}”`)}}
-function hint(){if(state.done)return;let h;
+  return miss(`🔎 ${s.who} has an alibi${C.hours0!=null?` (−${COST.warrant} hours)`:''}. `+(bad?`${bad.why(s)}. That does not match your test: “${bad.text.replace(/<\/?b>/g,'')}”`:`${s.f} fits every test you have run, but so does at least one other suspect. Run another test to tell them apart.`))}}
+function hint(){if(state.done)return;let h;const lab=C.stage&&C.stage.pending?`For the crime lab question: ${C.stage.ev.tip}<br>`:'';
  if(C.phase==='leg'){const heard=C.legs[C.leg].clues.filter((c,i)=>C.heard[i]);
   h=heard.length?`How to use your clue${heard.length>1?'s':''}:<ul>${heard.map(c=>`<li>${c.tip}</li>`).join('')}</ul>${heard.length<3?'Still more than one choice? Ask another witness.':'Find the one box that fits all three.'}`:'Tap a witness card to hear a clue. Then tap 💡 Hint again to see how to use it.'}
- else h=`Test each lab report against the formulas:<ul>${C.evid.map(x=>`<li>${x.tip}</li>`).join('')}</ul>Cross off suspects one report at a time.`;
+ else h=C.tests.length?`Check each test result against the formulas:<ul>${C.tests.map(t=>`<li>${t.ev.tip}</li>`).join('')}</ul>Cross off suspects one test at a time. If more than one still fits, run another test.`:'You have no test results yet. Run a test in the 🧪 Crime lab box.';
+ h=lab+h;
  const v=VIDEO_FOR[state.q.video];$('hintBox').innerHTML='💡 '+h+(v?` <button class="linkbtn" onclick="openVideo()">🎥 Watch Dr. Dan explain it</button>`:'');$('hintBox').className='hintbox on'}
 function show(){if(state.done)return;if(C.phase==='leg')finishLeg(true);else{C.help++;win(true)}}
 function nextStep(){if(C.phase==='won'||C.phase==='lost'){newCase();return}C.leg++;if(C.leg>=C.L){C.phase='warrant';renderWarrant()}else renderLeg()}
@@ -464,7 +544,7 @@ function revealFb(){if(!window.ddView||!$('fb').innerHTML)return;const nb=$('nex
 function checkShow(){check();revealFb()}
 function nextFocus(){nextStep();goTop()}
 $('checkBtn').onclick=checkShow;$('hintBtn').onclick=hint;$('showBtn').onclick=()=>{if(!state.done){show();revealFb()}};$('newBtn').onclick=()=>{newCase();goTop()};$('nextBottom').onclick=nextFocus;
-{let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();saveJ();$('resetBtn').textContent='Reset progress';renderJ()}}
+{let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();saveJ();$('resetBtn').textContent='Reset progress';renderJ();renderBook();if(locked({id:state.mode})){state.mode=MODES[0].id;newCase()}buildModes()}}
 if(!matchMedia('(max-width:1000px)').matches){$('journey').open=true}
 /* keyboard: Enter travels / arrests (or goes on once answered) */
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target.tagName;if(/^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A)$/.test(t)||e.target.isContentEditable)return;
@@ -486,23 +566,27 @@ function audit(n=300){const bad=[],note=m=>{if(bad.length<40)bad.push(m)};let ca
    const fit=c.pool.filter(e=>l.clues.every(x=>x.test(e)));if(fit.length!==1||fit[0]!==l.a)note(`${course} ${m.id} ${l.a.sym}: clues fit ${fit.map(e=>e.sym).join(',')} [${l.clues.map(x=>x.type).join(',')}]`);
    l.clues.forEach(x=>{if(!x.test(l.a))note(`${l.a.sym}: clue ${x.type} is false for the answer`);if(!x.ok||!x.tip||!x.line)note(`${l.a.sym}: clue ${x.type} missing text`);
     c.pool.forEach(e=>{if(!x.test(e)){const t=x.miss(e);if(!t||/undefined|null|NaN/.test(t))note(`${l.a.sym} ${x.type}: bad miss text for ${e.sym}: ${t}`)}});if(/undefined|null|NaN/.test(x.line+x.ok+x.tip))note(`${l.a.sym} ${x.type}: bad text`)})});
-  const fs=SUS.filter(s=>c.evid.every(x=>x.test(s)));if(fs.length!==1||fs[0]!==c.culprit)note(`${c.culprit.id}: evidence fits ${fs.map(s=>s.id).join(',')}`);
-  if(new Set(c.evid.map(x=>x.cat)).size!==c.evid.length)note('repeated evidence kind');
-  c.evid.forEach(x=>SUS.forEach(s=>{const t=x.why(s);if(!t||/undefined|null|NaN/.test(t))note(`evidence ${x.cat}: bad why for ${s.id}`)}))}
+  }
+ /* lab bench: the five tests together must single out every suspect, and every test must have a sound question */
+ SUS.forEach(c=>{const ev=evidenceFor(c).filter(x=>x.cat!=='comp'),fit=SUS.filter(x=>ev.every(t=>t.test(x)));if(fit.length!==1||fit[0]!==c)note(`${c.id}: all tests fit ${fit.map(x=>x.id).join(',')}`);
+  TESTS.forEach(t=>{const eff=!c.sol&&t.cat!=='flame'&&t.cat!=='fizz'?'sol':t.cat,e=evidenceFor(c).find(x=>x.cat===eff),q=interp(eff,c);if(!e)return note(`${c.id}: no result for ${t.cat}`);
+   if(!q.options.includes(q.answer)||new Set(q.options).size!==q.options.length||!q.why)note(`${c.id} ${t.cat}: bad lab question`);if(/undefined|null|NaN/.test(benchSVG(eff,c)+SHORT[t.cat](c)+e.text+q.q))note(`${c.id} ${t.cat}: bad text`);
+   SUS.forEach(x=>{const w=e.why(x);if(!w||/undefined|null|NaN/.test(w))note(`${t.cat}: bad why for ${x.id}`)})})});
  for(const course of COURSES)for(let i=0;i<n;i++){for(const q of [mcLeg(course,pick(['train','case','chief'])),mcSus()]){if(!q.options.includes(q.answer)||new Set(q.options).size!==4)note('mc: bad options '+q.options.join('|'));
   q.options.filter(o=>o!==q.answer).forEach(o=>{if(!q.whyNot[o])note('mc: no whyNot for '+o)})}}
  return bad.length?bad:`OK · ${cases} cases checked`}
 
-buildModes();buildCourses();buildRef();renderJ();newCase();
+buildModes();buildCourses();buildRef();renderJ();renderBook();newCase();
 /* First-time tour (tour.v2.js): runs once for a new student, never in a small frame; 🧭 Tour replays it. */
 const TOUR_STEPS=[
  ['#coursePick','Pick your class first.'],
  ['#modes','Three kinds of cases. Start with Detective Training: no clock, and every clue comes with a note.'],
- ['#evBox','🧪 Lab reports tell you about the thief\'s substance. You get a new one at each stop. You need them for the arrest.'],
+ ['#labBox','🧪 The thief left a sample. Pick one test, watch it, then say what it means. You need the results for the arrest.'],
  ['#witnesses','Tap a witness to hear a clue about the next element. On the clock, each one costs 1 hour.'],
  ['#map','This periodic table is your map. Tap the one element that fits all the clues.'],
  ['#btnRow','Travel there, get a free 💡 Hint, or 👀 Show answer (no point). A wrong trip costs 4 hours.'],
  ['#refPanel','The Detective\'s Handbook has the rule behind every clue and lab test.'],
+ ['#bookPanel','📒 Every thief you catch goes in your Case Book. Catch all 10 to open the final case.'],
  ['#journey','Your XP, rank and badges. Close cases to get promoted.']];
 if(window.ddTour)ddTour.init({id:'periodicpursuit',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!J.correct});
 /* 📺 Present to class (present.js, hidden teacher switch): add ?present to the link or press Shift+P */

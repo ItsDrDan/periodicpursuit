@@ -6,7 +6,7 @@
     "CHEM 3A": "Chapter 2: Atomic Structure (periodic table, protons/neutrons/electrons, ions) and Chapter 4: Compounds and Chemical Bonds; lab tests from Chapter 10 (electrolytes) and Chapter 12 (acids and bases)",
     "CHEM 1A": "Chapter 2: Atoms, Molecules, and Ions; Chapter 6: Electronic Structure and Periodic Properties; Chapter 4 (electrolytes, acids and bases)"
   },
-  "description": "A detective chase across the periodic table (original design). A masked raccoon from the Free Radicals gang steals something from the chemistry department and rides the Electron Express from element to element. At each stop, three witnesses give clues about the next element (period, group or family, valence electrons and Lewis dots, protons, mass number and neutrons, atomic mass, ion charge, ionic formulas, noble-gas electron counts, metal/nonmetal/metalloid, state, diatomic; CHEM 1A adds configurations, unpaired electrons and atomic radius). The student taps the one element that fits all the clues on a periodic table map. Lab reports at each stop (solubility, conductivity bulb, litmus, flame test, fizz with acid, metal or only nonmetals) describe the thief's signature substance; at the last stop the student names the thief from a lineup of 10 substances. Three modes: Detective Training (no clock, a note on every clue), Case Files (4 stops, 36 hours) and Chief's Challenge (5 stops, tougher clues). Wrong picks explain which clue the element or substance fails. Hints, Show answer, XP, ranks and badges, tour, Present to class.",
+  "description": "A detective chase across the periodic table (original design). A masked raccoon from the Free Radicals gang steals something from the chemistry department and rides the Electron Express from element to element. At each stop, three witnesses give clues about the next element (period, group or family, valence electrons and Lewis dots, protons, mass number and neutrons, atomic mass, ion charge, ionic formulas, noble-gas electron counts, metal/nonmetal/metalloid, state, diatomic; CHEM 1A adds configurations, unpaired electrons and atomic radius). The student taps the one element that fits all the clues on a periodic table map. Crime lab bench: the thief leaves a sample at each stop, and the student picks one test to run (add water, conductivity bulb, litmus, flame test, acid drop), watches it, and says what the result means. At the last stop the student names the thief from a lineup of 10 substances, and can run more tests for 2 hours each. Case Book: every thief caught is filed with its test results; catching all 10 opens the final case against the ringleader, The Catalyst. Modes: Detective Training (no clock, a note on every clue), Case Files (4 stops, 36 hours), Chief's Challenge (5 stops, tougher clues) and The Ringleader (6 stops). Wrong picks explain which clue or test the element or substance fails. Hints, Show answer, XP, ranks and badges, tour, Present to class.",
   "icon": "periodic",
   "tags": [
     "chemistry",
@@ -23,7 +23,7 @@
     "detective",
     "mystery"
   ],
-  "version": "1.0",
+  "version": "1.1",
   "status": "working",
   "provides": [
     {
@@ -32,9 +32,9 @@
       "use": "Copy for any 'which element am I?' question; mcLeg(course, mode) returns a ready multiple-choice item with per-choice reasons"
     },
     {
-      "what": "Mystery-substance lab reports: 10 household substances with solubility, conductivity, litmus, flame color, fizz with acid and ionic/molecular, each with a reason; picks reports that fit exactly one substance",
-      "where": "index.html (SUS, evidenceFor, pickEvidence, mcSus)",
-      "use": "Copy for qualitative-analysis or 'identify the unknown' questions; mcSus() returns a multiple-choice item with per-choice reasons"
+      "what": "Mystery-substance crime lab: 10 household substances with solubility, conductivity, litmus, flame color, fizz with acid and ionic/molecular, each with a reason; small animated SVG benches for the five tests; a 'what does this result mean?' question for each result",
+      "where": "index.html (SUS, TESTS, evidenceFor, interp, benchSVG, runTest; pickEvidence and mcSus for ready-made multiple choice)",
+      "use": "Copy for qualitative-analysis or 'identify the unknown' questions; benchSVG(cat, substance) draws the flame, litmus, bulb, add-water or acid-drop picture"
     },
     {
       "what": "Tappable main-group periodic table map (8 columns, fits a phone at 37 x 50 px per box) with metal/metalloid/nonmetal colors",
