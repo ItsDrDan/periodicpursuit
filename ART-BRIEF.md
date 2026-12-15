@@ -138,3 +138,38 @@ Paste this section into ChatGPT **after the logo** (attach `logo.png` or say "sa
 ## Status
 
 Not made yet. When the six files are ready, send them (PNG is fine). They get saved in `assets/` as 256 px WebP and added to `MODE_ART` in `index.html`; until then the cards show their emoji.
+
+---
+
+# Set 4: Biomolecule Pursuit (CHEM 3B, v1.15)
+
+Biomolecule Pursuit is a CHEM 3B line. Its thieves are Free Radicals that each carry one **biomolecule** (a sugar, a fat or a protein), and students catch them with biology-lab tests (Benedict's, iodine, biuret, bromine). Sue Crose already has her picture (`sus-sugar.png`), so she is not in this set.
+
+Paste this section into ChatGPT **after the logo** (attach `logo.png` and one Set 1 mugshot such as `sus-sugar.png`, or say "same style as the Periodic Pursuit suspect mugshots"). Make **one image per request**.
+
+## Rules for every Set 4 mugshot (same as Images 2 to 11)
+
+- One Free Radical raccoon, head and shoulders, facing forward, in the **white lab coat that is a little too big**, holding its item up near its chin.
+- Give each one a slightly different look (ear shape, eyebrow, fur shade) so the nine biomolecule suspects are easy to tell apart from each other and from the first ten.
+- Round badge with the **soft gold ring**, transparent outside the circle, the background tint listed inside.
+- **No words, letters, numbers or chemical formulas**, including on jars, bottles, labels and packages. Mischievous, never scary. No weapons.
+- Square PNG, at least 1024 × 1024.
+
+## Pictures 36–43: the eight biomolecule suspects
+
+36. **Dex Trose** (glucose, blood sugar): holds a small **juice box with a straw**, and wears a runner's sweatband on the head, ready for energy. Pale orange background. File: `sus-glucose.png`
+37. **Frucie Tose** (fructose, fruit sugar): holds a **honey dipper dripping golden honey**, with a small apple tucked under one arm. Pale peach background. File: `sus-fructose.png`
+38. **Amy Lose** (starch): holds a **baked potato in foil**, and wears a small rice-grain hair clip. Pale wheat background. File: `sus-starch.png`
+39. **Glyco Jen** (glycogen, stored in muscle and liver): wears a sporty headband and flexes one arm, holding a **small dumbbell** in the other paw. Pale mint background. File: `sus-glycogen.png`
+40. **Olive Ole** (oleic acid, olive oil): holds a **glass cruet of green-gold olive oil**, with a sprig of olives tucked behind one ear. Pale olive-green background. File: `sus-oleic.png`
+41. **Stella Stearin** (tristearin, a solid fat): holds a **block of white lard on a small dish**, and wears a tiny star-shaped earring. Pale cream background. File: `sus-stearin.png`
+42. **Al Bumin** (albumin, egg-white protein): holds a **cracked egg** showing the egg white, and wears a small chef's neckerchief. Pale yellow background. File: `sus-albumin.png`
+43. **Gly Seen** (glycine, an amino acid): the smallest raccoon of the crew, holding **one single bead on a string** (the first link of a chain), with wide, curious eyes. Pale lavender background. File: `sus-glycine.png`
+
+## Picture 44: the Biomolecule Pursuit line card (same style as Pictures 30 to 35)
+
+44. **Biomolecule Pursuit:** a test-tube rack holding three tubes, one brick red, one blue-black and one violet, with an egg and a sugar cube beside the rack. Soft peach background. Round badge with the gold ring, no text. File: `mode-mac.png`
+
+## Status
+
+Not made yet. When the files are ready, send them (PNG is fine). The mugshots get saved in `assets/` as WebP like the first ten, and each id is added to `ART` in `index.html` (`glucose`, `fructose`, `starch`, `glycogen`, `oleic`, `stearin`, `albumin`, `glycine`). Until then the line-up and Case Book show 🦝 for these eight. `mode-mac` goes in `MODE_ART` (until then the card shows 🥚).
