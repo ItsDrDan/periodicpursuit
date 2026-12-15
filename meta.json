@@ -1,0 +1,45 @@
+{
+  "title": "Periodic Pursuit! — ItsDrDan",
+  "author": "Dr. Dan (ItsDrDan)",
+  "course": "CHEM 3A and CHEM 1A",
+  "chapters": {
+    "CHEM 3A": "Chapter 2: Atomic Structure (periodic table, protons/neutrons/electrons, ions) and Chapter 4: Compounds and Chemical Bonds; lab tests from Chapter 10 (electrolytes) and Chapter 12 (acids and bases)",
+    "CHEM 1A": "Chapter 2: Atoms, Molecules, and Ions; Chapter 6: Electronic Structure and Periodic Properties; Chapter 4 (electrolytes, acids and bases)"
+  },
+  "description": "A detective chase across the periodic table (original design). A masked raccoon from the Free Radicals gang steals something from the chemistry department and rides the Electron Express from element to element. At each stop, three witnesses give clues about the next element (period, group or family, valence electrons and Lewis dots, protons, mass number and neutrons, atomic mass, ion charge, ionic formulas, noble-gas electron counts, metal/nonmetal/metalloid, state, diatomic; CHEM 1A adds configurations, unpaired electrons and atomic radius). The student taps the one element that fits all the clues on a periodic table map. Lab reports at each stop (solubility, conductivity bulb, litmus, flame test, fizz with acid, metal or only nonmetals) describe the thief's signature substance; at the last stop the student names the thief from a lineup of 10 substances. Three modes: Detective Training (no clock, a note on every clue), Case Files (4 stops, 36 hours) and Chief's Challenge (5 stops, tougher clues). Wrong picks explain which clue the element or substance fails. Hints, Show answer, XP, ranks and badges, tour, Present to class.",
+  "icon": "periodic",
+  "tags": [
+    "chemistry",
+    "CHEM 3A",
+    "CHEM 1A",
+    "periodic table",
+    "groups and periods",
+    "valence electrons",
+    "ions",
+    "isotopes",
+    "electrolytes",
+    "flame test",
+    "litmus",
+    "detective",
+    "mystery"
+  ],
+  "version": "1.0",
+  "status": "working",
+  "provides": [
+    {
+      "what": "Element clue engine: for any main-group element (Z 1-54) builds clues with a test, a why-right, a why-wrong for every other element and a how-to tip, then picks 3 clues that together fit exactly one element",
+      "where": "index.html (ALL, cluesFor, pickClues, mcLeg)",
+      "use": "Copy for any 'which element am I?' question; mcLeg(course, mode) returns a ready multiple-choice item with per-choice reasons"
+    },
+    {
+      "what": "Mystery-substance lab reports: 10 household substances with solubility, conductivity, litmus, flame color, fizz with acid and ionic/molecular, each with a reason; picks reports that fit exactly one substance",
+      "where": "index.html (SUS, evidenceFor, pickEvidence, mcSus)",
+      "use": "Copy for qualitative-analysis or 'identify the unknown' questions; mcSus() returns a multiple-choice item with per-choice reasons"
+    },
+    {
+      "what": "Tappable main-group periodic table map (8 columns, fits a phone at 37 x 50 px per box) with metal/metalloid/nonmetal colors",
+      "where": "index.html (mapHTML, drawMap, .map/.el CSS)",
+      "use": "Copy when a game needs a periodic table students can tap on a phone"
+    }
+  ]
+}
