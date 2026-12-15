@@ -2,8 +2,13 @@
 
 A detective chase across the periodic table. Live at https://itsdrdan.github.io/periodicpursuit/
 
-Current version: 1.8
+Current version: 1.9
 
+- v1.9: painted scene art (ART-BRIEF Set 2, 11 pictures in `assets/`: `sc-*.webp`, `bg-*.webp`, `stamp-paw.webp`).
+  - The scenes keep the same SVG scene player and timings; the code-drawn station, train, thief and tunnel are replaced by `<image>` cut-outs (`IM`, `BG`, `ENG`, `CAR`, `thiefArt`). Backgrounds are drawn 1.7 times larger (544 x 340 in a 320 x 200 view) so the door and tunnel mouth match the thief and train; the track is at y 120 to 131 and wheels sit at `TY` = 127.
+  - A spinning `sc-wheel` sits over each painted wheel; the thief switches from the tiptoe picture to two running pictures (`tf-s`, `tf-a`, `tf-b`); the chase background scrolls as two copies (`sc-bgs`).
+  - Still drawn in code: smoke puffs, headlamp beam, eyes in the car window, lit door, alarm glow, the station sign with the element on it, paw prints.
+  - The map engine and the Passport stamps use the painted engine and paw stamp.
 - v1.8: more chemistry.
   - **New clue types.** Both classes: isotope symbols (`isosym`: the bottom number is the atomic number). CHEM 1A only: ionization energy down a group (`ie`), electronegativity across a period (`en`), and atomic radius down a group (a second form of `radius`). Group 13 is left out of the down-a-group trends (Ga is out of line with Al), ionization energy is never compared across a period, and electronegativity is never compared down a group, so no clue rests on an exception. Noble gases are left out of electronegativity.
   - 🎯 **Skill Drill** mode (`drillPlan`, `drillTypes`, `#drillRow` fold-out list of skill buttons): the student picks one skill from a list and gets 3 stops, no clock, each with a clue on that skill. Skills missed before are marked 🔁. The picked skill is the first clue, so the tracked topic is that skill. No opening scene in a drill.

@@ -120,4 +120,4 @@ A generic Free Radicals raccoon, side view, facing right: gray fur, black eye ma
 
 ## Status
 
-Set 2 has not been made. When the 11 pictures are ready, put them in one zip and hand it to Claude; they are wired into `sceneArt`, `arriveArt`, `cutAway` and the Passport in `index.html`.
+All 11 Set 2 pictures were made on 2026-12-15 and are in `assets/` as WebP (v1.9): cut-outs 240 to 420 px wide, backgrounds 1280 x 800. To replace one, save a new WebP of the same shape under the same file name.

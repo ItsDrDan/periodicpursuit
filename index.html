@@ -197,26 +197,26 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
 
 /* the drawn scene: station, thief and train */
 .sc-svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-.scene.boss .sc-sky rect:first-child,.scene.boss .sc-sky rect:nth-child(4n+1){fill:#2a1658}
-.whl{animation:whl .26s linear infinite}.full .whl{animation-delay:4.8s}@keyframes whl{to{stroke-dashoffset:-11px}}
+.sc-stamp img{height:1.15em;width:auto;vertical-align:-.22em;margin-right:6px}
+.tf-a,.tf-b{opacity:0}.tf-s{animation:sc-fadeout .01s 2.45s forwards}.tf-a{animation:sc-frame .24s 2.45s steps(1) infinite}.tf-b{animation:sc-frame .24s 2.57s steps(1) infinite}@keyframes sc-frame{0%{opacity:1}50%{opacity:0}100%{opacity:0}}
+.whl{animation:whl .5s linear infinite}.full .whl{animation-delay:4.8s}@keyframes whl{to{transform:rotate(360deg)}}
 .puff{opacity:0;animation:puff 1s ease-out infinite}@keyframes puff{0%{opacity:0;transform:translate(0,4px)}18%{opacity:.9}100%{opacity:0;transform:translate(-20px,-22px)}}
-.sc-beam{opacity:.15}.sc-peek{opacity:0}.full .sc-peek{animation:sc-show .25s 3.95s forwards}@keyframes sc-show{to{opacity:1}}.chase .sc-peek{opacity:1}
+.sc-beam{opacity:.3}.sc-peek{opacity:0}.full .sc-peek{animation:sc-show .25s 3.95s forwards}@keyframes sc-show{to{opacity:1}}.chase .sc-peek{opacity:1}
 .sc-doorlit{opacity:0;animation:sc-door 3s .15s both}@keyframes sc-door{12%{opacity:1}80%{opacity:1}100%{opacity:0}}
-.sc-lampglow{opacity:0;animation:sc-alarm .32s 2.5s steps(2) 8}@keyframes sc-alarm{50%{opacity:.55}}.sc-lamp{animation:sc-lampon .01s 2.5s forwards}@keyframes sc-lampon{to{fill:#ff5a4a}}
+.sc-lampglow{opacity:0;animation:sc-alarm .32s 2.5s steps(2) 8}@keyframes sc-alarm{50%{opacity:.55}}.sc-lamp{animation:sc-lampon .01s 2.5s forwards}@keyframes sc-lampon{to{fill:#ff8a7a}}
 .sc-run{opacity:0;animation:sc-thief 3.75s linear both,sc-fadeout .01s 3.8s forwards}
 @keyframes sc-thief{0%{opacity:0;transform:translate(6px,0)}7%{opacity:1;transform:translate(9px,0)}44%{opacity:1;transform:translate(34px,0)}66%{opacity:1;transform:translate(34px,0)}69%{opacity:1;transform:translate(34px,-7px)}72%{opacity:1;transform:translate(34px,0)}88%{opacity:1;transform:translate(66px,0)}94%{opacity:1;transform:translate(80px,-7px)}100%{opacity:1;transform:translate(92px,0)}}
 .sc-hop{animation:sc-step .3s ease-in-out infinite alternate}@keyframes sc-step{to{transform:translateY(-1.6px)}}
 .leg.la{animation:lega .3s steps(1) infinite}.leg.lb{animation:legb .3s steps(1) infinite}@keyframes lega{0%{opacity:1}50%{opacity:0}}@keyframes legb{0%{opacity:0}50%{opacity:1}}
 .full .sc-trn{animation:sc-idle .5s 0s steps(2) 9,sc-depart 2.7s 4.8s cubic-bezier(.55,0,.9,.55) both}@keyframes sc-idle{50%{transform:translateY(-.7px)}}@keyframes sc-depart{from{transform:translate(0,0)}to{transform:translate(310px,0)}}
 .chase .sc-trn{animation:sc-rock .2s ease-in-out infinite alternate}@keyframes sc-rock{to{transform:translateY(-1.2px)}}
-.chase .sc-sky{animation:sc-skyscroll 2.6s linear infinite}@keyframes sc-skyscroll{to{transform:translate(-182px,0)}}
-.chase .sc-ties{animation:sc-tiescroll .1s linear infinite}@keyframes sc-tiescroll{to{transform:translate(-16px,0)}}
+.chase .sc-bgs{animation:sc-bgscroll 1.7s linear infinite}@keyframes sc-bgscroll{to{transform:translate(-543.5px,0)}}
 .chase .sc-lines{opacity:.5;animation:sc-linescroll .5s linear infinite}@keyframes sc-linescroll{to{transform:translate(-340px,0)}}
 .chase .puff{animation-duration:.6s}.chase .puff{animation-name:puffgo}@keyframes puffgo{0%{opacity:0;transform:translate(0,4px)}18%{opacity:.9}100%{opacity:0;transform:translate(-58px,-12px)}}
 .sc-desk{position:absolute;left:31%;width:38%;bottom:30%;height:6.5%;border-radius:6px 6px 0 0;background:#7a4f2e;border:3px solid #3d2613;border-bottom:0;opacity:0;animation:sc-show .3s 2.35s forwards;z-index:1}
 /* v1.7: arrival and got-away shots */
 .arrive .sc-trn{animation:sc-arrive 1s cubic-bezier(.1,.6,.3,1) both}@keyframes sc-arrive{from{transform:translate(-250px,0)}to{transform:translate(0,0)}}
-.arrive .whl{animation:whl .26s linear 4}.sc-paw{opacity:0;animation:sc-show .15s forwards}
+.arrive .whl{animation:whl .5s linear 2}.sc-paw{opacity:0;animation:sc-show .15s forwards}
 .sc-wave{opacity:0}.away .sc-wave{opacity:1;animation:sc-wave .28s ease-in-out infinite alternate}@keyframes sc-wave{to{transform:translateY(-2.6px)}}
 .chase.away .sc-trn{animation:sc-away 2.5s .35s cubic-bezier(.4,0,.9,.6) both}@keyframes sc-away{from{transform:translate(0,0)}to{transform:translate(300px,0)}}
 .sc-stamp.new{left:30%;top:27%;border-color:#2f9e5b;color:#2f9e5b;animation-delay:1s}
@@ -227,7 +227,7 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
 #practice.cutting>#drillRow{display:none}
 /* passport */
 .pmap{margin:4px 0 8px}.pel{min-height:34px;border:2px dashed #cdd8e1;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:14px;color:#aab4bd;background:#fff;position:relative}
-.pel.got{border-style:solid;border-color:#4fa36a;color:#1c3b29;background:#e8f7ec}.pel.got:after{content:'🐾';position:absolute;right:-3px;top:-7px;font-size:10px}
+.pel.got{border-style:solid;border-color:#4fa36a;color:#1c3b29;background:#e8f7ec}.pel.got:after{content:'';position:absolute;right:-6px;top:-8px;width:17px;height:17px;background:url(assets/stamp-paw.webp) center/contain no-repeat;transform:rotate(-14deg)}
 .pel.newst{animation:fxhit .6s 2}.psets{display:flex;flex-wrap:wrap;gap:5px}.pset{border:2px dashed #d5dce2;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:700;color:#6b7782;background:#fff}.pset.got{border:2px solid #f0cf86;background:#fff8e6;color:#263840}
 .stampok{margin-top:8px;padding:6px 10px;border-radius:10px;background:#e3f4ea}
 /* the trip on the map */
@@ -568,50 +568,44 @@ function playScene(kind,html,ms,done){endScene();const s=$('scene');if(!s){if(do
  s.className='scene '+kind;s.innerHTML=`<div class="sc-in">${html}<div class="sc-cap" id="scCap"></div></div><button type="button" class="sc-skip" id="scSkip">Skip ▸▸</button>`;
  $('practice').classList.add('cutting');FX.done=done||null;FX.t=setTimeout(endScene,ms);s.onclick=endScene;
  if(window.ddView)ddView.toQuestion($('practice'),{behavior:'auto'})}
-/* the scene art is drawn in code as one side-view picture (viewBox 320 x 200), so the train, the thief and the station move as real things on a track, not as round badges */
+/* the scene art is painted side-view cut-outs (ART-BRIEF Set 2) placed in one SVG (viewBox 320 x 200), so the train, the thief and the station move as real things on a track, not as round badges.
+   The backgrounds are 16:10 pictures drawn 1.7 times larger (544 x 340) so a door and the tunnel mouth are as tall as the thief and the train; their track sits at y = 120 to 131. */
 const K='stroke="#10163a" stroke-width="1.6" stroke-linejoin="round"';
-const WHL=x=>`<circle cx="${x}" cy="-6.5" r="6.5" fill="#1b1f44" stroke="#0b0e26" stroke-width="1.5"/><circle class="whl" cx="${x}" cy="-6.5" r="3.5" fill="none" stroke="#f7d37a" stroke-width="2.2" stroke-dasharray="5.5 5.5"/><circle cx="${x}" cy="-6.5" r="1.3" fill="#f7d37a"/>`;
-const PUFFS=[0,1,2].map(i=>`<circle class="puff" cx="${55.5-i}" cy="-50" r="${4+i*1.3}" fill="#e8ecf6" style="animation-delay:${(i*.33).toFixed(2)}s"/>`).join('');
-const ENG=`<g class="eng">${PUFFS}<polygon points="66,-13 79,-1 66,-1" fill="#e0564a" ${K}/><rect x="4" y="-14" width="64" height="6" rx="2" fill="#1b1f44"/><rect x="28" y="-33" width="38" height="20" rx="7" fill="#2aa7a0" ${K}/><rect x="34" y="-26" width="27" height="3" fill="#f7d37a"/><rect x="6" y="-43" width="24" height="30" rx="2" fill="#2aa7a0" ${K}/><rect x="3" y="-47" width="30" height="6" rx="2" fill="#e0564a" ${K}/><rect x="11" y="-38" width="14" height="12" rx="2" fill="#ffe9a8" ${K}/><rect x="51" y="-45" width="9" height="13" fill="#1b1f44"/><rect x="49" y="-48" width="13" height="4" rx="1" fill="#e0564a" ${K}/><circle cx="42" cy="-34" r="5" fill="#f7d37a" ${K}/><circle cx="66" cy="-24" r="3.2" fill="#fff6c9" ${K}/>${WHL(16)}${WHL(36)}${WHL(54)}<path class="rod" d="M16 -6.5H54" stroke="#c9d2ff" stroke-width="2" stroke-linecap="round"/></g>`;
-const CAR=`<g class="car"><path d="M-5 -9H7" stroke="#1b1f44" stroke-width="3"/><rect x="-58" y="-14" width="54" height="6" rx="2" fill="#1b1f44"/><rect x="-58" y="-39" width="54" height="27" rx="3" fill="#f0b84c" ${K}/><rect x="-61" y="-43" width="60" height="5" rx="2" fill="#e0564a" ${K}/><rect x="-58" y="-18" width="54" height="3" fill="#e0564a"/><rect x="-52" y="-34" width="18" height="13" rx="2" fill="#ffe9a8" ${K}/><rect x="-28" y="-34" width="18" height="13" rx="2" fill="#ffe9a8" ${K}/><circle class="sc-wave" cx="-19" cy="-26" r="3" fill="#8d93a8" ${K}/><g class="sc-peek"><path d="M-51 -21.6v-5q8-8 16 0v5z" fill="#8d93a8"/><rect x="-50" y="-30" width="14" height="4.6" rx="2" fill="#2a2d45"/><circle cx="-46.2" cy="-27.7" r="1.5" fill="#fff"/><circle cx="-39.8" cy="-27.7" r="1.5" fill="#fff"/></g>${WHL(-46)}${WHL(-16)}</g>`;
-/* the thief: a plain grey raccoon with a sack (purple for The Catalyst), so the scene never shows which suspect it is */
-const thiefArt=boss=>{const a=boss?'#8a63c9':'#8d93a8',b=boss?'#a98be0':'#a9afc2';return `<path d="M8 -12q-12 -2 -9 -16q6 6 12 8z" fill="${a}" ${K}/><path d="M0 -22l5 3M1 -16l6 1" stroke="#2a2d45" stroke-width="2.4" fill="none"/><circle cx="11" cy="-23" r="8" fill="#c9a66b" ${K}/><path d="M11 -31l3 -4" stroke="#10163a" stroke-width="2" stroke-linecap="round"/><path class="leg la" d="M14 -7l-5 7M22 -7l6 7" stroke="#2a2d45" stroke-width="3.6" stroke-linecap="round"/><path class="leg lb" d="M15 -7l2 7M21 -7l-1 7" stroke="#2a2d45" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="18" cy="-13" rx="10" ry="8" fill="${a}" ${K}/><path d="M22 -28l1 -7 5 4zM30 -30l5 -5 1 7z" fill="${a}" ${K}/><circle cx="28" cy="-22" r="8" fill="${b}" ${K}/><path d="M21.5 -24.5q7.5 -4 14.5 0l-1 4.4q-6 -3 -12.5 0z" fill="#2a2d45"/><circle cx="31" cy="-22.6" r="1.5" fill="#fff"/><circle cx="36" cy="-19" r="1.4" fill="#10163a"/>`};
-const SKY_H=[30,44,24,38,50,28,40];
-const skyline=n=>Array.from({length:n},(_,i)=>{const h=SKY_H[i%7],x=i*26,y=112-h;return `<rect x="${x}" y="${y}" width="22" height="${h}" fill="#1a2050"/><rect x="${x+4}" y="${y+5}" width="4" height="4" fill="#f7d37a" opacity="${i%3?'.75':'.25'}"/><rect x="${x+13}" y="${y+5}" width="4" height="4" fill="#f7d37a" opacity="${i%2?'.2':'.7'}"/><rect x="${x+4}" y="${y+14}" width="4" height="4" fill="#f7d37a" opacity="${i%4?'.25':'.8'}"/>`}).join('');
-const sleepers=(n,y)=>Array.from({length:n},(_,i)=>`<rect x="${i*16}" y="${y}" width="9" height="3" fill="#3a4170"/>`).join('');
+const IM=(n,x,y,w,h,c)=>`<image${c?` class="${c}"`:''} href="assets/${n}.webp" xlink:href="assets/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
+const BG=(n,ox)=>IM(n,ox,-86.5,544,340),TY=127;
+const WHL=(x,y,r)=>`<g transform="translate(${x},${y})">${IM('sc-wheel',-r,-r,2*r,2*r,'whl')}</g>`;   /* a spinning wheel over each painted wheel */
+const PUFFS=[0,1,2].map(i=>`<circle class="puff" cx="${64-i}" cy="-43" r="${3.6+i*1.2}" fill="#e8ecf6" style="animation-delay:${(i*.33).toFixed(2)}s"/>`).join('');
+const ENG=`<g class="eng">${PUFFS}${IM('sc-engine',20,-45.7,64,45.7)}${WHL(32.8,-7.5,6.9)}${WHL(47.5,-7.5,6.9)}${WHL(62.2,-7.5,6.9)}</g>`;
+const CAR=`<g class="car"><path d="M15 -9H23" stroke="#1b1f44" stroke-width="3"/>${IM('sc-car',-32,-41.3,50,41.3)}<g transform="translate(22,1)"><circle class="sc-wave" cx="-19" cy="-26" r="3" fill="#8d93a8" ${K}/></g><g class="sc-peek"><g transform="translate(26,.5)"><path d="M-51 -21.6v-5q8-8 16 0v5z" fill="#8d93a8"/><rect x="-50" y="-30" width="14" height="4.6" rx="2" fill="#2a2d45"/><circle cx="-46.2" cy="-27.7" r="1.5" fill="#fff"/><circle cx="-39.8" cy="-27.7" r="1.5" fill="#fff"/></g></g>${WHL(-18.25,-7.85,7.5)}${WHL(4.5,-7.85,7.5)}</g>`;
+const BEAM='<defs><linearGradient id="ppBeam"><stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#fff6c9" stop-opacity="0"/></linearGradient></defs><polygon class="sc-beam" points="78,-26 160,-44 160,-2 78,-18" fill="url(#ppBeam)"/>';   /* the headlamp beam fades out, so it has no hard end */
+/* the thief: a plain raccoon with a sack (tiptoe, then two running poses), or The Catalyst, so the scene never shows which suspect it is */
+const thiefArt=boss=>boss?IM('sc-boss-run',0,-32,49,32):IM('sc-thief-sneak',0,-31.9,44,31.9,'tf-s')+IM('sc-thief-1',0,-30,44,30,'tf-a')+IM('sc-thief-2',0,-30,44,30,'tf-b');
+const TINT=boss=>boss?'<rect width="320" height="200" fill="#5a2c8f" opacity=".3"/>':'';
 /* shot: 'full' = the station at night (thief leaves the building, runs to the train, the train pulls out); 'chase' = the train at full speed */
-function sceneArt(shot,boss){const chase=shot==='chase',tiles=Array.from({length:23},(_,i)=>`<rect x="${i*14}" y="108" width="13" height="18" fill="${['#cfe4f7','#d9efd9','#fff0c2'][i%3]}"/>`).join('');
+function sceneArt(shot,boss){const chase=shot==='chase';
  return `<svg class="sc-svg ${chase?'chase':'full'}" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<circle cx="272" cy="46" r="11" fill="#fff3c4"/><circle cx="268" cy="43" r="2.2" fill="#e6d79a"/><circle cx="276" cy="50" r="1.6" fill="#e6d79a"/>
-<g class="sc-sky">${skyline(chase?28:14)}</g>
-${chase?'<rect x="0" y="112" width="320" height="14" fill="#141a44"/>':`<rect x="0" y="106" width="320" height="2.5" fill="#0b0e26"/>${tiles}
-<rect x="0" y="56" width="46" height="70" fill="#2b3170" ${K}/><rect x="-2" y="52" width="52" height="6" fill="#1b1f44"/><rect x="9" y="86" width="26" height="40" rx="2" fill="#0b0e26"/><rect class="sc-doorlit" x="11" y="88" width="22" height="38" rx="1" fill="#ffe9a8"/><circle class="sc-lampglow" cx="22" cy="74" r="15" fill="#ff5a4a"/><circle class="sc-lamp" cx="22" cy="74" r="4.5" fill="#5a2330" ${K}/>
-<polygon points="69,79 82,79 100,126 51,126" fill="#fff3b0" opacity=".14"/><rect x="74" y="78" width="3" height="48" fill="#0b0e26"/><rect x="67" y="74" width="17" height="5" rx="2" fill="#0b0e26"/>
-<rect x="284" y="96" width="3" height="30" fill="#0b0e26"/><rect x="257" y="80" width="58" height="17" rx="3" fill="#f7d37a" ${K}/><text x="286" y="92.5" text-anchor="middle" font-family="Courier New,monospace" font-weight="900" font-size="8.5" fill="#10163a">e⁻ EXPRESS</text>`}
-<rect x="0" y="126" width="320" height="22" fill="#0b0e26"/><g class="sc-ties">${sleepers(chase?42:21,129)}</g><rect x="0" y="125.4" width="320" height="2" fill="#9aa3c7"/>
-${chase?'<g class="sc-lines"><rect x="20" y="70" width="46" height="2" fill="#fff"/><rect x="190" y="58" width="60" height="2" fill="#fff"/><rect x="120" y="98" width="38" height="2" fill="#fff"/><rect x="330" y="82" width="52" height="2" fill="#fff"/><rect x="420" y="64" width="40" height="2" fill="#fff"/></g>':`<g transform="translate(8,124)"><g class="sc-run"><g class="sc-hop">${thiefArt(boss)}</g></g></g>`}
-<g transform="translate(${chase?128:150},126)"><g class="sc-trn"><polygon class="sc-beam" points="68,-28 150,-46 150,-4 68,-20" fill="#fff6c9"/>${CAR}${ENG}</g></g></svg>`}
-const TILES=Array.from({length:23},(_,i)=>`<rect x="${i*14}" y="108" width="13" height="18" fill="${['#cfe4f7','#d9efd9','#fff0c2'][i%3]}"/>`).join(''),MOON='<circle cx="272" cy="46" r="11" fill="#fff3c4"/><circle cx="268" cy="43" r="2.2" fill="#e6d79a"/><circle cx="276" cy="50" r="1.6" fill="#e6d79a"/>',
- RAILS=n=>`<rect x="0" y="126" width="320" height="22" fill="#0b0e26"/><g class="sc-ties">${sleepers(n,129)}</g><rect x="0" y="125.4" width="320" height="2" fill="#9aa3c7"/>`,
- PAW=(x,y,d)=>`<g class="sc-paw" style="animation-delay:${d}s" fill="#2a2d45"><ellipse cx="${x}" cy="${y}" rx="2.6" ry="2.1"/><circle cx="${x-2.6}" cy="${y-3}" r="1.05"/><circle cx="${x}" cy="${y-3.9}" r="1.05"/><circle cx="${x+2.6}" cy="${y-3}" r="1.05"/></g>`;
+${chase?`<g class="sc-bgs">${BG('bg-chase',0)}${BG('bg-chase',543.5)}</g>`:BG('bg-station',0)}${TINT(boss)}
+${chase?'<g class="sc-lines"><rect x="20" y="70" width="46" height="2" fill="#fff"/><rect x="190" y="58" width="60" height="2" fill="#fff"/><rect x="120" y="98" width="38" height="2" fill="#fff"/><rect x="330" y="82" width="52" height="2" fill="#fff"/><rect x="420" y="64" width="40" height="2" fill="#fff"/></g>':`<path class="sc-doorlit" d="M37 109V86.5a12.25 12.25 0 0 1 24.5 0V109Z" fill="#ffe9a8"/><circle class="sc-lampglow" cx="48.8" cy="64" r="13" fill="#ff5a4a"/><circle class="sc-lamp" cx="48.8" cy="64" r="2.6" fill="#b0343a"/>
+<g transform="translate(21,116)"><g class="sc-run"><g class="sc-hop">${thiefArt(boss)}</g></g></g>`}
+<g transform="translate(${chase?128:142},${TY})"><g class="sc-trn">${BEAM}${CAR}${ENG}</g></g></svg>`}
+const PAW=(x,y,d)=>`<g class="sc-paw" style="animation-delay:${d}s" fill="#2a2d45"><ellipse cx="${x}" cy="${y}" rx="2.6" ry="2.1"/><circle cx="${x-2.6}" cy="${y-3}" r="1.05"/><circle cx="${x}" cy="${y-3.9}" r="1.05"/><circle cx="${x+2.6}" cy="${y-3}" r="1.05"/></g>`;
 /* a stop on the trail: the train pulls in under a station sign with the element on it, and the thief's paw prints lead off the platform */
 function arriveArt(e){const FT='font-family="Courier New,monospace" font-weight="900" fill="#10163a"';
- return `<svg class="sc-svg arrive" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${MOON}<g class="sc-sky">${skyline(14)}</g><rect x="0" y="106" width="320" height="2.5" fill="#0b0e26"/>${TILES}
-<polygon points="187,79 200,79 218,126 169,126" fill="#fff3b0" opacity=".14"/><rect x="192" y="78" width="3" height="48" fill="#0b0e26"/><rect x="185" y="74" width="17" height="5" rx="2" fill="#0b0e26"/>
-<rect x="266" y="98" width="3" height="28" fill="#0b0e26"/><rect x="222" y="60" width="94" height="40" rx="4" fill="#f7d37a" ${K}/><rect x="227" y="65" width="30" height="30" rx="4" fill="#fffdf4" ${K}/><text x="242" y="74.5" text-anchor="middle" font-size="7.5" ${FT}>${e.z}</text><text x="242" y="90.5" text-anchor="middle" font-size="${e.sym.length>1?15:17}" ${FT}>${e.sym}</text><text x="286.5" y="80" text-anchor="middle" font-size="${e.name.length>8?7.2:8.6}" ${FT}>${e.name}</text><text x="286.5" y="91" text-anchor="middle" font-size="6.5" ${FT}>STATION</text>
-${PAW(196,118,.95)}${PAW(207,114,1.08)}${PAW(219,119,1.2)}${PAW(231,114.5,1.32)}${RAILS(21)}<g transform="translate(96,126)"><g class="sc-trn"><polygon class="sc-beam" points="68,-28 150,-46 150,-4 68,-20" fill="#fff6c9"/>${CAR}${ENG}</g></g></svg>`}
+ return `<svg class="sc-svg arrive" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${BG('bg-station',-224)}
+<rect x="232" y="52" width="86" height="40" rx="4" fill="#f7d37a" ${K}/><rect x="237" y="57" width="28" height="30" rx="4" fill="#fffdf4" ${K}/><text x="251" y="66.5" text-anchor="middle" font-size="7.5" ${FT}>${e.z}</text><text x="251" y="82.5" text-anchor="middle" font-size="${e.sym.length>1?15:17}" ${FT}>${e.sym}</text><text x="291.5" y="72" text-anchor="middle" font-size="${e.name.length>8?6.8:8.2}" ${FT}>${e.name}</text><text x="291.5" y="83" text-anchor="middle" font-size="6.5" ${FT}>STATION</text>
+${PAW(190,112,.95)}${PAW(201,108,1.08)}${PAW(213,113,1.2)}${PAW(225,108.5,1.32)}<g transform="translate(96,${TY})"><g class="sc-trn">${BEAM}${CAR}${ENG}</g></g></svg>`}
 function cutArrive(e,done){if(!fxOn()||!e){done();return}const fresh=!(J.stamps&&J.stamps[e.z]),last=C.leg>=C.L-1;
- playScene('','<div class="sc-stars"></div>'+arriveArt(e)+(fresh?'<div class="sc-stamp new">STAMPED!</div>':''),fresh?2000:1600,done);
+ playScene('',''+arriveArt(e)+(fresh?'<div class="sc-stamp new"><img src="assets/stamp-paw.webp" alt="">STAMPED!</div>':''),fresh?2000:1600,done);
  fxType(last?`${e.name} station. End of the line for the thief!`:`${e.name} station. Fresh paw prints!`,false);if(fresh)fxAt(1000,()=>SND.p('stamp'))}
 /* out of time: the train carries the thief into a tunnel */
 function cutAway(){if(!fxOn()||!FX.ready)return;const boss=C.mode==='boss';
- playScene(boss?'boss':'',`<div class="sc-stars"></div><svg class="sc-svg chase away" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="ppTun"><rect x="-80" y="0" width="368" height="200"/></clipPath></defs>${MOON}<g class="sc-sky">${skyline(28)}</g><rect x="0" y="112" width="320" height="14" fill="#141a44"/>
-<path d="M214 126Q244 58 320 50V126Z" fill="#1d2356" ${K}/><path d="M250 126V98Q250 72 276 72Q302 72 302 98V126Z" fill="#05060f" stroke="#8d93a8" stroke-width="3"/>${RAILS(42)}
-<g clip-path="url(#ppTun)"><g transform="translate(64,126)"><g class="sc-trn">${CAR}${ENG}</g></g></g></svg><div class="sc-title">OUT OF TIME</div>`,3300,()=>revealFb());
+ playScene(boss?'boss':'',`<svg class="sc-svg chase away" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="ppTun"><rect x="-80" y="0" width="336" height="200"/></clipPath></defs>${BG('bg-tunnel',-224)}${TINT(boss)}
+<g clip-path="url(#ppTun)"><g transform="translate(64,${TY})"><g class="sc-trn">${CAR}${ENG}</g></g></g></svg><div class="sc-title">OUT OF TIME</div>`,3300,()=>revealFb());
  fxType(boss?'The Catalyst got away... this time.':'The thief got away... this time.',false)}
-const miniTrain=()=>`<svg viewBox="-2 -52 84 53" aria-hidden="true">${ENG}</svg>`;
+const miniTrain=()=>`<svg viewBox="16 -52 72 53" aria-hidden="true">${ENG}</svg>`;
+setTimeout(()=>{try{if(fxOn())['sc-engine','sc-car','sc-wheel','sc-thief-sneak','sc-thief-1','sc-thief-2','bg-station','bg-chase'].forEach(n=>{new Image().src='assets/'+n+'.webp'})}catch(e){}},1500);   /* fetch the scene pictures early so the first scene is not blank */
 /* the opening of a case: the full scene the first time in each mode, a 2 second chase shot after that */
-function cutOpen(){if(!fxOn()||!FX.ready||!C||C.leg!==0||C.phase!=='leg'||C.mode==='drill')return;   /* a drill is quick practice: no opening scene */const seen=ui.cut||(ui.cut={}),boss=C.mode==='boss',m=MODES.find(x=>x.id===C.mode),place=C.place.replace(/^the /,'The '),head=`<div class="sc-stars"></div>`,title=`<div class="sc-title">${esc(m.title.toUpperCase())}</div>`;
+function cutOpen(){if(!fxOn()||!FX.ready||!C||C.leg!==0||C.phase!=='leg'||C.mode==='drill')return;   /* a drill is quick practice: no opening scene */const seen=ui.cut||(ui.cut={}),boss=C.mode==='boss',m=MODES.find(x=>x.id===C.mode),place=C.place.replace(/^the /,'The '),head=``,title=`<div class="sc-title">${esc(m.title.toUpperCase())}</div>`;
  if(seen[C.mode]){playScene(boss?'boss':'',head+sceneArt('chase',boss)+title,2000);fxType(`${place}. The chase is on!`,false);SND.p('go');return}
  seen[C.mode]=1;saveUI();
  playScene(boss?'boss':'',head+sceneArt('full',boss)+title+'<div class="sc-bang" aria-hidden="true">!</div>',7700);
