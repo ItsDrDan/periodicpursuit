@@ -21,6 +21,7 @@
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/methods.v1.js" defer></script><!-- shared "How we solve it in class" cards (ddMethod): Decay Chase uses nuc.decayTypes -->
 <script src="https://itsdrdan.github.io/finalexam/assets/namefilter.js" defer></script><!-- shared nickname filter (cgBadName) for the class board -->
 <style>
 :root{--ink:#22313b;--muted:#5c6a75;--line:#e4dfd3;--card:#fffefa;--blue:#4a9fd6}
@@ -102,6 +103,14 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .el:disabled{cursor:default}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#4c5a65;font-weight:700;margin:2px 0 6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #b9c5cf;vertical-align:-1px;margin-right:4px}
 .pickline{font-weight:800;font-size:16px;min-height:24px;margin:6px 0 0}
+.nuc{white-space:nowrap}.nuc .az{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.66em;line-height:1.05;vertical-align:middle;margin-right:1px;font-weight:800}
+.deq{display:block;font-size:19px;font-weight:800;margin-top:7px;text-align:center;color:#22304a}.deq .qb{display:inline-block;min-width:30px;padding:0 6px;border:2px dashed #8e97d8;border-radius:8px;color:#3a44b8}
+.map.strip{grid-template-columns:repeat(6,minmax(0,1fr));max-width:420px}.map.strip .el .s{font-size:18px}
+.lab.shield{background:#fff8ec;border-color:#ecd29a}.shh{font-size:13px;letter-spacing:.04em;color:#8a5a12;font-weight:900}
+.shsvg{display:block;width:100%;max-width:340px;margin:6px auto 2px}.shsvg .ray{animation:shray .7s linear infinite}@keyframes shray{to{stroke-dashoffset:-13}}
+.shread{margin:2px 0 6px;text-align:center;font-size:15px;min-height:44px}.shbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.shbtns .tbtn{min-height:46px}.shbtns .tbtn.on{background:#fbe6b5;border-color:#c99a2e}
+.shq{font-weight:800;margin:9px 0 4px}.shrad{display:flex;flex-wrap:wrap;gap:7px}.shrad .dchip.no{opacity:.45;text-decoration:line-through}.shfb{margin:7px 0 0;font-size:14.5px;background:#fdeeed;border-radius:10px;padding:6px 9px}.shfb:empty{display:none}
+.achips{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 2px}.achips .dchip{min-width:58px;font-size:16px}.achips .dchip.no{opacity:.45;text-decoration:line-through}.achips .dchip.right{background:#1e7a3c;border-color:#1e7a3c;color:#fff}
 .lineup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
 .sus{display:grid;grid-template-columns:44px 1fr;column-gap:8px;align-items:center;text-align:left;background:#fff;border:2px solid #dcd6c8;border-bottom-width:4px;border-radius:16px;padding:8px 12px;min-height:60px;cursor:pointer;font-size:15px}
 .sus .mug{grid-row:span 2;font-size:26px}.sus .mug .mugimg{width:44px;height:44px;display:block}.pic{width:26px;height:26px;vertical-align:-6px}.mode .ic.art{background:none}.icpic{width:42px;height:42px;display:block}.caughtpic{float:right;width:84px;height:84px;margin:0 0 6px 10px}.sus small{display:block;font-size:12.5px;font-weight:600;color:#5c6a75;line-height:1.2}.sus b{font-size:15.5px;line-height:1.15}.sus span.f{font-size:14.5px;color:#3d4b55;font-weight:700}
@@ -261,6 +270,7 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
  <li>🧪 One lab test per stop. Pick tests that split the suspects.</li>
  <li>Every thief you catch goes in your 📒 Case Book. Catch all 10 to open the final case.</li>
  <li>🎯 Skill Drill: pick one skill (say, ion charges) and every stop has a clue on it. No clock.</li>
+ <li>☢️ Decay Chase (CHEM 3A): the loot is radioactive. Read the detector, tap the element the sample turned into, then pick its mass number. In some cases you first run a 🛡️ shield test (paper, aluminum, lead) to find out what the sample gives off. A wrong call costs 2 hours.</li>
  <li>Every element you track the thief to (without 👀 Show answer) gets a stamp in your 🛂 Passport.</li>
  <li>📅 The Daily Case is the same for everyone and new each day. 🧊 Cold Cases bring back the skills you missed.</li>
  <li>📋 The Detective's Log has your week, a code to send your instructor, and your skill report.</li>
@@ -307,6 +317,7 @@ const MODES=[
  {id:'daily',title:'Daily Case',short:'One new case a day, the same for everyone',icon:'📅',mb:'#fff3d6',ma:'#e0b45a',group:'Practice',legs:4,hours:36},
  {id:'cold',title:'Cold Cases',short:'3 stops built from what you missed',icon:'🧊',mb:'#e8f4f8',ma:'#7fb5c9',group:'Practice',legs:3,hours:null},
  {id:'drill',title:'Skill Drill',short:'Pick one skill: 3 quick stops, no clock',icon:'🎯',mb:'#eef0ff',ma:'#8e97d8',group:'Practice',legs:3,hours:null},
+ {id:'decay',title:'Decay Chase',short:'4 stops: follow a radioactive sample as it decays',icon:'☢️',mb:'#f1f9e2',ma:'#9cbf5a',group:'Practice',legs:4,hours:36,only:'3A'},
  {id:'chief',title:"Chief's Challenge",short:'5 stops, tougher clues, 38 hours',icon:'🚨',mb:'#fdeeed',ma:'#d98f87',group:'Test yourself',legs:5,hours:38},
  {id:'boss',title:'The Ringleader',short:'Final case: 6 stops, 44 hours',icon:'🎩',mb:'#f1eafc',ma:'#a58ad0',group:'Test yourself',legs:6,hours:44}];
 const GROUPS=['Learn','Practice','Test yourself'];
@@ -316,7 +327,7 @@ const ART=['nacl','kcl','cacl2','sugar','caco3','na2co3','hcl','acetic','naoh','
 /* painted pictures for the mode cards, the travel button and two badges (assets/<name>.webp) */
 const MODE_ART={train:'mode-train',case:'mode-case',chief:'mode-chief',boss:'sus-boss'};
 const pic=(name,cls)=>`<img class="${cls||'pic'}" src="assets/${name}.webp" alt="">`;
-const VIDEO_FOR={ions:['jNh0S62GrHg',0,'Cations and anions: finding the charges'],trends:['T6j9Gw1EyPU',0,'Periodic table trends'],
+const VIDEO_FOR={dalpha:['WDBiyaeivFY',553,'Alpha decay of americium-241'],dbeta:['WDBiyaeivFY',655,'Beta decay of potassium-42'],dec:['WDBiyaeivFY',742,'Electron capture'],dpos:['WDBiyaeivFY',855,'Positron emission example'],ions:['jNh0S62GrHg',0,'Cations and anions: finding the charges'],trends:['T6j9Gw1EyPU',0,'Periodic table trends'],
  electrolytes:['dtdiKtrVQ5Y',0,'Strong, weak and non electrolytes'],acidbase:['_3MEHX5yvzQ',0,'Properties of acids and bases']};
 /* RAND is Math.random, except while the Daily Case is built: then it is seeded by the date, so everyone gets the same case */
 let RAND=Math.random;
@@ -519,7 +530,8 @@ const rankOf=n=>RANKS.filter(r=>n>=r[0]).pop()[1];
 /* Second chance: after a wrong trip, the next stop gets one extra, free witness with a fresh clue of the missed type (when that type exists for the next element). */
 function againClue(leg,type,pool,course){for(let i=0;i<10;i++){const c=cluesFor(leg.a,pool,course).find(x=>x.type===type&&!leg.clues.some(y=>y.desc===x.desc));
   if(c)return {...c,who:pick(WHO.filter(w=>!leg.clues.some(y=>y.who===w))),line:pick(SAY)(c.desc),again:true}}return null}
-const SKN={pne:'Protons from an ion (electrons and charge)',avgmass:'Average atomic mass',period:'Periods (rows)',group:'Groups and families',valence:'Valence electrons and Lewis dots',protons:'Protons and electrons',isotope:'Mass number and neutrons',mass:'Atomic mass',
+const DK=['dalpha','dbeta','dpos','dec','dshield'];
+const SKN={dshield:'Shielding (alpha, beta, gamma)',dalpha:'Alpha decay',dbeta:'Beta decay',dpos:'Positron emission',dec:'Electron capture',pne:'Protons from an ion (electrons and charge)',avgmass:'Average atomic mass',period:'Periods (rows)',group:'Groups and families',valence:'Valence electrons and Lewis dots',protons:'Protons and electrons',isotope:'Mass number and neutrons',mass:'Atomic mass',
  'class':'Metal, nonmetal or metalloid',state:'State at room temperature',diatomic:'Diatomic elements',ion:'Ion charges',formula:'Ionic formulas',ionE:'Electrons in an ion',
  config:'Electron configurations',valcfg:'Valence configurations',unpaired:'Unpaired electrons',radius:'Atomic radius',isosym:'Isotope symbols',ie:'Ionization energy',en:'Electronegativity',
  'lab:sol':'Lab: does it dissolve?','lab:bulb':'Lab: bulb test (electrolytes)','lab:lit':'Lab: litmus (acid or base)','lab:flame':'Lab: flame colors','lab:fizz':'Lab: acid on a carbonate'};
@@ -531,7 +543,7 @@ function drillPlan(pool,course,L){const t=drillType(),has=a=>{for(let k=0;k<6;k+
  if(route.length<L)shuf(pool).filter(a=>!route.includes(a)).slice(0,L-route.length).forEach(a=>route.push(a));return {want:{[t]:1},route:shuf(route),force:[]}}
 function drillUI(){const row=$('drillRow');if(!row)return;const on=state.mode==='drill';row.classList.toggle('hidden',!on);if(!on)return;const t=drillType();$('drillName').textContent=SKN[t];if(!ui.drill)row.open=true;   /* first visit: show the choices */
  $('drillList').innerHTML=drillTypes(state.course).map(k=>`<button type="button" class="dchip${k===t?' on':''}" data-k="${k}" aria-pressed="${k===t}">${(J.sk[k]||{}).m>0?'🔁 ':''}${SKN[k]}</button>`).join('')+`<p class="dnote">🔁 = a skill you have missed before.</p>`}
-const weakKeys=()=>Object.keys(J.sk||{}).filter(k=>J.sk[k].m>0&&SKN[k]);
+const weakKeys=()=>Object.keys(J.sk||{}).filter(k=>J.sk[k].m>0&&SKN[k]&&!DK.includes(k));
 function coldPlan(pool,course,L){const weak=weakKeys(),want={};weak.filter(k=>k.indexOf('lab:')).forEach(k=>want[k]=1);
  if(!Object.keys(want).length){   /* no misses yet: use the clue types practiced least */
   const seen={};pool.slice(0,12).forEach(a=>cluesFor(a,pool,course).forEach(c=>seen[c.type]=1));
@@ -540,7 +552,89 @@ function coldPlan(pool,course,L){const weak=weakKeys(),want={};weak.filter(k=>k.
  return {want,route:shuf(route),force:shuf(weak.filter(k=>!k.indexOf('lab:')).map(k=>k.slice(4)))}}
 function makeCase(modeId,course){if(modeId!=='daily')return makeCase0(modeId,course);
  RAND=seeded(hash('pp-daily|'+today()+'|'+course));try{return makeCase0(modeId,course)}finally{RAND=Math.random}}
-function makeCase0(modeId,course){const m=MODES.find(x=>x.id===modeId),pool=poolFor(course),cold=modeId==='cold'?coldPlan(pool,course,m.legs):modeId==='drill'?drillPlan(pool,course,m.legs):null,
+/* ---------- ☢️ Decay Chase (CHEM 3A Ch 14) ----------
+   The thief carries a radioactive sample. Each decay turns it into a new element, and that element's station is the next stop.
+   Real decays only: the three natural decay series (main branches) and light isotopes (same lists as Nuclear Glow Up!).
+   Taught the class way (method card nuc.decayTypes): top numbers balance, bottom numbers balance. */
+const HEAVY=[E(81,'Tl','Thallium','',13,6),E(82,'Pb','Lead','',14,6),E(83,'Bi','Bismuth','',15,6),E(84,'Po','Polonium','',16,6),E(85,'At','Astatine','',17,6),E(86,'Rn','Radon','',18,6),
+ E(87,'Fr','Francium','',1,7),E(88,'Ra','Radium','',2,7),E(89,'Ac','Actinium','',3,7),E(90,'Th','Thorium','',3,7),E(91,'Pa','Protactinium','',3,7),E(92,'U','Uranium','',3,7)];
+const elZ=z=>ALL.find(e=>e.z===z)||HEAVY.find(e=>e.z===z);
+const DSERIES=[[238,92,'abbaaaaabbabba'],[232,90,'abbaaaabba'],[235,92,'ababaaaabab']];   /* a = alpha, b = beta */
+const DLIGHT=[[11,6,'p'],[13,7,'p'],[15,8,'p'],[18,9,'p'],[22,11,'p'],[38,19,'p'],[19,10,'p'],[30,15,'p'],[26,13,'p'],
+ [7,4,'e'],[37,18,'e'],[41,20,'e'],[40,19,'e'],
+ [14,6,'b'],[3,1,'b'],[32,15,'b'],[24,11,'b'],[35,16,'b'],[42,19,'b'],[31,14,'b'],[28,13,'b'],[16,7,'b'],[20,9,'b'],[41,18,'b']];
+const DMODE={a:{t:'dalpha',n:'Alpha decay',dA:-4,dZ:-2,gave:'gave off an alpha particle',p:[4,'2','He']},b:{t:'dbeta',n:'Beta decay',dA:0,dZ:1,gave:'gave off a beta particle',p:[0,'−1','e']},
+ p:{t:'dpos',n:'Positron emission',dA:0,dZ:-1,gave:'gave off a positron',p:[0,'+1','e']},e:{t:'dec',n:'Electron capture',dA:0,dZ:-1,gave:'captured one of its own electrons (electron capture)',p:[0,'−1','e']}};
+const nucH=(A,Z,sym)=>`<span class="nuc"><span class="az"><span>${A}</span><span>${Z}</span></span>${sym}</span>`,isoN=(A,Z)=>`${elZ(Z).name.toLowerCase()}-${A}`;
+function dMassWhy(d,pk){const A=d.pA,par=isoN(d.pA,d.pZ);
+ if(d.k==='a')return pk===A?`An alpha particle has a mass number of 4, so the top number cannot stay at ${A}.`:pk===A-2?`You took off 2. The 2 comes off the atomic number (bottom). The mass number (top) loses the alpha particle's 4.`:`An alpha particle is ${nucH(4,2,'He')}, so the mass number is 4 less than ${par}'s ${A}.`;
+ const what=d.k==='b'?'A beta particle':d.k==='p'?'A positron':'The captured electron';
+ return pk===A-4?`Taking off 4 is alpha decay. ${what} has a mass number of 0, so the top number does not change.`:`${what} has a mass number of 0, so the mass number stays the same as ${par}'s.`}
+function dClue(pA,pZ,k,first,chain){const M=DMODE[k],par=elZ(pZ),A=pA+M.dA,Z=pZ+M.dZ,a=elZ(Z),iso=isoN(pA,pZ),P=nucH(M.p[0],M.p[1],M.p[2]),PAR=nucH(pA,pZ,par.sym),q='<span class="qb">?</span>',
+  eq=k==='e'?`${PAR} + ${P} → ${q}`:`${PAR} → ${P} + ${q}`,
+  lead=chain?(first?`The stolen sample is ${iso}.`:`The sample is ${iso} now.`):(first?`The thief opened the case and took out ${iso}.`:`The thief swapped samples here. The new one is ${iso}.`),
+  chg=k==='a'?`An alpha particle (${P}) takes 2 protons away, so the new atomic number is 2 less than ${par.name.toLowerCase()}'s ${pZ}.`:k==='b'?`In beta decay a neutron becomes a proton, so the new atomic number is 1 more than ${par.name.toLowerCase()}'s ${pZ}.`:`Here a proton becomes a neutron, so the new atomic number is 1 less than ${par.name.toLowerCase()}'s ${pZ}.`;
+ const miss=e=>{const dz=e.z-pZ,h=`${e.name} has atomic number ${e.z}. `;
+  if(dz===0)return `${h}That is still ${par.name.toLowerCase()}. The number of protons changed, so the sample is a different element now.`;
+  if(k==='a')return h+(dz===2?'That is 2 more. An alpha particle carries 2 protons away, so the atomic number goes down by 2, not up.':dz===-4?'That is 4 less. The 4 comes off the mass number (top). Only 2 comes off the atomic number (bottom).':Math.abs(dz)===1?`A change of 1 is beta decay or positron emission. ${chg}`:chg);
+  if(k==='b')return h+(dz===-1?'That is 1 less. In beta decay a neutron becomes a proton, so the atomic number goes up by 1, not down.':dz===-2?`A drop of 2 is alpha decay. ${chg}`:chg);
+  return h+(dz===1?`That is 1 more, which is what beta decay does. ${chg}`:dz===-2?`A drop of 2 is alpha decay. ${chg}`:chg)};
+ const ok=k==='a'?`<b>Alpha decay:</b> an alpha particle is ${P}. Mass number: ${pA} − 4 = <b>${A}</b>. Atomic number: ${pZ} − 2 = <b>${Z}</b>, and atomic number ${Z} is ${a.name.toLowerCase()}. New nucleus: ${nucH(A,Z,a.sym)}.`:
+  k==='b'?`<b>Beta decay:</b> a neutron becomes a proton and a beta particle (${P}) leaves. The mass number stays <b>${A}</b>. Atomic number: ${pZ} + 1 = <b>${Z}</b>, and atomic number ${Z} is ${a.name.toLowerCase()}. New nucleus: ${nucH(A,Z,a.sym)}.`:
+  k==='p'?`<b>Positron emission:</b> a proton becomes a neutron and a positron (${P}) leaves. The mass number stays <b>${A}</b>. Atomic number: ${pZ} − 1 = <b>${Z}</b>, and atomic number ${Z} is ${a.name.toLowerCase()}. New nucleus: ${nucH(A,Z,a.sym)}.`:
+  `<b>Electron capture:</b> the nucleus takes in an electron (${P} goes on the left side) and a proton becomes a neutron. The mass number stays <b>${A}</b>. Atomic number: ${pZ} − 1 = <b>${Z}</b>, and atomic number ${Z} is ${a.name.toLowerCase()}. New nucleus: ${nucH(A,Z,a.sym)}.`;
+ const tip=`Balance the nuclear equation: the top numbers (mass numbers) add up the same on both sides, and so do the bottom numbers (atomic numbers). ${k==='a'?`An alpha particle is ${P}.`:k==='b'?`A beta particle is ${P}.`:k==='p'?`A positron is ${P}.`:`The captured electron, ${P}, goes on the left side.`} Then find the new atomic number on the map. The mass number comes from the equation, not from the map.`;
+ const lineHid=`“${lead} It just decayed, but my readout is cracked: I cannot tell what came out. Run a shield test.”<span class="deq">${PAR} → ${q} + ${q}</span>`;
+ return {a,lineHid,dec:{k,pA,pZ,A,Z},clue:{type:M.t,cat:'D',video:M.t,desc:`that ${iso} turns into by ${M.n.toLowerCase()}`,test:e=>e===a,ok,miss,tip,who:'📟 Radiation detector',line:`“${lead} It just ${M.gave}.”<span class="deq">${eq}</span>`}}}
+function decayPlan(pool,L){   /* the two kinds take turns: one natural decay series (alpha and beta, with the shield test), then light isotopes (beta, positron, electron capture) */
+ ui.dkn=(ui.dkn||0)+1;if(ui.dkn%2){for(let t=0;t<40;t++){const [A0,Z0,str]=pick(DSERIES),i0=Math.floor(RAND()*(str.length-L+1)),win=str.slice(i0,i0+L);if(win.indexOf('a')<0||win.indexOf('b')<0)continue;
+   let A=A0,Z=Z0;for(const c of str.slice(0,i0)){A+=DMODE[c].dA;Z+=DMODE[c].dZ}
+   return {strip:true,steps:[...win].map(c=>{const st=[A,Z,c];A+=DMODE[c].dA;Z+=DMODE[c].dZ;return st})}}}
+ for(let t=0;t<200;t++){const steps=shuf(DLIGHT.filter(([A,Z,k])=>pool.some(e=>e.z===Z+DMODE[k].dZ))).slice(0,L),ds=steps.map(([A,Z,k])=>Z+DMODE[k].dZ),ks=new Set(steps.map(x=>x[2]));
+  if(new Set(ds).size===L&&ks.size>=2&&(ks.has('p')||ks.has('e')))return {strip:false,steps}}
+ throw new Error('no decay plan')}
+function decayCase(m,course){const base=poolFor(course),plan=decayPlan(base,m.legs),pool=plan.strip?HEAVY:base,hrs=ui.easy?null:m.hours,fresh=SUS.filter(x=>!(J.caught||{})[x.id]),
+  made=plan.steps.map(([A,Z,k],i)=>dClue(A,Z,k,i===0,plan.strip));
+ return {mode:m.id,course,pool,L:m.legs,hours:hrs,hours0:hrs,route:made.map(x=>x.a),culprit:!fresh.length?pick(SUS):RAND()<.75?pick(fresh):pick(SUS),item:plan.strip?'a sealed radioactive sample':'a case of medical isotopes',place:pick(PLACES),day:today(),force:[],rep:{},legMiss:{},arrMiss:{},
+  legs:made.map(x=>plan.strip?{a:x.a,dec:x.dec,clues:[{...x.clue,lineKnown:x.clue.line,line:x.lineHid}],sh:{cur:'none',tried:[],no:[],done:false,shown:false,msg:''}}:{a:x.a,dec:x.dec,clues:[x.clue]}),decay:true,strip:plan.strip,selA:null,triedA:[],
+  again:null,samples:Math.min(m.legs,4),tests:[],ran:[],sampleUsed:false,stage:null,leg:0,phase:'leg',heard:[true],tried:[],sel:null,wrong:0,help:0,susTried:[]}}
+const aOpts=d=>{const A=d.pA,o=[A-4,A-2,A-1,A,A+1].filter(x=>x>0);for(const x of [A+2,A+4,A+3])if(o.length<5)o.push(x);return o.sort((x,y)=>x-y)};
+function pickTxt(){const p=$('pickLine');if(!p)return;p.innerHTML=C.decay?(C.sel||C.selA!=null?`Selected: <b>${C.sel?C.sel.name:'(element?)'}-${C.selA!=null?C.selA:'(mass number?)'}</b>`:'Selected: none yet'):C.sel?`Selected: <b>${nm(C.sel)}</b>`:'Selected: none yet'}
+function drawA(){const box=$('aChips');if(!box||!C.decay||C.phase!=='leg')return;const d=C.legs[C.leg].dec;
+ box.innerHTML=aOpts(d).map(x=>{const no=C.triedA.includes(x),right=state.done&&x===d.A;return `<button type="button" class="dchip${C.selA===x&&!state.done?' on':''}${no?' no':''}${right?' right':''}" data-a="${x}" aria-pressed="${C.selA===x}" aria-label="mass number ${x}${no?', already tried':''}" ${no||state.done?'disabled':''}>${x}</button>`}).join('');
+ box.querySelectorAll('.dchip').forEach(b=>b.onclick=()=>{if(state.done)return;C.selA=+b.dataset.a;SND.p('pick');drawA();pickTxt()})}
+const SHN={none:'No shield',paper:'Paper',al:'Aluminum',lead:'Lead'},SHT={a:{none:1,paper:0,al:0,lead:0},b:{none:1,paper:.9,al:0,lead:0}},SHSRC={a:4000,b:3000},SHBG=30,RADN={a:'α Alpha',b:'β Beta',g:'γ Gamma'};
+const shCpm=(k,sh)=>Math.round(SHBG+SHSRC[k]*SHT[k][sh]),shNum=n=>n.toLocaleString('en-US');
+function shieldArt(k,sh){const pass=SHT[k][sh]>0,x2=sh==='none'||pass?228:149,n=shCpm(k,sh),w={paper:3,al:8,lead:16}[sh],c={paper:'#f4efe2',al:'#c9d3dc',lead:'#6b7480'}[sh];
+ return `<svg viewBox="0 0 300 84" class="shsvg" aria-hidden="true"><rect x="8" y="24" width="44" height="40" rx="7" fill="#ffe9a8" stroke="#b8902a" stroke-width="2"/><text x="30" y="51" text-anchor="middle" font-size="20">☢️</text>${[-12,0,12].map(dy=>`<line class="ray" x1="54" y1="44" x2="${x2}" y2="${(44+dy*(x2-54)/174).toFixed(1)}" stroke="#e0603a" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>`).join('')}${sh!=='none'?`<rect x="150" y="8" width="${w}" height="68" fill="${c}" stroke="#4c5a65" stroke-width="1.5"/><text x="${150+w/2}" y="82" text-anchor="middle" font-size="9" font-weight="700" fill="#4c5a65"></text>`:''}<rect x="230" y="20" width="62" height="48" rx="8" fill="#2d3a45"/><rect x="236" y="27" width="50" height="20" rx="4" fill="#b9f0c4"/><text x="261" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#123b1c">${shNum(n)}</text><circle cx="246" cy="58" r="4" fill="${n>SHBG?'#ff6b57':'#5c6a75'}"/><rect x="258" y="55" width="26" height="6" rx="3" fill="#5c6a75"/></svg>`}
+function shieldWhy(k,pk){   /* why the picked kind of radiation does not match what the counter shows */
+ if(k==='a')return pk==='b'?'A beta particle goes through paper. Paper stops this radiation: the counter falls to background.':'Gamma rays go through paper and aluminum. Paper already stops this radiation.';
+ return pk==='a'?'Paper stops an alpha particle. This radiation goes through paper: the counter stays high.':'Gamma rays go through aluminum. Aluminum stops this radiation: the counter falls to background.'}
+function shieldHTML(leg){const sh=leg.sh,k=leg.dec.k;
+ if(sh.done)return `<b class="shh">🛡️ SHIELD TEST</b><div>${sh.shown?'👀':'✅'} The sample gave off <b>${k==='a'?'an alpha particle':'a beta particle'}</b>: ${k==='a'?'paper stopped it.':'it went through paper, and aluminum stopped it.'}</div>`;
+ const n=shCpm(k,sh.cur),lock=state.done;
+ return `<b class="shh">🛡️ SHIELD TEST</b><div>Put a shield between the sample and the Geiger counter. Watch the count.</div>${shieldArt(k,sh.cur)}
+  <p class="shread" aria-live="polite">${SHN[sh.cur]}: <b>${shNum(n)} counts per minute</b>${n<=SHBG?' (background only: nothing gets through)':''}</p>
+  <div class="shbtns" role="group" aria-label="Shield">${Object.keys(SHN).map(x=>`<button type="button" class="tbtn${sh.cur===x?' on':''}" data-sh="${x}" aria-pressed="${sh.cur===x}" ${lock?'disabled':''}>${SHN[x]}</button>`).join('')}</div>
+  <p class="shq">What is the sample giving off?</p><div class="shrad" role="group" aria-label="Kind of radiation">${['a','b','g'].map(x=>`<button type="button" class="dchip${sh.no.includes(x)?' no':''}" data-rad="${x}" ${lock||sh.no.includes(x)?'disabled':''}>${RADN[x]}</button>`).join('')}</div><div class="shfb" aria-live="polite">${sh.msg}</div>`}
+function shieldKnown(leg,shown){const sh=leg.sh;sh.done=true;sh.shown=!!shown;leg.clues[0].line=leg.clues[0].lineKnown}
+function drawShield(){const b=$('shieldBox');if(!b||!C.decay||C.phase!=='leg')return;const leg=C.legs[C.leg],sh=leg.sh;if(!sh){b.classList.add('hidden');return}b.innerHTML=shieldHTML(leg);
+ b.querySelectorAll('[data-sh]').forEach(x=>x.onclick=()=>{if(state.done||sh.done)return;sh.cur=x.dataset.sh;if(sh.cur!=='none'&&!sh.tried.includes(sh.cur))sh.tried.push(sh.cur);SND.p('pick');drawShield()});
+ b.querySelectorAll('[data-rad]').forEach(x=>x.onclick=()=>{if(state.done||sh.done)return;const pk=x.dataset.rad;
+  if(!sh.tried.length){sh.msg='Try a shield first. Start with paper and see what the counter does.';return drawShield()}
+  if(pk===leg.dec.k){if(!sh.no.length)sk('dshield',true);shieldKnown(leg,false);SND.p('right');drawShield();drawWits();if($('hintBox').classList.contains('on'))hint();return}
+  if(!sh.no.length)sk('dshield',false);sh.no.push(pk);sh.msg=`✗ <b>Not ${RADN[pk].slice(2).toLowerCase()}.</b> ${shieldWhy(leg.dec.k,pk)}${C.hours0!=null?` (−${COST.test} hours)`:''}`;
+  if(!state.missed){state.missed=true;ddLog(false,'')}state.streak=0;stats();SND.p('wrong');const out=spend(COST.test);drawShield();if(out)lose()})}
+function checkDecay(leg){const e=C.sel,d=leg.dec,c=leg.clues[0];
+ if(leg.sh&&!leg.sh.done)return fb('bad','Run the 🛡️ shield test first to find out what the sample gave off.');
+ if(!e)return fb('bad','Tap the new element on the map first.');
+ if(C.selA==null)return fb('bad','Pick the mass number of the new nucleus too.');
+ if(e===leg.a&&C.selA===d.A)return finishLeg(false);
+ const elBad=e!==leg.a,aBad=C.selA!==d.A,pa=C.selA;C.wrong++;C.legMiss[c.type]=1;if(elBad){C.tried.push(e);C.sel=null}if(aBad){C.triedA.push(pa);C.selA=null}
+ const out=spend(COST.wrong);drawMap();pickTxt();if(out)return lose();
+ const cost=C.hours0!=null?` (−${COST.wrong} hours)`:'';
+ return miss((elBad?`🔎 No sign of the thief at ${e.name}${cost}.`:`🔎 Right station, but the detector does not match${cost}. Fix the mass number.`)+`<ul class="why">${elBad?`<li class="n">✗ <b>Element:</b> ${c.miss(e)}</li>`:`<li class="y">✓ <b>Element:</b> ${e.name} is right.</li>`}${aBad?`<li class="n">✗ <b>Mass number ${pa}:</b> ${dMassWhy(d,pa)}</li>`:`<li class="y">✓ <b>Mass number:</b> ${pa} is right.</li>`}</ul>`)}
+function makeCase0(modeId,course){if(modeId==='decay')return decayCase(MODES.find(x=>x.id===modeId),course);const m=MODES.find(x=>x.id===modeId),pool=poolFor(course),cold=modeId==='cold'?coldPlan(pool,course,m.legs):modeId==='drill'?drillPlan(pool,course,m.legs):null,
   route=cold?cold.route:shuf(pool).slice(0,m.legs),cm=modeId==='boss'?'chief':modeId==='daily'||cold?'case':modeId,force=cold?cold.force:[],
   fresh=SUS.filter(x=>!(J.caught||{})[x.id]),needSol=force.some(f=>f==='bulb'||f==='lit'),
   culprit=cold?pick(SUS.filter(s=>s.sol||!needSol)):modeId==='boss'||modeId==='daily'||!fresh.length?pick(SUS):RAND()<.75?pick(fresh):pick(SUS);   /* thieves not yet in the Case Book come up more often */
@@ -683,12 +777,12 @@ addEventListener('pointerdown',function first(){removeEventListener('pointerdown
 sndApply();fxApply();
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,function go(){removeEventListener(ev,go);FX.ready=true},{passive:true}));   /* no scene on page load: only after the student has touched the page */
 const saveUI=()=>{try{localStorage.setItem(GAME_KEY+'-ui',JSON.stringify(ui))}catch(e){}};
-const state={mode:MODES.some(m=>m.id===ui.mode)?ui.mode:MODES[0].id,course:COURSES.includes(ui.course)?ui.course:COURSES[0],q:null,done:false,missed:false,correct:0,streak:0,assist:0};
+const state={mode:MODES.some(m=>m.id===ui.mode&&(!m.only||m.only===ui.course))?ui.mode:MODES[0].id,course:COURSES.includes(ui.course)?ui.course:COURSES[0],q:null,done:false,missed:false,correct:0,streak:0,assist:0};
 let C=null;   /* the case being played */
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(window.ddParty&&ddParty.celebrate())return;const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<50;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
 /* journey */
-const JK=GAME_KEY+'-journey',jBlank=()=>({xp:0,correct:0,best:0,cases:0,clean:0,chief:0,boss:0,cold:0,team:0,caught:{},stamps:{},modes:{},badges:{},sk:{},daily:{last:'',streak:0,best:0,n:0},wk:null,lb:null,pn:''});let J=jBlank();try{J=Object.assign(jBlank(),JSON.parse(localStorage.getItem(JK)||'{}'))}catch(e){}
+const JK=GAME_KEY+'-journey',jBlank=()=>({xp:0,correct:0,best:0,cases:0,clean:0,chief:0,boss:0,cold:0,decay:0,team:0,caught:{},stamps:{},modes:{},badges:{},sk:{},daily:{last:'',streak:0,best:0,n:0},wk:null,lb:null,pn:''});let J=jBlank();try{J=Object.assign(jBlank(),JSON.parse(localStorage.getItem(JK)||'{}'))}catch(e){}
 const caughtN=j=>SUS.filter(x=>j.caught&&j.caught[x.id]).length,bossOpen=()=>caughtN(J)>=SUS.length,locked=m=>m.id==='boss'&&!bossOpen();
 if(locked({id:state.mode}))state.mode=MODES[0].id;
 const mug=x=>ART.includes(x.id)?`<img class="mugimg" src="assets/sus-${x.id}.webp" alt="">`:'🦝';
@@ -703,11 +797,11 @@ function renderPass(fresh){const pool=poolFor(state.course),maxP=Math.max(...poo
  $('passGrid').innerHTML=h;$('passGrid').setAttribute('aria-label',`Passport: ${n} of ${pool.length} elements stamped`);
  $('passSets').innerHTML=passSets(J).map(x=>`<span class="pset${x.n===x.of?' got':''}">${x.n===x.of?'✓ '+x.label:x.label+': '+x.n+'/'+x.of}</span>`).join('')}
 /* stamps the element; returns the line for the feedback box ('' when it was stamped before) */
-function stampIt(e){if(!J.stamps)J.stamps={};if(J.stamps[e.z])return '';const before=passSets(J).filter(x=>x.n===x.of).map(x=>x.label);J.stamps[e.z]=1;const now=passSets(J).filter(x=>x.n===x.of&&!before.includes(x.label)).map(x=>x.label);
+function stampIt(e){if(!J.stamps)J.stamps={};if(J.stamps[e.z]||!poolFor(state.course).includes(e))return '';   /* the heavy elements of Decay Chase are not in the Passport */const before=passSets(J).filter(x=>x.n===x.of).map(x=>x.label);J.stamps[e.z]=1;const now=passSets(J).filter(x=>x.n===x.of&&!before.includes(x.label)).map(x=>x.label);
  badgeCheck();saveJ();renderJ();renderPass(e.z);return `<div class="stampok">🛂 <b>New passport stamp: ${e.name}</b> (${stampN(J)} of ${poolFor(state.course).length}).${now.length?` 🎉 Set finished: <b>${now.join(' and ')}</b>!`:''}</div>`}
 const BADGES=[['first','🌱 First Lead','Find one stop on your own',j=>j.correct>=1],['ten','🔟 Ten Leads','10 stops on your own',j=>j.correct>=10],['fifty','🏅 Fifty Leads','50 stops on your own',j=>j.correct>=50],
  ['s5','🔥 Hot Trail','5 in a row',j=>j.best>=5],['case1','🕵️ Case Closed','Catch your first thief',j=>j.cases>=1],['case5','📁 Five Cases','Close 5 cases',j=>j.cases>=5],
- ['clean','✨ Clean Chase','Close a case with no wrong trips',j=>j.clean>=1],['chief','🚨 Chief Material',"Close a Chief's Challenge",j=>j.chief>=1],['book','📒 Full Case Book','Catch all 10 Free Radicals',j=>caughtN(j)>=SUS.length],['boss','🎩 Caught the Catalyst','Close the final case',j=>j.boss>=1],['daily3','📅 On the Beat','Solve the Daily Case 3 days in a row',j=>j.daily.best>=3],['cold','🧊 Cold Case Closed','Close a Cold Case',j=>j.cold>=1],['team','🤝 Team Player','Help your class reach a team goal',j=>j.team>=1],
+ ['clean','✨ Clean Chase','Close a case with no wrong trips',j=>j.clean>=1],['chief','🚨 Chief Material',"Close a Chief's Challenge",j=>j.chief>=1],['book','📒 Full Case Book','Catch all 10 Free Radicals',j=>caughtN(j)>=SUS.length],['boss','🎩 Caught the Catalyst','Close the final case',j=>j.boss>=1],['daily3','📅 On the Beat','Solve the Daily Case 3 days in a row',j=>j.daily.best>=3],['cold','🧊 Cold Case Closed','Close a Cold Case',j=>j.cold>=1],['decay','☢️ Decay Detective','Close a Decay Chase',j=>j.decay>=1],['team','🤝 Team Player','Help your class reach a team goal',j=>j.team>=1],
  ['pass10','🛂 Frequent Traveler','Stamp 10 elements in your Passport',j=>stampN(j)>=10],['passset','🧾 Full Set','Stamp a whole period or group',j=>setsDone(j)>=1],['passall','🌍 Whole Table','Stamp every element on your map',j=>stampN(j)>=poolFor(state.course).length],
  ['all','🧭 Explorer','Training, Case Files and Chief',j=>['train','case','chief'].every(k=>j.modes[k])]];
 const dailyState=()=>{const D=J.daily;return D.last===today()?'done':D.last===yesterday()&&D.streak?'alive':'new'};
@@ -871,12 +965,12 @@ function fb(k,h){$('fb').className='fb '+k;$('fb').innerHTML=h}
 function ddLog(ok,slip){try{const q=state.q;if(!q||q.ddLogged)return;q.ddLogged=1;tally(ok);if(!window.ddTrack)return;const m=MODES.find(x=>x.id===state.mode);
  window.ddTrack({game:GAME_ID,course:state.course,mode:m?m.title:state.mode,topic:q.topic,correct:!!ok,slip:ok?'':(slip||'other'),sec:Math.round((Date.now()-(state.t0||Date.now()))/1000),
   item:q.item||(q.topic==='Substance tests'?'pp.substance':'pp.clue'),pick:ok?0:1,key:0,ver:'out1'})}catch(e){}}   /* item = the kind of clue (every clue is made fresh), so the Professor Hub can list the clue types missed most */
-function buildModes(){const fresh=!J.xp&&!J.correct;$('modes').innerHTML=GROUPS.map(g=>[g,MODES.filter(m=>m.group===g)]).filter(([,ms])=>ms.length).map(([g,ms],gi)=>`<h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode ${m.id===state.mode?'on':''}${locked(m)?' locked':''}" aria-pressed="${m.id===state.mode}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic${MODE_ART[m.id]?' art':''}">${MODE_ART[m.id]?pic(MODE_ART[m.id],'icpic'):m.icon}</span><b>${m.title}${fresh&&m===MODES[0]?'<span class="dd-start">Start here</span>':''}</b><small>${modeShort(m)}</small></button>`).join('')).join('');
+function buildModes(){const fresh=!J.xp&&!J.correct;$('modes').innerHTML=GROUPS.map(g=>[g,MODES.filter(m=>m.group===g&&(!m.only||m.only===state.course))]).filter(([,ms])=>ms.length).map(([g,ms],gi)=>`<h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode ${m.id===state.mode?'on':''}${locked(m)?' locked':''}" aria-pressed="${m.id===state.mode}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic${MODE_ART[m.id]?' art':''}">${MODE_ART[m.id]?pic(MODE_ART[m.id],'icpic'):m.icon}</span><b>${m.title}${fresh&&m===MODES[0]?'<span class="dd-start">Start here</span>':''}</b><small>${modeShort(m)}</small></button>`).join('')).join('');
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{if(b.classList.contains('locked')){toast('Catch all 10 Free Radicals first. Your Case Book shows who is left.');return}state.mode=b.dataset.m;ui.mode=state.mode;saveUI();buildModes();newCase();goTop()})}
 /* Scrolling: only through ddView (embed.js), never scrollIntoView */
 function goTop(){if(window.ddView){ddView.toQuestion($('practice'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion($('practice'),{behavior:'auto'}),250)}}
 function buildCourses(){$('coursePick').innerHTML=COURSES.map(c=>`<button type="button" class="${c===state.course?'on':''}" aria-pressed="${c===state.course}" data-c="${c}">CHEM ${c}</button>`).join('');
- $('coursePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.course=b.dataset.c;ui.course=state.course;saveUI();buildCourses();buildRef();renderPass();newCase()})}
+ $('coursePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.course=b.dataset.c;ui.course=state.course;{const m=MODES.find(x=>x.id===state.mode);if(m.only&&m.only!==state.course){state.mode=MODES[0].id;ui.mode=state.mode}}saveUI();buildCourses();buildModes();buildRef();renderPass();newCase()})}
 
 /* ---------- drawing the case ---------- */
 const hereEl=()=>C.leg>0?C.route[C.leg-1]:null;
@@ -921,14 +1015,16 @@ function answerLab(i){const st=C.stage;if(!st||!st.pending)return;const o=st.q.o
  if(o!==st.q.answer){SND.p('wrong');if(!st.wrong.length){trackLab(false);tally(false);sk('lab:'+st.eff,false);saveJ();buildModes()}st.wrong.push(o)}
  else{SND.p('right');const first=!st.wrong.length;if(first){trackLab(true);tally(true);sk('lab:'+st.eff,true);J.xp+=5;saveJ();renderJ()}closeStage(first);$('hintBox').className='hintbox'}
  drawLab()}
-function mapHTML(){const pool=C.pool,maxP=Math.max(...pool.map(e=>e.period)),cols=[1,2,0,13,14,15,16,17,18],here=hereEl(),seen=C.route.slice(0,Math.max(0,C.leg-1));
+function stripHTML(){const here=hereEl();return C.pool.map(e=>{const no=C.tried.includes(e),k=e.z===85||e.z===86?'nm':'mt';
+ return `<button type="button" class="el ${k}${e===here?' here':''}${no?' no':''}${C.sel===e?' sel':''}" data-z="${e.z}" aria-pressed="${C.sel===e}" aria-label="${e.name}, atomic number ${e.z}${e===here?', you are here':''}${no?', already tried':''}" ${no||e===here||state.done?'disabled':''}><span class="z">${e.z}</span><span class="s">${e.sym}</span></button>`}).join('')}
+function mapHTML(){if(C.strip)return stripHTML();const pool=C.pool,maxP=Math.max(...pool.map(e=>e.period)),cols=[1,2,0,13,14,15,16,17,18],here=hereEl(),seen=C.route.slice(0,Math.max(0,C.leg-1));
  let h='<span class="gh"></span>'+cols.map(g=>g?`<span class="gh">${g}<br>${GA(g)}</span>`:'<span class="gh"></span>').join('');
  for(let p=1;p<=maxP;p++){h+=`<span class="ph" title="Period ${p}">${p}</span>`;
   for(const g of cols){if(!g){h+=`<span class="gap">${p>=4?'⋯':''}</span>`;continue}const e=pool.find(x=>x.period===p&&x.group===g);if(!e){h+='<span></span>';continue}
    const no=C.tried.includes(e),k=cls(e)==='metal'?'mt':cls(e)==='metalloid'?'ml':'nm';
    h+=`<button type="button" class="el ${k}${e===here?' here':''}${seen.includes(e)?' seen':''}${no?' no':''}${C.sel===e?' sel':''}" data-z="${e.z}" aria-pressed="${C.sel===e}" aria-label="${e.name}, atomic number ${e.z}, atomic mass ${e.mass}${e===here?', you are here':''}${no?', already tried':''}" ${no||e===here||state.done?'disabled':''}><span class="z">${e.z}</span><span class="s">${e.sym}</span><span class="m">${e.mass}</span></button>`}}
  return h}
-function drawMap(){const m=$('map');if(!m)return;m.innerHTML=mapHTML();m.querySelectorAll('.el').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=C.pool.find(e=>e.z===+b.dataset.z);SND.p('pick');drawMap();$('pickLine').innerHTML=`Selected: <b>${nm(C.sel)}</b>`})}
+function drawMap(){const m=$('map');if(!m)return;m.classList.toggle('strip',!!C.strip);m.innerHTML=mapHTML();drawA();drawShield();m.querySelectorAll('.el').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=C.pool.find(e=>e.z===+b.dataset.z);SND.p('pick');drawMap();pickTxt()})}
 function drawBar(){const b=$('caseBar');if(b){b.innerHTML=barHTML();fxClock()}}
 function witHTML(c,i){const heard=C.heard[i],tag=c.again?'<span class="tagq">🔁 Second chance</span>':'';return heard?`<div class="wit heard"><span class="who">${c.who}${tag}</span><span class="say">${c.line}</span>${C.mode==='train'||state.done?`<span class="note">📝 ${c.tip}</span>`:''}</div>`:
  `<button type="button" class="wit" data-w="${i}"><span class="who">${c.who}${tag}</span><span class="ask">🗣 Tap to ask${c.again?' (free)':C.hours0!=null?' (1 hour)':''}</span></button>`}
@@ -938,16 +1034,16 @@ function renderLeg(){const leg=C.legs[C.leg],here=hereEl();hush();state.q={topic
  let againT='';if(C.again&&C.again.length&&!leg.bt){leg.bt=1;   /* a witness here already has that skill: mark it; if not, add a fourth witness; if the skill cannot apply to this element, try the next missed skill or carry it on */
   for(const t of C.again){const ex=leg.clues.find(c=>c.type===t);if(ex){ex.again=true;againT=t;break}const b=againClue(leg,t,C.pool,C.course);if(b){leg.clues.push(b);againT=t;break}}
   if(againT)C.again=null}
- C.heard=leg.clues.map(()=>false);C.tried=[];C.sel=null;C.sampleUsed=false;C.stage=null;C.legMiss={};
+ C.heard=leg.clues.map(()=>!!C.decay);C.tried=[];C.sel=null;C.selA=null;C.triedA=[];C.sampleUsed=false;C.stage=null;C.legMiss={};
  $('checkBtn').innerHTML=pic('train')+' Travel there';$('nextBottom').textContent=C.leg===C.L-1?'Make the arrest →':'Next stop →';
  const where=here?`<b class="where">📍 ${here.name} Station (${here.sym})</b><br>You picked up the trail. The thief already left on the Electron Express.`:
-  `<b class="where">📍 Crime scene: ${C.place}</b><br>${C.mode==='boss'?`<b>The Catalyst</b>, ringleader of the Free Radicals, stole ${C.item}! A catalyst is never used up, and this one has never been caught. It carries one gang member's substance as a disguise.`:`A masked raccoon from the <b>Free Radicals</b> gang stole ${C.item}! The thief jumped on the Electron Express, which stops at every element.`}${C.mode==='daily'?`<br><b>📅 Daily Case for ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}.</b> Everyone gets this same case today.${J.daily.last===today()?' You already solved it, so this replay is just for practice.':''}`:C.mode==='cold'?'<br><b>🧊 Cold case.</b> These clues come from the skills you missed before. No clock.':''}`;
- const again=againT?`<div class="brief againb"><b>🔁 Second chance.</b> You missed a clue on <b>${SKN[againT]}</b> at the last stop. The witness marked 🔁 has a new clue on that skill, and it is free to ask. ${C.hours0!=null?`Use it and travel right on the first try to win back ${COST.wrong} hours.`:'Use it and travel right on the first try to clear the miss.'}</div>`:'';
+  `<b class="where">📍 Crime scene: ${C.place}</b><br>${C.mode==='boss'?`<b>The Catalyst</b>, ringleader of the Free Radicals, stole ${C.item}! A catalyst is never used up, and this one has never been caught. It carries one gang member's substance as a disguise.`:`A masked raccoon from the <b>Free Radicals</b> gang stole ${C.item}! The thief jumped on the Electron Express, which stops at every element.`}${C.mode==='daily'?`<br><b>📅 Daily Case for ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}.</b> Everyone gets this same case today.${J.daily.last===today()?' You already solved it, so this replay is just for practice.':''}`:C.mode==='cold'?'<br><b>🧊 Cold case.</b> These clues come from the skills you missed before. No clock.':C.decay?'<br><b>☢️ Decay Chase.</b> The loot is radioactive. Each time the sample decays it becomes a new element, and the thief has to get off at that element\'s station.':''}`;
+ const again=againT?`<div class="brief againb"><b>🔁 Second chance.</b> You missed a clue on <b>${SKN[againT]}</b> at the last stop. ${C.decay?`This stop is the same kind of decay. ${C.hours0!=null?`Travel right on the first try to win back ${COST.wrong} hours.`:'Travel right on the first try to clear the miss.'}`:`The witness marked 🔁 has a new clue on that skill, and it is free to ask. ${C.hours0!=null?`Use it and travel right on the first try to win back ${COST.wrong} hours.`:'Use it and travel right on the first try to clear the miss.'}`}</div>`:'';
  $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief">${where}</div>${again}<div class="lab" id="labBox"></div>
-  <p class="prompt">Ask the witnesses. Where did the thief go next?</p><div class="wits" id="witnesses"></div>
-  <p class="tip">Tap the element that fits <b>all</b> the clues.</p><div class="map" id="map" role="group" aria-label="Periodic table map. Tap an element to choose it."></div>
-  <div class="legend"><span><i style="background:#eaf3fc"></i>metal</span><span><i style="background:#e6f5e6"></i>metalloid</span><span><i style="background:#fff6da"></i>nonmetal</span><span>Each box: atomic number, symbol, atomic mass</span>${C.pool.some(e=>e.period>=4)?'<span>⋯ transition metals (not in this chase)</span>':''}</div>
-  <p class="pickline" id="pickLine" aria-live="polite">Selected: none yet</p>`;
+  <p class="prompt">${C.decay?'Read the detector. What did the sample turn into?':'Ask the witnesses. Where did the thief go next?'}</p><div class="wits" id="witnesses"></div>${C.strip?'<div class="lab shield" id="shieldBox"></div>':''}
+  <p class="tip">${C.decay?(C.strip?'Tap the new element. These are the heavy elements, atomic numbers 81 to 92, in order.':'Tap the new element on the map.'):'Tap the element that fits <b>all</b> the clues.'}</p><div class="map" id="map" role="group" aria-label="${C.strip?'Heavy elements, atomic numbers 81 to 92.':'Periodic table map.'} Tap an element to choose it."></div>
+  <div class="legend"><span><i style="background:#eaf3fc"></i>metal</span>${C.strip?'':'<span><i style="background:#e6f5e6"></i>metalloid</span>'}<span><i style="background:#fff6da"></i>nonmetal</span><span>${C.strip?'Each box: atomic number, symbol':'Each box: atomic number, symbol, atomic mass'}</span>${!C.strip&&C.pool.some(e=>e.period>=4)?'<span>⋯ transition metals (not in this chase)</span>':''}</div>
+  ${C.decay?'<p class="tip">Then pick the mass number of the new nucleus.</p><div class="achips" id="aChips" role="group" aria-label="Mass number of the new nucleus"></div>':''}<p class="pickline" id="pickLine" aria-live="polite">Selected: none yet</p>`;
  drawLab();drawWits();drawMap();resetRow();video();stats();sayAdd()}
 function renderWarrant(){hush();state.q={topic:'Substance tests',item:'pp.warrant',video:(C.tests.map(t=>t.ev).find(x=>x.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();C.sel=null;C.susTried=[];C.stage=null;const here=hereEl();
  $('checkBtn').textContent='🚨 Make the arrest';$('nextBottom').textContent='New case →';
@@ -965,7 +1061,7 @@ function spend(h){if(C.hours0==null)return false;C.hours-=h;drawBar();return C.h
 function miss(msg){if(!state.missed){state.missed=true;ddLog(false,'')}state.streak=0;stats();fb('bad',msg)}
 function endRow(){state.done=true;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);$('btnRow').classList.add('hidden');$('newBtn').hidden=true;$('nextBottom').classList.remove('hidden');$('hintBox').className='hintbox';
  const a=document.activeElement;if(!a||a===document.body||a.disabled)$('nextBottom').focus({preventScroll:true})}
-function finishLeg(revealed){const leg=C.legs[C.leg],a=leg.a;if(C.stage&&C.stage.pending)closeStage(false);leg.clues.forEach(c=>sk(c.type,!(revealed||C.legMiss[c.type])));ddLog(!revealed&&!state.missed,revealed?'shown':'');endRow();const bi=leg.clues.findIndex(c=>c.again),won2=bi>=0&&!revealed&&!state.missed&&C.heard[bi],mk=Object.keys(C.legMiss).filter(k=>SKN[k]);if(mk.length&&!revealed)C.again=mk;C.heard=leg.clues.map(()=>true);C.sel=a;drawLab();drawWits();drawMap();
+function finishLeg(revealed){const leg=C.legs[C.leg],a=leg.a;if(leg.sh&&!leg.sh.done)shieldKnown(leg,true);if(C.stage&&C.stage.pending)closeStage(false);leg.clues.forEach(c=>sk(c.type,!(revealed||C.legMiss[c.type])));ddLog(!revealed&&!state.missed,revealed?'shown':'');endRow();const bi=leg.clues.findIndex(c=>c.again),won2=bi>=0&&!revealed&&!state.missed&&C.heard[bi],mk=Object.keys(C.legMiss).filter(k=>SKN[k]);if(mk.length&&!revealed)C.again=mk;C.heard=leg.clues.map(()=>true);C.sel=a;drawLab();drawWits();drawMap();
  const hit=$('map').querySelector(`.el[data-z="${a.z}"]`);if(hit){hit.classList.remove('sel');hit.classList.add('hit')}$('pickLine').innerHTML=`The trail leads to <b>${nm(a)}</b>.`;
  const why=`<ul>${leg.clues.map(c=>`<li>${c.ok}</li>`).join('')}</ul>`;
  if(revealed){state.assist++;state.streak=0;C.help++;fb('good',`👀 The thief went to <b>${nm(a)}</b>.${why}<small>Assisted: no point this time.</small>`);award(true)}
@@ -978,7 +1074,7 @@ function lose(){state.done=true;C.phase='lost';ddLog(false,'time');endRow();$('n
 function win(revealed){C.phase='won';ddLog(!revealed&&!state.missed,revealed?'shown':'');if(C.stage&&C.stage.pending)closeStage(false);endRow();drawLab();drawLineup();drawBar();const s=C.culprit,why=`<ul>${(C.tests.length?C.tests.map(t=>t.ev):evidenceFor(s).filter(x=>x.cat!=='comp')).map(x=>`<li>${x.why(s)}.</li>`).join('')}</ul>`;
  if(revealed){state.assist++;state.streak=0;fb('good',`👀 The thief is <b>${s.who}</b>, who carries ${s.f} (${s.what}).${why}<small>Assisted: this case does not count toward your rank or Case Book.</small>${reportHTML()}`);award(true);stats();buildModes();lbDone();return}
  const first=!state.missed,r0=rankOf(J.cases);if(first){state.correct++;state.streak++}
- const open0=bossOpen();if(!C.help){J.cases++;if(!C.wrong&&first)J.clean++;if(C.mode==='chief')J.chief++;if(C.mode==='boss')J.boss++;else J.caught[s.id]=(J.caught[s.id]||0)+1;if(C.mode==='cold')J.cold++;wkRoll().c++}
+ const open0=bossOpen();if(!C.help){J.cases++;if(!C.wrong&&first)J.clean++;if(C.mode==='chief')J.chief++;if(C.mode==='boss')J.boss++;else J.caught[s.id]=(J.caught[s.id]||0)+1;if(C.mode==='cold')J.cold++;if(C.mode==='decay')J.decay=(J.decay||0)+1;wkRoll().c++}
  let dayMsg='';if(C.mode==='daily'){const D=J.daily,t=today();
   if(C.help)dayMsg='📅 Solve it without Show answer to count today\'s Daily Case.<br>';
   else if(D.last===t||C.day!==t)dayMsg='📅 Practice replay: today\'s Daily Case was already counted.<br>';
@@ -988,7 +1084,7 @@ function win(revealed){C.phase='won';ddLog(!revealed&&!state.missed,revealed?'sh
  fb('good',`${ART.includes(C.mode==='boss'?'boss':s.id)?pic('sus-'+(C.mode==='boss'?'boss':s.id),'caughtpic'):''}🎉 <b>Case closed!</b> You caught <b>${C.mode==='boss'?`The Catalyst</b>, disguised as <b>${s.who}`:s.who}</b> with ${C.item}${C.hours0!=null?` and ${Math.max(0,C.hours)} hours to spare`:''}.${why}${!C.help&&C.mode!=='boss'?`📒 ${s.who} is in your Case Book: ${caughtN(J)} of ${SUS.length} caught.<br>`:''}${dayMsg}${C.help?'<small>You used Show answer on this case, so it does not count toward your rank or Case Book.</small>':r1!==r0?`<b>Promotion: you are now ${an(r1)}!</b>`:`Rank: <b>${r1}</b> · Cases closed: ${J.cases}`}${reportHTML()}${pfLine()}`);stats();buildModes();lbDone()}
 function check(){if(state.done)return;if(C.stage&&C.stage.pending)return fb('bad','Answer the crime lab question first.');
  if(sampleHere())return fb('bad','Run one lab test on the sample first. Tap a test in the 🧪 Crime lab box.');
- if(C.phase==='leg'){const leg=C.legs[C.leg],e=C.sel;
+ if(C.phase==='leg'){const leg=C.legs[C.leg],e=C.sel;if(C.decay)return checkDecay(leg);
   if(!C.heard.some(Boolean))return fb('bad','Ask at least one witness first. Tap a witness card.');
   if(!e)return fb('bad','Tap an element on the map first.');
   if(e===leg.a)return finishLeg(false);
@@ -1007,8 +1103,9 @@ function check(){if(state.done)return;if(C.stage&&C.stage.pending)return fb('bad
   return miss(`🔎 ${s.who} has an alibi${C.hours0!=null?` (−${COST.warrant} hours)`:''}. `+(bad?`${s.f} does not match ${bads.length>1?bads.length+' of your tests':evs.length>1?'one of your tests':'your test'}.${list}`:`${s.f} fits every test you have run, but so does at least one other suspect. Run another test to tell them apart.`))}}
 function hint(){if(state.done)return;let h;const lab=C.stage&&C.stage.pending?`For the crime lab question: ${C.stage.ev.tip}<br>`:'';
  if(C.phase==='leg'){const heard=C.legs[C.leg].clues.filter((c,i)=>C.heard[i]);
-  h=heard.length?`How to use your clue${heard.length>1?'s':''}:<ul>${heard.map(c=>`<li>${c.tip}</li>`).join('')}</ul>${heard.length<C.legs[C.leg].clues.length?'Still more than one choice? Ask another witness.':'Find the one box that fits every clue.'}`:'Tap a witness card to hear a clue. Then tap 💡 Hint again to see how to use it.'}
+  h=heard.length?`${C.decay?'How to read the detector':`How to use your clue${heard.length>1?'s':''}`}:<ul>${heard.map(c=>`<li>${c.tip}</li>`).join('')}</ul>${heard.length<C.legs[C.leg].clues.length?'Still more than one choice? Ask another witness.':C.decay?'':'Find the one box that fits every clue.'}`:'Tap a witness card to hear a clue. Then tap 💡 Hint again to see how to use it.'}
  else h=C.tests.length?`Check each test result against the formulas:<ul>${C.tests.map(t=>`<li>${t.ev.tip}</li>`).join('')}</ul>Cross off suspects one test at a time. If more than one still fits, run another test.`:'You have no test results yet. Run a test in the 🧪 Crime lab box.';
+ if(C.phase==='leg'&&C.decay){const sh0=C.legs[C.leg].sh;if(sh0&&!sh0.done)h='First find out what the sample gave off. Try the shields from thinnest to thickest:<ul><li>Paper stops an alpha particle.</li><li>A beta particle goes through paper. Aluminum stops it.</li><li>Gamma rays go through both. They need lead.</li></ul>'+(window.ddMethod&&ddMethod.has('nuc.shielding')?ddMethod.html('nuc.shielding'):'');else if(window.ddMethod&&ddMethod.has('nuc.decayTypes'))h+=ddMethod.html('nuc.decayTypes')}
  h=lab+h;
  const v=VIDEO_FOR[state.q.video];$('hintBox').innerHTML='💡 '+h+(v?` <button class="linkbtn" onclick="openVideo()">🎥 Watch Dr. Dan explain it</button>`:'');$('hintBox').className='hintbox on'}
 function show(){if(state.done)return;if(C.phase==='leg')finishLeg(true);else{C.help++;win(true)}}
@@ -1033,6 +1130,11 @@ function buildRef(){const R=[['Rows and columns','Periods = rows (the shell of t
  ['🧪 Litmus','Acid: blue litmus → red. Base: red litmus → blue. Neutral: no change.'],
  ['🧪 Bulb test','Bright: strong electrolyte (soluble ionic compounds, strong acids and bases). Dim: weak acid or weak base. Dark: nonelectrolyte (sugar).'],
  ['🧪 Acid drop','Carbonates (CO₃²⁻) fizz: CO₂ gas. Most carbonates do not dissolve in water; Na₂CO₃ does.']];
+ if(state.course==='3A')R.push(['☢️ Nuclear equations (Decay Chase)','The top numbers (mass numbers) add up the same on both sides. So do the bottom numbers (atomic numbers). The new bottom number tells you the new element.'],
+  ['🛡️ Shielding','Paper stops an alpha particle. Aluminum (or a lab coat and gloves) stops a beta particle. Gamma rays need lead or concrete.'],
+  ['Alpha decay',`An alpha particle is ${nucH(4,2,'He')}. The mass number goes down by 4 and the atomic number goes down by 2.`],
+  ['Beta decay',`A beta particle is ${nucH(0,'−1','e')}. A neutron becomes a proton: the atomic number goes up by 1. The mass number stays the same.`],
+  ['Positron emission and electron capture',`A positron is ${nucH(0,'+1','e')}. In electron capture, ${nucH(0,'−1','e')} goes on the left side. Both turn a proton into a neutron: the atomic number goes down by 1. The mass number stays the same.`]);
  $('refBody').innerHTML=R.map(([t,d])=>`<div class="refcard"><b>${t}</b><div>${d}</div></div>`).join('')}
 /* After Check / Show answer: bring the feedback AND the Next button into view, keeping the prompt on screen */
 function revealFb(){if(!window.ddView||!$('fb').innerHTML)return;const nb=$('nextBottom');ddView.reveal(nb.classList.contains('hidden')?$('fb'):nb,{keep:$('map')||$('qArea').querySelector('.prompt')||$('practice')})}
@@ -1056,7 +1158,15 @@ function mcSus(){const s=pick(SUS),ev=pickEvidence(s,3),score=x=>ev.filter(t=>t.
  return {topic:'Substance tests',type:'mc',prompt:'Lab reports on a mystery substance. Which substance is it?',html:`<ol>${ev.map(t=>`<li>${t.text}</li>`).join('')}</ol>`,options:shuf([s,...wrong].map(lab)),answer:lab(s),hint:ev[0].tip,why:ev.map(t=>t.why(s)+'.').join(' '),whyNot,_ev:ev,_s:s}}
 /* Self-audit: run audit() in the browser console before shipping */
 function audit(n=300){const bad=[],note=m=>{if(bad.length<40)bad.push(m)};let cases=0;
- for(const course of COURSES)for(const m of MODES)for(let i=0;i<n;i++){let c;try{c=makeCase(m.id,course)}catch(e){note(`${course} ${m.id}: throws ${e.message}`);break}cases++;
+ for(const course of COURSES)for(const m of MODES)for(let i=0;i<n;i++){if(m.only&&m.only!==course)break;let c;try{c=makeCase(m.id,course)}catch(e){note(`${course} ${m.id}: throws ${e.message}`);break}cases++;
+  if(c.decay){c.legs.forEach((l,j)=>{const d=l.dec,M=DMODE[d.k],x=l.clues[0],prev=j?c.legs[j-1]:null;
+    if(d.A!==d.pA+M.dA||d.Z!==d.pZ+M.dZ||l.a.z!==d.Z||!c.pool.includes(l.a)||!elZ(d.pZ))note(`decay ${d.pA}-${d.pZ} ${d.k}: numbers or map are off`);
+    if(d.pA+(d.k==='e'?0:0)!==d.A+(d.k==='a'?4:0)||d.pZ+(d.k==='e'?-1:0)!==d.Z+(d.k==='a'?2:d.k==='b'?-1:d.k==='p'?1:0))note(`decay ${d.pA}-${d.pZ} ${d.k}: equation does not balance`);
+    if(prev&&(prev.a===l.a||(c.strip&&(prev.dec.A!==d.pA||prev.dec.Z!==d.pZ))))note(`decay ${d.pA}-${d.pZ}: chain broken`);
+    if(!aOpts(d).includes(d.A)||new Set(aOpts(d)).size!==5)note(`decay ${d.pA}-${d.pZ}: mass number choices`);
+    if(!!l.sh!==!!c.strip||(l.sh&&(!x.lineKnown||'ab'.indexOf(d.k)<0||shCpm(d.k,'none')<=SHBG||shCpm(d.k,'al')!==SHBG||(shCpm(d.k,'paper')>SHBG)!==(d.k==='b')||/undefined|null|NaN/.test(x.lineKnown+shieldHTML(l)+shieldWhy(d.k,d.k==='a'?'b':'a')+shieldWhy(d.k,'g')))))note(`decay ${d.pA}-${d.pZ}: shield test`);
+    if(c.pool.filter(e=>x.test(e)).length!==1||/undefined|null|NaN/.test(x.line+x.ok+x.tip))note(`decay ${d.pA}-${d.pZ}: clue text`);
+    c.pool.forEach(e=>{if(e!==l.a){const t=x.miss(e);if(!t||/undefined|null|NaN/.test(t))note(`decay ${d.pA}-${d.pZ}: bad miss text for ${e.sym}`)}});aOpts(d).forEach(p=>{if(p!==d.A&&/undefined|null|NaN/.test(dMassWhy(d,p)))note('decay: bad mass text')})});continue}
   if(new Set(c.route).size!==c.L)note('route repeats an element');
   c.legs.forEach(l=>{if(l.clues.length!==3||l.clues.some(x=>!x))return note(`${course} ${m.id} ${l.a.sym}: not 3 clues`);
    const fit=c.pool.filter(e=>l.clues.every(x=>x.test(e)));if(fit.length!==1||fit[0]!==l.a)note(`${course} ${m.id} ${l.a.sym}: clues fit ${fit.map(e=>e.sym).join(',')} [${l.clues.map(x=>x.type).join(',')}]`);
@@ -1085,7 +1195,7 @@ const TOUR_STEPS=[
  ['#coursePick','Pick your class first.'],
  ['#easyBtn','♿ Support makes the text larger, turns the clock off in every case, and adds a 🔊 Read aloud button.'],
  ['#sndBtn','🔇 Sound is off until you tap it: once for sound effects, twice to add the chase music. Cases open with a short scene; tap a scene to skip it, or turn scenes off under More tips.'],
- ['#modes','Pick a case. Start with Detective Training: no clock, and every clue comes with a note. 📅 Daily Case is new every day. 🧊 Cold Cases bring back what you missed. 🎯 Skill Drill lets you pick one skill from a list and practice only that.'],
+ ['#modes','Pick a case. Start with Detective Training: no clock, and every clue comes with a note. 📅 Daily Case is new every day. 🧊 Cold Cases bring back what you missed. 🎯 Skill Drill lets you pick one skill from a list and practice only that. ☢️ Decay Chase (CHEM 3A) follows a radioactive sample: read the detector, tap the new element, then pick its mass number. Some cases start each stop with a 🛡️ shield test: try paper, aluminum and lead to find out what the sample gives off.'],
  ['#labBox','🧪 The thief left a sample. Pick one test, watch it, then say what it means. You need the results for the arrest.'],
  ['#witnesses','Tap a witness to hear a clue about the next element. On the clock, each one costs 1 hour. After a wrong trip, a free 🔁 Second chance witness shows up at the next stop.'],
  ['#map','This periodic table is your map. Tap the one element that fits all the clues.'],

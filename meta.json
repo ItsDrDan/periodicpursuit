@@ -6,7 +6,7 @@
     "CHEM 3A": "Chapter 2: Atomic Structure (periodic table, protons/neutrons/electrons, ions) and Chapter 4: Compounds and Chemical Bonds; lab tests from Chapter 10 (electrolytes) and Chapter 12 (acids and bases)",
     "CHEM 1A": "Chapter 2: Atoms, Molecules, and Ions; Chapter 6: Electronic Structure and Periodic Properties; Chapter 4 (electrolytes, acids and bases)"
   },
-  "description": "A detective chase across the periodic table (original design). A masked raccoon from the Free Radicals gang steals something from the chemistry department and rides the Electron Express from element to element. At each stop, three witnesses give clues about the next element (period, group or family, valence electrons and Lewis dots, protons, mass number and neutrons, atomic mass, ion charge, ionic formulas, noble-gas electron counts, metal/nonmetal/metalloid, state, diatomic; CHEM 1A adds configurations, unpaired electrons and atomic radius). The student taps the one element that fits all the clues on a periodic table map. Crime lab bench: the thief leaves a sample at each stop, and the student picks one test to run (add water, conductivity bulb, litmus, flame test, acid drop), watches it, and says what the result means. At the last stop the student names the thief from a lineup of 10 substances, and can run more tests for 2 hours each. Case Book: every thief caught is filed with its test results; catching all 10 opens the final case against the ringleader, The Catalyst. A case report after every case lists the skills missed, and Cold Cases builds new cases from them. The Daily Case is the same for everyone each day, with a day streak. The Detective's Log shows the week's tally, a proof-of-practice code and a skill report, and a class board shows the class top 10 by weekly XP with a team goal. Modes: Detective Training (no clock, a note on every clue), Case Files (4 stops, 36 hours), Chief's Challenge (5 stops, tougher clues) and The Ringleader (6 stops). Wrong picks explain which clue or test the element or substance fails. Hints, Show answer, XP, ranks and badges, tour, Present to class.",
+  "description": "A detective chase across the periodic table (original design). A masked raccoon from the Free Radicals gang steals something from the chemistry department and rides the Electron Express from element to element. At each stop, three witnesses give clues about the next element (period, group or family, valence electrons and Lewis dots, protons, mass number and neutrons, atomic mass, ion charge, ionic formulas, noble-gas electron counts, metal/nonmetal/metalloid, state, diatomic; CHEM 1A adds configurations, unpaired electrons and atomic radius). The student taps the one element that fits all the clues on a periodic table map. Crime lab bench: the thief leaves a sample at each stop, and the student picks one test to run (add water, conductivity bulb, litmus, flame test, acid drop), watches it, and says what the result means. At the last stop the student names the thief from a lineup of 10 substances, and can run more tests for 2 hours each. Case Book: every thief caught is filed with its test results; catching all 10 opens the final case against the ringleader, The Catalyst. A case report after every case lists the skills missed, and Cold Cases builds new cases from them. The Daily Case is the same for everyone each day, with a day streak. The Detective's Log shows the week's tally, a proof-of-practice code and a skill report, and a class board shows the class top 10 by weekly XP with a team goal. Modes: Detective Training (no clock, a note on every clue), Case Files (4 stops, 36 hours), Chief's Challenge (5 stops, tougher clues) and The Ringleader (6 stops). Wrong picks explain which clue or test the element or substance fails. Hints, Show answer, XP, ranks and badges, tour, Present to class. Decay Chase (CHEM 3A Chapter 14): the loot is radioactive, and at each stop the student reads a nuclear equation with the product missing, taps the new element and picks its mass number (alpha, beta, positron emission, electron capture; real decays only). Decay-series cases add a shield test at each stop (paper, aluminum, lead in front of a Geiger counter) to work out what the sample gives off.",
   "icon": "periodic",
   "tags": [
     "chemistry",
@@ -23,7 +23,7 @@
     "detective",
     "mystery"
   ],
-  "version": "1.9",
+  "version": "1.10",
   "status": "working",
   "provides": [
     {
@@ -90,6 +90,11 @@
       "what": "Periodic trend clue makers with the exceptions left out (radius, ionization energy, electronegativity) and a one-skill drill planner",
       "where": "index.html (cluesFor 1A block, drillPlan, drillTypes)",
       "use": "Reuse the rule set when writing trend questions: no Group 13 down-a-group, ionization energy only down a group, electronegativity only across a period."
+    },
+    {
+      "what": "Nuclear decay question maker: the three natural decay series (main branches) and 24 light isotopes, with a reason for each wrong element and each wrong mass number",
+      "where": "index.html (DSERIES, DLIGHT, DMODE, dClue, dMassWhy, decayPlan, nucH; small shield test: shieldArt, shieldHTML, drawShield)",
+      "use": "Copy for any 'what does this nucleus become' question. dClue(A, Z, kind) returns the product, the equation with a blank, the worked answer and miss(element) reasons. For the full decay lab and equation boxes use the nuclear repo instead."
     }
   ]
 }

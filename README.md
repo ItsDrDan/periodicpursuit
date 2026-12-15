@@ -2,7 +2,9 @@
 
 A detective chase across the periodic table. Live at https://itsdrdan.github.io/periodicpursuit/
 
-Current version: 1.9
+Current version: 1.10
+
+- v1.10: ☢️ Decay Chase, a new line for CHEM 3A Chapter 14 (shown for CHEM 3A only). The stolen sample is radioactive: at each of 4 stops a radiation detector gives the nuclear equation with the product missing, and the student taps the new element and picks its mass number. Real decays only, and the two kinds of case take turns: 4-stop stretches of the three natural decay series (alpha and beta, on a strip of elements 81 to 92), then light isotopes (beta, positron emission, electron capture, on the usual map; same isotope lists as Nuclear Glow Up!). Wrong answers get a reason for the element and for the mass number separately. 💡 Hint adds the shared class method card (`nuc.decayTypes` from `games/brand/methods.v1.js`) and the lesson video. Lab tests, the arrest, scenes and second chance work as in other cases. In decay-series cases each stop starts with a 🛡️ shield test: the detector cannot name the particle, so the student puts paper, aluminum or lead in front of a Geiger counter, reads the count and says alpha, beta or gamma (numbers and rules from Nuclear Glow Up!'s Shield Lab and the class card `nuc.shielding`; a wrong call costs 2 hours and gets a reason). New skills in the report: Alpha decay, Beta decay, Positron emission, Electron capture, Shielding. New badge: ☢️ Decay Detective. `audit()` checks that every decay balances and each chain links up.
 
 - v1.9: painted scene art (ART-BRIEF Set 2, 11 pictures in `assets/`: `sc-*.webp`, `bg-*.webp`, `stamp-paw.webp`).
   - The scenes keep the same SVG scene player and timings; the code-drawn station, train, thief and tunnel are replaced by `<image>` cut-outs (`IM`, `BG`, `ENG`, `CAR`, `thiefArt`). Backgrounds are drawn 1.7 times larger (544 x 340 in a 320 x 200 view) so the door and tunnel mouth match the thief and train; the track is at y 120 to 131 and wheels sit at `TY` = 127.
