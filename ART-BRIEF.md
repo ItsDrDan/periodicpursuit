@@ -6,7 +6,7 @@ Paste this whole file into ChatGPT. Make **one image per request**, so each one 
 
 Periodic Pursuit! is a free study game for introductory and general college chemistry. It is a friendly detective chase:
 
-- A gang of raccoons called the **Free Radicals** steals things from a chemistry department.
+- A crew of raccoons called the **Free Radicals** steals things from a chemistry department.
 - The thief escapes on a little train, the **Electron Express**, which stops at every element of the periodic table.
 - The student asks witnesses for clues, taps the right element on a periodic table map, and runs lab tests (flame test, litmus paper, a light-bulb conductivity tester) on a sample the thief left behind.
 - Each raccoon always carries one household chemical. The lab tests show which raccoon it was.
@@ -121,3 +121,20 @@ A generic Free Radicals raccoon, side view, facing right: gray fur, black eye ma
 ## Status
 
 All 11 Set 2 pictures were made on 2026-12-15 and are in `assets/` as WebP (v1.9): cut-outs 240 to 420 px wide, backgrounds 1280 x 800. To replace one, save a new WebP of the same shape under the same file name.
+
+---
+
+# Set 3: pictures for the six line cards (v1.12)
+
+Paste this section into ChatGPT **after the logo** (attach `logo.png` or say "same style as the Periodic Pursuit logo"). Make **one image per request**. These use the **same badge style as Images 13 to 16** (the mode pictures): a round badge with the gold ring, soft cartoon style, thick dark-navy outlines, **no text, letters or numbers**.
+
+30. **Decay Chase:** a small glowing green crystal in a lead-lined box with the lid open, and a hand-held Geiger counter beside it. Pale green background. File: `mode-decay.png`
+31. **Ion Pursuit:** two round cartoon atoms side by side, one with a small plus sign floating above it and one with a small minus sign, pulled toward each other like magnets. Soft blue background. File: `mode-ion.png` (the plus and minus signs are the only symbols allowed)
+32. **Molecule Pursuit:** a ball-and-stick water molecule (one larger red ball, two smaller white balls, bent shape) under a magnifying glass. Light aqua background. File: `mode-mol.png`
+33. **Reaction Pursuit:** two test tubes pouring into one flask that is fizzing and changing color, with a small puff of steam. Warm orange background. File: `mode-rxn.png`
+34. **Quantum Address:** a tiny hotel with four floors and lit windows, with a raccoon tail slipping in through one window. Night-purple background. File: `mode-quantum.png`
+35. **Functional Group Pursuit:** a ball-and-stick chain of black carbon balls with one red ball and one blue ball attached, lying on a detective's notebook. Soft green background. File: `mode-fg.png`
+
+## Status
+
+Not made yet. When the six files are ready, send them (PNG is fine). They get saved in `assets/` as 256 px WebP and added to `MODE_ART` in `index.html`; until then the cards show their emoji.
