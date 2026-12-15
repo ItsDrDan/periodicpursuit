@@ -39,7 +39,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .hero h1{margin:6px 0 4px;font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:900;letter-spacing:-.02em}
 .hero h1 .a{color:#e0675a}.hero h1 .b{background:linear-gradient(90deg,#2f8fd0,#43b6a8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .subtitle{margin:0;color:var(--muted);font-size:15.5px}
-.logo{width:96px;flex:0 0 96px}.logo svg{display:block;width:100%;height:auto}
+.logo{width:96px;flex:0 0 96px}.logo img{display:block;width:100%;height:auto}
 .course{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .course button{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid #cfdbe6;background:#fff;font-weight:900;cursor:pointer}
 .course button.on{background:#263840;color:#fff;border-color:#263840}
@@ -103,8 +103,8 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#4c5a65;font-weight:700;margin:2px 0 6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #b9c5cf;vertical-align:-1px;margin-right:4px}
 .pickline{font-weight:800;font-size:16px;min-height:24px;margin:6px 0 0}
 .lineup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
-.sus{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:center;text-align:left;background:#fff;border:2px solid #dcd6c8;border-bottom-width:4px;border-radius:16px;padding:8px 12px;min-height:60px;cursor:pointer;font-size:15px}
-.sus .mug{grid-row:span 2;font-size:26px}.sus small{display:block;font-size:12.5px;font-weight:600;color:#5c6a75;line-height:1.2}.sus b{font-size:15.5px;line-height:1.15}.sus span.f{font-size:14.5px;color:#3d4b55;font-weight:700}
+.sus{display:grid;grid-template-columns:44px 1fr;column-gap:8px;align-items:center;text-align:left;background:#fff;border:2px solid #dcd6c8;border-bottom-width:4px;border-radius:16px;padding:8px 12px;min-height:60px;cursor:pointer;font-size:15px}
+.sus .mug{grid-row:span 2;font-size:26px}.sus .mug .mugimg{width:44px;height:44px;display:block}.pic{width:26px;height:26px;vertical-align:-6px}.mode .ic.art{background:none}.icpic{width:42px;height:42px;display:block}.caughtpic{float:right;width:84px;height:84px;margin:0 0 6px 10px}.sus small{display:block;font-size:12.5px;font-weight:600;color:#5c6a75;line-height:1.2}.sus b{font-size:15.5px;line-height:1.15}.sus span.f{font-size:14.5px;color:#3d4b55;font-weight:700}
 .sus.sel{border-color:var(--blue);background:#eaf5fd}.sus.right{border-color:#4fa36a;background:#e8f7ec}.sus.wrong{border-color:#d9776f;background:#fdeeed;opacity:.7}
 /* crime lab bench */
 .lab{background:#f2fbf7;border:2px solid #bfe3d4;border-left-width:7px;border-radius:14px;padding:9px 12px;margin:8px 0;font-size:15.5px}
@@ -162,7 +162,7 @@ body.big .prompt{font-size:23px;line-height:1.4}body.big .brief,body.big .wit,bo
 @media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "book" "log" "board" "jour" "vid"}}
 @media(max-width:700px){.app{padding:10px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:64px;flex-basis:64px}.stats{width:100%}.stat{flex:1}
  .btnrow{grid-template-columns:1fr 1fr}.btnrow #checkBtn{grid-column:1/-1}.toprow h2{font-size:23px}.prompt{font-size:18px}
- #practice{padding:14px 10px}.stage{grid-template-columns:104px 1fr}.tbtn{font-size:11.5px}.wits{grid-template-columns:1fr}.wit{min-height:52px}.lineup{gap:6px}.sus{grid-template-columns:1fr;padding:7px 10px}.sus .mug{display:none}.map{gap:2px;grid-template-columns:13px repeat(2,minmax(0,1fr)) 6px repeat(6,minmax(0,1fr))}.el .s{font-size:16px}}
+ #practice{padding:14px 10px}.stage{grid-template-columns:104px 1fr}.tbtn{font-size:11.5px}.wits{grid-template-columns:1fr}.wit{min-height:52px}.lineup{gap:6px}.sus{grid-template-columns:38px 1fr;column-gap:6px;padding:7px 8px}.sus .mug .mugimg{width:38px;height:38px}.map{gap:2px;grid-template-columns:13px repeat(2,minmax(0,1fr)) 6px repeat(6,minmax(0,1fr))}.el .s{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <!-- shared brand sheet: colors, fonts and the button + directions standard. Loaded AFTER this page's own <style>. -->
@@ -176,11 +176,7 @@ body.big .prompt{font-size:23px;line-height:1.4}body.big .brief,body.big .wit,bo
  <p class="subtitle">Follow the clues from element to element and catch the thief.</p>
  <div class="course" id="coursePick"></div>
 </div>
-<div class="logo" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#eaf5fd" stroke="#b8d4ea" stroke-width="3"/>
- <g stroke="#9fc3de" stroke-width="2" fill="#fff"><rect x="18" y="26" width="14" height="14" rx="3"/><rect x="18" y="42" width="14" height="14" rx="3"/><rect x="34" y="42" width="14" height="14" rx="3" fill="#fff6da"/><rect x="50" y="42" width="14" height="14" rx="3"/><rect x="66" y="42" width="14" height="14" rx="3"/><rect x="66" y="26" width="14" height="14" rx="3"/><rect x="18" y="58" width="14" height="14" rx="3"/><rect x="34" y="58" width="14" height="14" rx="3"/><rect x="50" y="58" width="14" height="14" rx="3" fill="#e6f5e6"/><rect x="66" y="58" width="14" height="14" rx="3"/></g>
- <path d="M25 33 41 49 57 65 73 49" fill="none" stroke="#e0675a" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>
- <circle cx="56" cy="50" r="15" fill="#ffffffb0" stroke="#2f6f9f" stroke-width="4"/><path d="M67 61 80 76" stroke="#2f6f9f" stroke-width="6" stroke-linecap="round"/>
- <text x="56" y="56" text-anchor="middle" font-size="16" font-weight="900" fill="#e0675a" font-family="system-ui,sans-serif">?</text></svg></div>
+<div class="logo" aria-hidden="true"><img src="assets/logo.webp" srcset="assets/logo-512.webp 2x" width="96" height="96" alt=""></div>
 </section>
 <ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Ask the witnesses</span></li><li><i>2</i><span>Tap the element, then <b>Travel</b></span></li><li><i>3</i><span>Run lab tests, then <b>arrest</b></span></li></ol>
 <div class="dd-help"><span id="tourSlot"></span><button type="button" class="dd-btn-quiet" id="easyBtn" aria-pressed="false">♿ Support</button><details class="dd-tips"><summary>More tips</summary><ul>
@@ -200,7 +196,7 @@ body.big .prompt{font-size:23px;line-height:1.4}body.big .brief,body.big .wit,bo
   <span class="stat s1"><b id="nCorrect">0</b><small>✅ Correct</small></span><span class="stat s2"><b id="nStreak">0</b><small>🔥 Streak</small></span><span class="stat s3"><b id="nAssist">0</b><small>👀 Assisted</small></span>
   </div></div>
  <div id="qArea"></div>
- <div class="btnrow dd-answer" id="btnRow"><button class="btn dd-btn" id="checkBtn">🚆 Travel there</button><button class="btn dd-btn-soft dd-hint" id="hintBtn">💡 Hint</button><button class="btn dd-btn-soft dd-show" id="showBtn">👀 Show answer</button></div>
+ <div class="btnrow dd-answer" id="btnRow"><button class="btn dd-btn" id="checkBtn"><img class="pic" src="assets/train.webp" alt=""> Travel there</button><button class="btn dd-btn-soft dd-hint" id="hintBtn">💡 Hint</button><button class="btn dd-btn-soft dd-show" id="showBtn">👀 Show answer</button></div>
  <div class="hintbox" id="hintBox"></div><div class="fb" id="fb" role="status" aria-live="polite"></div>
  <button class="btn dd-btn dd-wide hidden" id="nextBottom">Next stop →</button>
 </section>
@@ -233,7 +229,10 @@ const MODES=[
 const GROUPS=['Learn','Practice','Test yourself'];
 const COST={ask:1,trip:3,wrong:4,warrant:3,test:2};
 /* Painted art (see ART-BRIEF.md): add a suspect id here once assets/sus-<id>.webp is in the repo; until then a raccoon emoji shows */
-const ART=[];
+const ART=['nacl','kcl','cacl2','sugar','caco3','na2co3','hcl','acetic','naoh','nh3','boss'];
+/* painted pictures for the mode cards, the travel button and two badges (assets/<name>.webp) */
+const MODE_ART={train:'mode-train',case:'mode-case',chief:'mode-chief',boss:'sus-boss'};
+const pic=(name,cls)=>`<img class="${cls||'pic'}" src="assets/${name}.webp" alt="">`;
 const VIDEO_FOR={ions:['jNh0S62GrHg',0,'Cations and anions: finding the charges'],trends:['T6j9Gw1EyPU',0,'Periodic table trends'],
  electrolytes:['dtdiKtrVQ5Y',0,'Strong, weak and non electrolytes'],acidbase:['_3MEHX5yvzQ',0,'Properties of acids and bases']};
 /* RAND is Math.random, except while the Daily Case is built: then it is seeded by the date, so everyone gets the same case */
@@ -469,11 +468,11 @@ function reportHTML(){const ks=Object.keys(C.rep);if(!ks.length)return '';const 
 function badgeCheck(){BADGES.forEach(([id,t,,ok])=>{if(!J.badges[id]&&ok(J)){J.badges[id]=1;toast('Badge earned: '+t)}})}
 function renderBook(){const n=caughtN(J);$('bookChip').textContent=`${n} / ${SUS.length}`;
  $('bookGrid').innerHTML=SUS.map(x=>{const k=J.caught[x.id]||0;return `<div class="bk ${k?'got':''}"><b>${k?mug(x):'❔'} ${x.who}</b>${x.f} · ${x.what}<span class="tag">${k?`Caught${k>1?' ×'+k:''}`:'At large'}</span>${k?`<span class="rap">${TESTS.map(t=>t.icon+' '+SHORT[t.cat](x)).join('<br>')}</span>`:''}</div>`}).join('')+
-  `<div class="bk boss ${J.boss?'got':''}"><b>🎩 The Catalyst</b>The ringleader. Never used up, never caught.<span class="tag">${J.boss?`Caught${J.boss>1?' ×'+J.boss:''}`:n>=SUS.length?'The final case is open: pick The Ringleader':`Locked: catch ${SUS.length-n} more`}</span></div>`}
+  `<div class="bk boss ${J.boss?'got':''}"><b>${mug({id:'boss'})} The Catalyst</b>The ringleader. Never used up, never caught.<span class="tag">${J.boss?`Caught${J.boss>1?' ×'+J.boss:''}`:n>=SUS.length?'The final case is open: pick The Ringleader':`Locked: catch ${SUS.length-n} more`}</span></div>`}
 function saveJ(){lbTick();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}}
 function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textContent=`Level ${l} • ${J.xp} XP`;$('lvl').textContent='Level '+l;$('xpFill').style.width=i+'%';$('xpTxt').textContent=i+' / 100 XP';
  $('rankLine').innerHTML=`Rank: <b>${rankOf(J.cases)}</b> · Cases closed: <b>${J.cases}</b>`;
- $('badges').innerHTML=BADGES.map(([id,t,d])=>`<div class="bdg ${J.badges[id]?'got':''}"><b>${t}</b>${d}</div>`).join('');renderLog()}
+ $('badges').innerHTML=BADGES.map(([id,t,d])=>`<div class="bdg ${J.badges[id]?'got':''}"><b>${id==='book'||id==='boss'?pic('badge-'+id)+t.slice(t.indexOf(' ')):t}</b>${d}</div>`).join('');renderLog()}
 function award(assisted,bonus){const before=Math.floor(J.xp/100);if(assisted)J.xp+=2;else{J.xp+=10+Math.min(state.streak,5)*2+(bonus||0);J.correct++;J.best=Math.max(J.best,state.streak);J.modes[state.mode]=(J.modes[state.mode]||0)+1}
  badgeCheck();if(Math.floor(J.xp/100)>before)toast('Level up!');saveJ();renderJ()}
 /* ---------- class board ----------
@@ -614,7 +613,7 @@ function fb(k,h){$('fb').className='fb '+k;$('fb').innerHTML=h}
 /* Stats (track.js): ONE ddTrack per question (each stop, and the arrest), at the first miss or when it ends */
 function ddLog(ok,slip){try{const q=state.q;if(!q||q.ddLogged)return;q.ddLogged=1;tally(ok);if(!window.ddTrack)return;const m=MODES.find(x=>x.id===state.mode);
  window.ddTrack({game:GAME_ID,course:state.course,mode:m?m.title:state.mode,topic:q.topic,correct:!!ok,slip:ok?'':(slip||'other'),sec:Math.round((Date.now()-(state.t0||Date.now()))/1000)})}catch(e){}}
-function buildModes(){const fresh=!J.xp&&!J.correct;$('modes').innerHTML=GROUPS.map(g=>[g,MODES.filter(m=>m.group===g)]).filter(([,ms])=>ms.length).map(([g,ms],gi)=>`<h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode ${m.id===state.mode?'on':''}${locked(m)?' locked':''}" aria-pressed="${m.id===state.mode}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic">${m.icon}</span><b>${m.title}${fresh&&m===MODES[0]?'<span class="dd-start">Start here</span>':''}</b><small>${modeShort(m)}</small></button>`).join('')).join('');
+function buildModes(){const fresh=!J.xp&&!J.correct;$('modes').innerHTML=GROUPS.map(g=>[g,MODES.filter(m=>m.group===g)]).filter(([,ms])=>ms.length).map(([g,ms],gi)=>`<h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode ${m.id===state.mode?'on':''}${locked(m)?' locked':''}" aria-pressed="${m.id===state.mode}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic${MODE_ART[m.id]?' art':''}">${MODE_ART[m.id]?pic(MODE_ART[m.id],'icpic'):m.icon}</span><b>${m.title}${fresh&&m===MODES[0]?'<span class="dd-start">Start here</span>':''}</b><small>${modeShort(m)}</small></button>`).join('')).join('');
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{if(b.classList.contains('locked')){toast('Catch all 10 Free Radicals first. Your Case Book shows who is left.');return}state.mode=b.dataset.m;ui.mode=state.mode;saveUI();buildModes();newCase();goTop()})}
 /* Scrolling: only through ddView (embed.js), never scrollIntoView */
 function goTop(){if(window.ddView){ddView.toQuestion($('practice'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion($('practice'),{behavior:'auto'}),250)}}
@@ -682,7 +681,7 @@ function renderLeg(){const leg=C.legs[C.leg],here=hereEl();hush();state.q={topic
   for(const t of C.again){const ex=leg.clues.find(c=>c.type===t);if(ex){ex.again=true;againT=t;break}const b=againClue(leg,t,C.pool,C.course);if(b){leg.clues.push(b);againT=t;break}}
   if(againT)C.again=null}
  C.heard=leg.clues.map(()=>false);C.tried=[];C.sel=null;C.sampleUsed=false;C.stage=null;C.legMiss={};
- $('checkBtn').textContent='🚆 Travel there';$('nextBottom').textContent=C.leg===C.L-1?'Make the arrest →':'Next stop →';
+ $('checkBtn').innerHTML=pic('train')+' Travel there';$('nextBottom').textContent=C.leg===C.L-1?'Make the arrest →':'Next stop →';
  const where=here?`<b class="where">📍 ${here.name} Station (${here.sym})</b><br>You picked up the trail. The thief already left on the Electron Express.`:
   `<b class="where">📍 Crime scene: ${C.place}</b><br>${C.mode==='boss'?`<b>The Catalyst</b>, ringleader of the Free Radicals, stole ${C.item}! A catalyst is never used up, and this one has never been caught. It carries one gang member's substance as a disguise.`:`A masked raccoon from the <b>Free Radicals</b> gang stole ${C.item}! The thief jumped on the Electron Express, which stops at every element.`}${C.mode==='daily'?`<br><b>📅 Daily Case for ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}.</b> Everyone gets this same case today.${J.daily.last===today()?' You already solved it, so this replay is just for practice.':''}`:C.mode==='cold'?'<br><b>🧊 Cold case.</b> These clues come from the skills you missed before. No clock.':''}`;
  const again=againT?`<div class="brief againb"><b>🔁 Second chance.</b> You missed a clue on <b>${SKN[againT]}</b> at the last stop. The witness marked 🔁 has a new clue on that skill, and it is free to ask. ${C.hours0!=null?`Use it and travel right on the first try to win back ${COST.wrong} hours.`:'Use it and travel right on the first try to clear the miss.'}</div>`:'';
@@ -697,7 +696,7 @@ function renderWarrant(){hush();state.q={topic:'Substance tests',video:(C.tests.
  $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief"><b class="where">📍 ${here.name} Station (${here.sym})</b><br>The trail ends here. ${C.mode==='boss'?'The Catalyst is hiding in the station lab, disguised as one of the gang. Which substance matches your lab tests?':'The thief is hiding in the station lab! Every Free Radical carries one signature substance. Which one matches your lab tests?'}</div><div class="lab" id="labBox"></div>
   <p class="prompt">${C.mode==='boss'?'Who is The Catalyst disguised as?':'Who is the thief?'}</p><div class="lineup" id="lineup"></div>`;
  drawLab();drawLineup();resetRow();video();stats();sayAdd()}
-function drawLineup(){const l=$('lineup');l.innerHTML=SUS.map(s=>{const no=C.susTried.includes(s);return `<button type="button" class="sus${C.sel===s?' sel':''}${no?' wrong':''}${state.done&&s===C.culprit?' right':''}" data-s="${s.id}" aria-pressed="${C.sel===s}" ${no||state.done?'disabled':''}><span class="mug" aria-hidden="true">🦝</span><b>${s.who}</b><span class="f">${s.f} <small>${s.what}</small></span></button>`}).join('');
+function drawLineup(){const l=$('lineup');l.innerHTML=SUS.map(s=>{const no=C.susTried.includes(s);return `<button type="button" class="sus${C.sel===s?' sel':''}${no?' wrong':''}${state.done&&s===C.culprit?' right':''}" data-s="${s.id}" aria-pressed="${C.sel===s}" ${no||state.done?'disabled':''}><span class="mug" aria-hidden="true">${mug(s)}</span><b>${s.who}</b><span class="f">${s.f} <small>${s.what}</small></span></button>`}).join('');
  l.querySelectorAll('.sus').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=SUS.find(s=>s.id===b.dataset.s);drawLineup()})}
 function resetRow(){$('hintBox').className='hintbox';$('hintBox').innerHTML='';fb('','');$('nextBottom').classList.add('hidden');$('btnRow').classList.remove('hidden');$('newBtn').hidden=false;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=false);
  $('modeTitle').textContent=MODES.find(m=>m.id===state.mode).title}
@@ -728,7 +727,7 @@ function win(revealed){C.phase='won';ddLog(!revealed&&!state.missed,revealed?'sh
   else{D.streak=D.last===yesterday()?D.streak+1:1;D.best=Math.max(D.best,D.streak);D.last=t;D.n++;wkRoll().d++;J.xp+=20;dayMsg=`📅 <b>Daily Case solved!</b> +20 XP · 🔥 ${pl(D.streak,'day')} in a row. A new case comes tomorrow.<br>`}
   $('nextBottom').textContent='Next: Case Files →'}
  if(window.ddParty&&ddParty.big)try{ddParty.big()}catch(e){}confetti();award(!first,first?20:0);renderBook();if(!open0&&bossOpen()){buildModes();toast('🎩 All 10 caught! The Ringleader case is open.')}const r1=rankOf(J.cases);
- fb('good',`🎉 <b>Case closed!</b> You caught <b>${C.mode==='boss'?`The Catalyst</b>, disguised as <b>${s.who}`:s.who}</b> with ${C.item}${C.hours0!=null?` and ${Math.max(0,C.hours)} hours to spare`:''}.${why}${!C.help&&C.mode!=='boss'?`📒 ${s.who} is in your Case Book: ${caughtN(J)} of ${SUS.length} caught.<br>`:''}${dayMsg}${C.help?'<small>You used Show answer on this case, so it does not count toward your rank or Case Book.</small>':r1!==r0?`<b>Promotion: you are now ${an(r1)}!</b>`:`Rank: <b>${r1}</b> · Cases closed: ${J.cases}`}${reportHTML()}${pfLine()}`);stats();buildModes();lbDone()}
+ fb('good',`${ART.includes(C.mode==='boss'?'boss':s.id)?pic('sus-'+(C.mode==='boss'?'boss':s.id),'caughtpic'):''}🎉 <b>Case closed!</b> You caught <b>${C.mode==='boss'?`The Catalyst</b>, disguised as <b>${s.who}`:s.who}</b> with ${C.item}${C.hours0!=null?` and ${Math.max(0,C.hours)} hours to spare`:''}.${why}${!C.help&&C.mode!=='boss'?`📒 ${s.who} is in your Case Book: ${caughtN(J)} of ${SUS.length} caught.<br>`:''}${dayMsg}${C.help?'<small>You used Show answer on this case, so it does not count toward your rank or Case Book.</small>':r1!==r0?`<b>Promotion: you are now ${an(r1)}!</b>`:`Rank: <b>${r1}</b> · Cases closed: ${J.cases}`}${reportHTML()}${pfLine()}`);stats();buildModes();lbDone()}
 function check(){if(state.done)return;if(C.stage&&C.stage.pending)return fb('bad','Answer the crime lab question first.');
  if(sampleHere())return fb('bad','Run one lab test on the sample first. Tap a test in the 🧪 Crime lab box.');
  if(C.phase==='leg'){const leg=C.legs[C.leg],e=C.sel;

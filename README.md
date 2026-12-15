@@ -2,8 +2,9 @@
 
 A detective chase across the periodic table. Live at https://itsdrdan.github.io/periodicpursuit/
 
-Current version: 1.4
+Current version: 1.5
 
+- v1.5: painted art. 19 pictures in `assets/` (256 px WebP, logo also 512 px): the logo, 10 suspect mugshots, The Catalyst, three mode pictures, the Electron Express and two badges. They show in the header, the lineup (now on phones too), the Case Book, the arrest message, the mode cards (Detective Training, Case Files, Chief’s Challenge, The Ringleader), the Travel button and the Full Case Book and Caught the Catalyst badges. Daily Case and Cold Cases keep their emoji. `ART`, `MODE_ART` and `pic()` near the top of the script control this.
 - v1.4: two additions, and the game is now in the question bank skill map.
   - 🔁 **Second chance.** After a wrong trip, the next stop marks one witness 🔁: a free clue on the skill that was missed (an existing witness with that skill, or a fourth witness added for it). Hearing it and travelling right on the first try wins back the 4 hours and counts as a right answer for that skill. If the skill cannot apply to the next element, the next missed skill is tried, or it carries to the stop after (`C.again`, `againClue`).
   - 🔢 **Number clues.** Two new clue types, both courses, never in Detective Training: `pne` (an ion’s electrons and charge, sometimes with neutrons as extra information, give the protons) and `avgmass` (two real isotope masses and percents give the average atomic mass on the map; 11 elements in `ISO2`, checked by `audit()`).

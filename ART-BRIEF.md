@@ -66,9 +66,6 @@ Head-and-shoulders portrait of The Catalyst as described above, filling the circ
 17. **Full Case Book:** a closed leather case book with ten small raccoon paw-print stamps on the cover. File: `badge-book.png`
 18. **Caught the Catalyst:** the glowing gold flask, now sitting inside a glass evidence jar with a ribbon. File: `badge-boss.png`
 
-## After the pictures are made
+## Status
 
-1. Convert each PNG to WebP at 256 × 256 (the logo also at 512 × 512) and put them in `assets/`.
-2. In `index.html`, add each suspect id that now has a picture to the `ART` list near the top (`const ART=['nacl','kcl', …];`). The lineup and Case Book then show the mugshot instead of the raccoon emoji.
-3. Copy `logo.webp` to `games/assets/games/periodicpursuit.webp` and add `"logo": "assets/games/periodicpursuit.webp"` to the game's entry in `games/data/hub.js`.
-4. The mode tiles, train and badge pictures are not wired in yet: say when they exist and they can be added to the mode cards and badge list.
+All 18 pictures were made on 2026-12-14 and are in `assets/` (v1.5). The hub logo is `games/assets/games/periodicpursuit.webp`. To replace one, save a new 256 x 256 WebP under the same file name.
