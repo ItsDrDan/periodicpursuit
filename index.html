@@ -104,7 +104,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#4c5a65;font-weight:700;margin:2px 0 6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #b9c5cf;vertical-align:-1px;margin-right:4px}
 .pickline{font-weight:800;font-size:16px;min-height:24px;margin:6px 0 0}
 .nuc{white-space:nowrap}.nuc .az{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.66em;line-height:1.05;vertical-align:middle;margin-right:1px;font-weight:800}
-.deq{display:block;font-size:19px;font-weight:800;margin-top:7px;text-align:center;color:#22304a}.deq .qb{display:inline-block;min-width:30px;padding:0 6px;border:2px dashed #8e97d8;border-radius:8px;color:#3a44b8}
+.deq{display:block;font-size:19px;font-weight:800;margin-top:7px;text-align:center;color:#22304a}.deq .nw{white-space:nowrap}.deq .qb{display:inline-block;min-width:30px;padding:0 6px;border:2px dashed #8e97d8;border-radius:8px;color:#3a44b8}
 .map.board{grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px;gap:5px}.map.board.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.map.board.c2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
 .map.board .el{min-height:46px;padding:4px 3px}.map.board .el .s{font-size:15px;line-height:1.15;text-align:center;overflow-wrap:anywhere}.el.bx{background:#f4f6fb}.legend.bl>span:not(.bk){display:none}
 details.lines{grid-column:1/-1;border:2px dashed #c3cbe0;border-radius:16px;padding:2px 10px;background:#fafbff;margin-top:6px}details.lines>summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}details.lines>summary::-webkit-details-marker{display:none}details.lines>summary:after{content:'▾';margin-left:auto}details.lines[open]>summary:after{content:'▴'}details.lines>summary small{font-weight:600}details.lines>.modes{margin:2px 0 8px}
@@ -614,7 +614,7 @@ function dMassWhy(d,pk){const A=d.pA,par=isoN(d.pA,d.pZ);
  const what=d.k==='b'?'A beta particle':d.k==='p'?'A positron':'The captured electron';
  return pk===A-4?`Taking off 4 is alpha decay. ${what} has a mass number of 0, so the top number does not change.`:`${what} has a mass number of 0, so the mass number stays the same as ${par}'s.`}
 function dClue(pA,pZ,k,first,chain){const M=DMODE[k],par=elZ(pZ),A=pA+M.dA,Z=pZ+M.dZ,a=elZ(Z),iso=isoN(pA,pZ),P=nucH(M.p[0],M.p[1],M.p[2]),PAR=nucH(pA,pZ,par.sym),q='<span class="qb">?</span>',
-  eq=k==='e'?`${PAR} + ${P} → ${q}`:`${PAR} → ${P} + ${q}`,
+  eq=k==='e'?`${PAR} +&nbsp;${P} <span class="nw">→&nbsp;${q}</span>`:`${PAR} →&nbsp;${P} <span class="nw">+&nbsp;${q}</span>`,
   lead=chain?(first?`The stolen sample is ${iso}.`:`The sample is ${iso} now.`):(first?`The thief opened the case and took out ${iso}.`:`The thief swapped samples here. The new one is ${iso}.`),
   chg=k==='a'?`An alpha particle (${P}) takes 2 protons away, so the new atomic number is 2 less than ${par.name.toLowerCase()}'s ${pZ}.`:k==='b'?`In beta decay a neutron becomes a proton, so the new atomic number is 1 more than ${par.name.toLowerCase()}'s ${pZ}.`:`Here a proton becomes a neutron, so the new atomic number is 1 less than ${par.name.toLowerCase()}'s ${pZ}.`;
  const miss=e=>{const dz=e.z-pZ,h=`${e.name} has atomic number ${e.z}. `;
@@ -968,11 +968,13 @@ const RX3B=[['ox','CH₃CH₂OH + [O] → ? + H₂O','CH₃CHO',{'CH₃COCH₃':
  ['ab','CH₃COOH + H₂O ⇌ ? + H₃O⁺','CH₃COO⁻',{'CH₃COOH₂⁺':'An acid gives H⁺ away. It does not gain one.','CH₃CH₂O⁻':'The C=O stays. Only the acid H is lost.','CH₃CHO':'Only an H⁺ moves here. No O is removed.'}]];
 BOARDS.rxn.pool=c=>c==='3B'?RXT3:RXT;
 const blKey=(m,c)=>c==='3B'&&m.board==='rxn'?'rxn3':c==='3B'&&m.board==='mol'?'bio':m.board;
+/* line breaks in an equation only before a + or an arrow: each sign stays with the term after it, a coefficient with its formula, and the ? box with its sign */
+function eqWrap(eq,q){const e=eq.replace(/ ([+→⇌]) /g,' $1\u00a0').replace(/(^|\u00a0)(\d+) /g,'$1$2\u00a0');return /[+→⇌]\u00a0(\d+\u00a0)?\?/.test(e)?e.replace(/([+→⇌]\u00a0(\d+\u00a0)?)\?/,(x,o)=>`<span class="nw">${o}${q}</span>`):e.replace('?',q)}
 function rxCase(m,course){const o3=course==='3B',SET=o3?RX3B:RXNS,pool=BOARDS.rxn.pool(course),route=[],used=[];for(let i=0;i<m.legs;i++)route.push(pick(pool.filter(t=>!(i>1&&t===route[i-1]&&t===route[i-2]))));   /* the same type can come up twice in a row (its tile stays open), never three times */
  return caseShell(m,course,pool,route,route.map((a,i)=>{const rr=pick(SET.filter(r=>r[0]===a.id&&!used.includes(r)));used.push(rr);const [,eq,right,why,st,s2,note]=rr,full=eq.replace('?',right),q='<span class="qb">?</span>',rx={eq,right,why,full,st,s2,pk:o3?'o_prod':'r_prod',opts:shuf([right].concat(Object.keys(why)))};
    return {a,rx,clues:[BC(o3?'o_type':'r_type','R','that matches the lab note',e=>e===a,`<b>${a.name}:</b> ${a.pat}. The full equation is ${full}.${note?' '+note:''}${s2?`</li><li><b>Scheme 2: ${S2N[s2]}.</b> ${s2ok(rx)}`:''}`,
     e=>`Not ${lc(e.name)}. ${e.not}`,o3?'Look at what reacts with the organic molecule: [O], [H], water, or another molecule. Then compare the product with what you started with.':'Look at the reactants first. How many are there, and is each one an element or a compound? Then count the products.',
-    {method:o3?'':'rxn.predict',who:'🧾 Lab note',line:`“${i?'The thief set off another reaction at this stop.':'The thief set off a reaction on the way out.'} Here is the reaction the lab wrote down.”<span class="deq sm">${eq.replace('?',q)}</span>`})]}}),
+    {method:o3?'':'rxn.predict',who:'🧾 Lab note',line:`“${i?'The thief set off another reaction at this stop.':'The thief set off a reaction on the way out.'} Here is the reaction the lab wrote down.”<span class="deq sm">${eqWrap(eq,q)}</span>`})]}}),
   {board:'rxn',rx:true,noun:'a reaction type',selP:null,triedP:[],selS:null,triedS:[],heard:[true],blk:blKey(m,course),train:lineNew(m,course)})}
 function drawP(){const box=$('pChips');if(!box||!C.rx||C.phase!=='leg')return;const r=C.legs[C.leg].rx,lk=state.done||C.legs[C.leg].s2open;
  box.innerHTML=r.opts.map((x,i)=>{const no=C.triedP.includes(x),right=lk&&x===r.right;return `<button type="button" class="dchip${C.selP===x&&!lk?' on':''}${no?' no':''}${right?' right':''}" data-p="${i}" aria-pressed="${C.selP===x}" ${no||lk?'disabled':''}>${x}</button>`}).join('');
