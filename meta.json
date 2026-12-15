@@ -23,7 +23,7 @@
     "detective",
     "mystery"
   ],
-  "version": "1.2",
+  "version": "1.3",
   "status": "working",
   "provides": [
     {
@@ -55,6 +55,11 @@
       "what": "Class board and proof-of-practice code, copied from Mole-ky Way! with the board stored under mwboards/pp-<class> so no new Firebase rules were needed",
       "where": "index.html (LB, lbSync, renderBoard, teamNow; PF_F, pfCode, pfRead, renderProof)",
       "use": "A third game should move these into one shared file in games/brand instead of copying again"
+    },
+    {
+      "what": "Why-not checklist on a wrong answer: every clue or test result the student has seen, marked fits / does not fit with the reason",
+      "where": "index.html (check(), .why list; each clue has miss(e), each test has why(s))",
+      "use": "Copy the pattern into any game where an answer must satisfy several conditions at once"
     }
   ]
 }

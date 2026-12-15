@@ -127,6 +127,11 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .bk.boss{grid-column:1/-1}.mugimg{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle}
 .mode.locked{filter:grayscale(.6);opacity:.75}
 /* case report, Detective's Log (proof of practice + skills), class board */
+.why,.fb ul.why{list-style:none;margin:6px 0 0;padding:0}.why li{margin:4px 0;padding:5px 9px;border-radius:9px;font-weight:600}.why li.n{background:#fde9e5}.why li.y{background:#eaf6ec}
+body.big .prompt{font-size:23px;line-height:1.4}body.big .brief,body.big .wit,body.big .sus,body.big .lab,body.big .stage .obs{font-size:17.5px;line-height:1.5}body.big .fb,body.big .hintbox{font-size:18px;line-height:1.6}body.big .tip,body.big .wit .note{font-size:15.5px}body.big .pickline{font-size:18px}
+.saybtn{font:inherit;font-size:15px;font-weight:800;min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid #b9c6e8;background:#f2f5ff;color:inherit;cursor:pointer;margin:10px 0 0}
+#easyBtn[aria-pressed="true"]{background:#e8f6ea;border-color:#8cc797}
+.tch h5{margin:12px 0 4px;font-size:14px}.tch table{width:100%;border-collapse:collapse;font-size:13.5px;font-weight:700}.tch th,.tch td{text-align:right;padding:5px 6px;border-bottom:1px solid #e3e8ec}.tch th:first-child,.tch td:first-child{text-align:left}.tch .tgrid{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14.5px;font-weight:700}.tch .tgrid span:nth-child(even){text-align:right}.tch a{font-weight:800;overflow-wrap:anywhere}.tch code{display:block;background:#f3f6f8;border-radius:8px;padding:6px 8px;font-size:12.5px;overflow-wrap:anywhere;margin:2px 0 6px}
 .rep{background:#fff;border:2px solid #cfe0ee;border-radius:12px;padding:8px 12px;margin-top:10px;font-size:14.5px}.rep ul{margin:4px 0;padding-left:4px;list-style:none}.rep small{display:block}
 .skh{font-size:15px;margin:14px 0 6px}.skrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:13.5px;font-weight:700;padding:5px 0;border-top:1px solid #ece5d6}.skrow .n{font-variant-numeric:tabular-nums}.skrow .skb{grid-column:1/-1;height:7px;background:#ece5d6;border-radius:99px;overflow:hidden}.skrow .skb i{display:block;height:100%;background:#7cc49a;border-radius:99px}.skrow.weak .skb i{background:#e7a35c}
 .lb p{margin:0 0 8px;font-size:13.5px;font-weight:600}.lb label{display:block;font-size:13px;font-weight:800;margin:8px 0 3px}.lb input{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:16px;font-weight:700;padding:8px 10px;border:2px solid #d5dce2;border-radius:10px;background:#fff;color:inherit}
@@ -176,14 +181,15 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
  <text x="56" y="56" text-anchor="middle" font-size="16" font-weight="900" fill="#e0675a" font-family="system-ui,sans-serif">?</text></svg></div>
 </section>
 <ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Ask the witnesses</span></li><li><i>2</i><span>Tap the element, then <b>Travel</b></span></li><li><i>3</i><span>Run lab tests, then <b>arrest</b></span></li></ol>
-<div class="dd-help"><span id="tourSlot"></span><details class="dd-tips"><summary>More tips</summary><ul>
+<div class="dd-help"><span id="tourSlot"></span><button type="button" class="dd-btn-quiet" id="easyBtn" aria-pressed="false">♿ Support</button><details class="dd-tips"><summary>More tips</summary><ul>
  <li>New here? Start with <b>Detective Training</b>: no clock, and every clue comes with a note.</li>
  <li>Each witness costs 1 hour. A trip costs 3. A wrong trip costs 4.</li>
  <li><b>💡 Hint</b> explains the clues you have heard. <b>👀 Show answer</b> earns no point.</li>
  <li>🧪 One lab test per stop. Pick tests that split the suspects.</li>
  <li>Every thief you catch goes in your 📒 Case Book. Catch all 10 to open the final case.</li>
  <li>📅 The Daily Case is the same for everyone and new each day. 🧊 Cold Cases bring back the skills you missed.</li>
- <li>📋 The Detective's Log has your week, a code to send your instructor, and your skill report.</li></ul></details></div>
+ <li>📋 The Detective's Log has your week, a code to send your instructor, and your skill report.</li>
+ <li>♿ <b>Support</b> makes the text larger, turns the clock off and adds a Read aloud button.</li></ul></details></div>
 <nav class="modes" id="modes" aria-label="Choose a mode"></nav>
 <div class="main">
 <section class="card" id="practice">
@@ -407,7 +413,8 @@ function makeCase0(modeId,course){const m=MODES.find(x=>x.id===modeId),pool=pool
   route=cold?cold.route:shuf(pool).slice(0,m.legs),cm=modeId==='boss'?'chief':modeId==='daily'||cold?'case':modeId,force=cold?cold.force:[],
   fresh=SUS.filter(x=>!(J.caught||{})[x.id]),needSol=force.some(f=>f==='bulb'||f==='lit'),
   culprit=cold?pick(SUS.filter(s=>s.sol||!needSol)):modeId==='boss'||modeId==='daily'||!fresh.length?pick(SUS):RAND()<.75?pick(fresh):pick(SUS);   /* thieves not yet in the Case Book come up more often */
- return {mode:modeId,course,pool,L:m.legs,hours:m.hours,hours0:m.hours,route,culprit,item:pick(ITEMS),place:pick(PLACES),day:today(),force,rep:{},legMiss:{},arrMiss:{},
+ const hrs=ui.easy?null:m.hours;   /* ♿ Support mode: no clock in any case */
+ return {mode:modeId,course,pool,L:m.legs,hours:hrs,hours0:hrs,route,culprit,item:pick(ITEMS),place:pick(PLACES),day:today(),force,rep:{},legMiss:{},arrMiss:{},
   legs:route.map(a=>{const cl=pickClues(a,pool,cm,course,cold?cold.want:null),who=shuf(WHO).slice(0,3),say=shuf(SAY);return {a,clues:cl.map((c,i)=>({...c,who:who[i],line:say[i](c.desc)}))}}),
   samples:Math.min(m.legs,4),tests:[],ran:[],sampleUsed:false,stage:null,leg:0,phase:'leg',heard:[false,false,false],tried:[],sel:null,wrong:0,help:0,susTried:[]}}
 
@@ -432,7 +439,7 @@ const dailyState=()=>{const D=J.daily;return D.last===today()?'done':D.last===ye
 function modeShort(m){if(locked(m))return `🔒 Catch all 10 thieves first (${caughtN(J)}/${SUS.length})`;
  if(m.id==='daily'){const st=dailyState();return st==='done'?`✅ Solved today · 🔥 ${pl(J.daily.streak,'day')} in a row. New case tomorrow.`:st==='alive'?`Today's case is waiting · 🔥 ${pl(J.daily.streak,'day')} in a row`:m.short}
  if(m.id==='cold'){const n=weakKeys().length;return n?`3 stops built from the ${pl(n,'skill')} you missed`:'No misses yet: practices the skills you have used least'}
- return m.short}
+ return ui.easy?m.short.replace(/, \d+ hours( on the clock)?/,', no clock'):m.short}
 function sk(key,ok){const s=J.sk[key]||(J.sk[key]={r:0,w:0,m:0});if(ok){s.r++;s.m=Math.max(0,s.m-1)}else{s.w++;s.m=Math.min(6,s.m+2)}const c=C.rep[key]||(C.rep[key]={r:0,w:0});ok?c.r++:c.w++}
 function wkRoll(){const w=weekId();if(!J.wk||J.wk.id!==w)J.wk={id:w,c:0,d:0,q:0,f:0};return J.wk}
 function tally(ok){const w=wkRoll();w.q++;if(ok)w.f++}
@@ -491,7 +498,23 @@ function teamHTML(){const t=teamNow(),n=(LB.rows||[]).length;if(!n)return '';con
  return `<div class="team${t.won?' won':''}"><b>${t.won?'✅ Team goal reached: your class rounded up the gang!':'🚨 Team goal: round up the whole gang'}</b><div class="tbar" role="progressbar" aria-label="Class team goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${t.pct}"><i style="width:${t.pct}%"></i></div><small>Class total: ${num(t.tot)} of ${num(t.hp)} XP (${t.pct}%). ${t.won?'Every detective who earned XP this week gets the 🤝 Team Player badge.':'Every detective’s XP counts, not only the top 10.'}${J.team?` Team wins: ${J.team}.`:''}</small></div>`}
 function lbShow(n){return (typeof cgBadName==='function'&&cgBadName(n))||!String(n).trim()?'Detective':String(n).slice(0,16)}
 function lbWeekTxt(){lbRoll();const p=J.lb.wk.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
-function renderBoard(){const el=$('lbBody');if(!el)return;lbRoll();const joined=!!(J.lb.c&&J.lb.n);$('lbChip').textContent=joined?`${J.lb.xp} XP this week`:'Join';
+/* 📋 Instructor view of the class board: ?teach=<class code>. It reads the same board rows the students see (nicknames and weekly XP), for this week and the three before it, and writes nothing. Copied from Mole-ky Way!. */
+LB.teach=(()=>{const v=(QP.get('teach')||'').toLowerCase();return /^[a-z0-9_-]{2,9}$/.test(v)?v:''})();
+function wkBack(k){const p=weekId().split('-').map(Number);return dstr(new Date(p[0],p[1]-1,p[2]-7*k))}
+async function teachWeek(c,wk){const a=await lbAuth();let d;if(LB.local)d=(lbLoc()[c]||{})[wk]||{};else{const r=await fetch(LB.DB+'/mwboards/'+LB.PRE+c+'/'+wk+'.json?auth='+encodeURIComponent(a.tok));if(!r.ok)throw new Error('get '+r.status);d=await r.json()}
+ return{wk,rows:Object.keys(d||{}).map(k=>({n:String((d[k]||{}).n||''),x:+(d[k]||{}).x||0})).sort((p,q)=>q.x-p.x)}}
+async function teachLoad(){if(!LB.teach||LB.tbusy)return;LB.tbusy=true;LB.terr=false;renderBoard();try{await lbAuth();LB.tweeks=await Promise.all([0,1,2,3].map(k=>teachWeek(LB.teach,wkBack(k))))}catch(e){LB.terr=true}LB.tbusy=false;renderBoard()}
+function teachHTML(){const num=x=>Number(x).toLocaleString(),wkTxt=id=>{const p=id.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString(undefined,{month:'short',day:'numeric'})},code=esc(LB.teach),hub='https://itsdrdan.github.io/games/stats.html?inst='+encodeURIComponent(LB.teach)+'&game='+encodeURIComponent(GAME_ID),stu='https://itsdrdan.github.io/periodicpursuit/?class='+encodeURIComponent(LB.teach);
+ let h='<div class="tch"><p><b>📋 Instructor view</b> · class <b>'+code.toUpperCase()+'</b>. Anyone with the class code can open this page. It shows nicknames and weekly XP only.</p>';
+ if(LB.terr)h+='<p class="warn">The board could not be reached. Try Refresh in a minute.</p>';
+ if(LB.tweeks){const sum=w=>{const r=w.rows,act=r.filter(x=>x.x>0),tot=r.reduce((a,x)=>a+x.x,0),xs=act.map(x=>x.x).sort((a,b)=>a-b),med=xs.length?(xs.length%2?xs[(xs.length-1)/2]:Math.round((xs[xs.length/2-1]+xs[xs.length/2])/2)):0;return{n:r.length,act:act.length,m1:r.filter(x=>x.x>=100).length,tot,med}},now=LB.tweeks[0],a=sum(now),hp=Math.max(TEAM.MIN,a.n*TEAM.PER),pct=a.n?Math.min(100,Math.round(a.tot/hp*100)):0;
+  h+='<h5>This week (week of '+wkTxt(now.wk)+')</h5><div class="tgrid"><span>Detectives on the board</span><span>'+a.n+'</span><span>Earned XP this week</span><span>'+a.act+'</span><span>Earned 100 XP or more</span><span>'+a.m1+'</span><span>Class total</span><span>'+num(a.tot)+' XP</span><span>Middle detective (median of those who played)</span><span>'+num(a.med)+' XP</span><span>Team goal</span><span>'+(a.n?pct+'% of '+num(hp)+' XP':'not started')+'</span></div>';
+  h+='<h5>Last four weeks</h5><table><tr><th>Week of</th><th>Detectives</th><th>Played</th><th>Total XP</th></tr>'+LB.tweeks.map(w=>{const b=sum(w);return '<tr><td>'+wkTxt(w.wk)+'</td><td>'+b.n+'</td><td>'+b.act+'</td><td>'+num(b.tot)+'</td></tr>'}).join('')+'</table>';
+  h+='<h5>Everyone on the board this week</h5>'+(now.rows.length?'<ol>'+now.rows.map((x,i)=>'<li><span>'+(i+1)+'.</span><span class="nm">'+esc(lbShow(x.n))+'</span><span class="xp">'+x.x+' XP</span></li>').join('')+'</ol>':'<p>No one has joined yet this week.</p>')}
+ else if(LB.tbusy)h+='<p>Loading the board…</p>';
+ h+='<h5>Which skills is the class missing?</h5><p>The Professor Hub shows this game’s results by skill (periods, valence electrons, each lab test and so on) for students who opened the game with your class link: <a href="'+hub+'" target="_blank" rel="noopener">open the Professor Hub for this class</a>.</p><h5>Checking a proof code</h5><p>Open 📋 Detective’s Log on this page, then “Instructor: check a code”. Type the student’s name and code.</p><h5>Links for students</h5><p>Game with your class code filled in:</p><code>'+esc(stu)+'</code><p>Add a weekly goal, for example 3 Daily Cases:</p><code>'+esc(stu)+'&amp;goal=daily3</code><p>Larger text, no clock and Read aloud (♿ Support) turned on:</p><code>'+esc(stu)+'&amp;dsps=1</code>';
+ return h+'<div class="lbrow"><button class="btn lbq" id="tRef" type="button"'+(LB.tbusy?' disabled':'')+'>↻ Refresh</button><a class="btn lbq" href="./" style="text-decoration:none;display:inline-flex;align-items:center">Exit instructor view</a></div></div>'}
+function renderBoard(){const el=$('lbBody');if(!el)return;lbRoll();if(LB.teach){$('lbChip').textContent='Instructor';el.innerHTML=teachHTML();$('tRef').onclick=teachLoad;return}const joined=!!(J.lb.c&&J.lb.n);$('lbChip').textContent=joined?`${J.lb.xp} XP this week`:'Join';
  if(document.activeElement&&el.contains(document.activeElement)&&/INPUT/.test(document.activeElement.tagName))return;
  if(!joined||LB.edit){const c=J.lb.c||lbClassHint(),n=J.lb.n||'';
   el.innerHTML=`<p>See how your XP this week compares with your class. Only your class code, nickname and weekly XP are sent.</p><label for="lbClass">Class code (from your instructor)</label><input id="lbClass" maxlength="9" autocapitalize="none" autocomplete="off" spellcheck="false" value="${esc(c)}"><label for="lbName">Nickname (not your full name)</label><div class="lbname"><input id="lbName" maxlength="16" autocomplete="off" value="${esc(n)}"><button class="btn lbq" id="lbDice" type="button" aria-label="Pick a nickname for me">🎲</button></div><p class="warn" id="lbMsg" role="alert" style="margin-top:8px"></p><div class="lbrow"><button class="btn lbq" id="lbJoin" type="button">${joined?'Save':'Join the board'}</button>${joined?'<button class="btn lbq" id="lbCancel" type="button">Cancel</button>':''}</div>`;
@@ -549,6 +572,23 @@ function renderSkills(){const el=$('skills');if(!el)return;const ks=Object.keys(
   (weak?'<div class="lbrow"><button class="btn lbq" id="skCold" type="button">🧊 Practice the 🔁 skills in Cold Cases</button></div>':'<p style="margin-top:8px">Nothing owed right now. A missed skill shows up here with 🔁.</p>');
  if(weak)$('skCold').onclick=()=>{state.mode='cold';ui.mode='cold';saveUI();buildModes();newCase();goTop()}}
 function renderLog(){const w=wkRoll();$('logChip').textContent=`${pl(w.c,'case')} this week`;renderProof();renderSkills()}
+/* ♿ Support mode: larger text, no clock in any case, and a Read aloud button. ?dsps=1 turns it on from a link. Stored in ui.easy. */
+const canSay=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance==='function';
+const sayStrip=h=>String(h).replace(/<[^>]+>/g,' ').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').replace(/[“”]/g,'').replace(/\s+/g,' ').trim();
+function hush(){try{if(canSay())speechSynthesis.cancel()}catch(e){}const b=$('sayBtn');if(b)b.textContent='🔊 Read aloud'}
+function sayText(){if(!C)return '';let t='';const st=C.stage;
+ if(st&&st.pending)t+='Crime lab. '+sayStrip(st.note+st.ev.text)+'. '+sayStrip(st.q.q)+' '+st.q.options.map((o,i)=>'Choice '+(i+1)+': '+sayStrip(o)+'. ').join('');
+ if(C.phase==='leg'){const leg=C.legs[C.leg],heard=leg.clues.filter((c,i)=>C.heard[i]);t+='Where did the thief go next? ';
+  t+=heard.length?heard.map(c=>sayStrip(c.who)+' says: '+sayStrip(c.line)+' ').join(''):'Tap a witness to hear a clue. ';if(heard.length<leg.clues.length&&heard.length)t+='You can ask '+pl(leg.clues.length-heard.length,'more witness').replace('witnesss','witnesses')+'. '}
+ else if(C.phase==='warrant'){t+='Who is the thief? ';t+=C.tests.length?'Your lab tests: '+C.tests.map(x=>sayStrip(x.ev.text)+'. ').join(''):'You have no lab tests yet. '}
+ return t}
+function sayQ(){const b=$('sayBtn');if(!canSay())return;if(speechSynthesis.speaking){hush();return}const t=sayText();if(!t)return;
+ try{const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.lang='en-US';u.onend=u.onerror=()=>{const x=$('sayBtn');if(x)x.textContent='🔊 Read aloud'};speechSynthesis.cancel();speechSynthesis.speak(u);if(b)b.textContent='⏹ Stop reading'}catch(e){}}
+function sayAdd(){const old=$('sayBtn');if(old)old.remove();if(!ui.easy||!canSay())return;const p=$('qArea').querySelector('.prompt');if(!p)return;p.insertAdjacentHTML('beforebegin','<button type="button" class="saybtn" id="sayBtn">🔊 Read aloud</button>');$('sayBtn').onclick=sayQ}
+function easyApply(){document.body.classList.toggle('big',!!ui.easy);const b=$('easyBtn');if(b){b.textContent=ui.easy?'♿ Support on':'♿ Support';b.setAttribute('aria-pressed',!!ui.easy)}}
+function easyToggle(){ui.easy=!ui.easy;saveUI();easyApply();buildModes();
+ if(ui.easy){if(C&&C.hours0!=null&&C.phase!=='won'&&C.phase!=='lost'){C.hours=null;C.hours0=null;drawBar();if(C.phase==='leg'&&!state.done)drawWits()}}else hush();
+ sayAdd();toast(ui.easy?'Support on: larger text, no clock, and a Read aloud button.':'Support off. The clock comes back on your next case.')}
 function stats(){[['nCorrect',state.correct],['nStreak',state.streak],['nAssist',state.assist]].forEach(([id,v])=>{const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}})}
 function fb(k,h){$('fb').className='fb '+k;$('fb').innerHTML=h}
 /* Stats (track.js): ONE ddTrack per question (each stop, and the arrest), at the first miss or when it ends */
@@ -565,7 +605,7 @@ function buildCourses(){$('coursePick').innerHTML=COURSES.map(c=>`<button type="
 const hereEl=()=>C.leg>0?C.route[C.leg-1]:null;
 function barHTML(){const steps=C.L+1,cur=C.phase==='leg'?C.leg:C.L;
  return `<span class="chip">📁 ${C.phase==='leg'?`Stop ${C.leg+1} of ${C.L}`:'The arrest'} <span class="dots" aria-hidden="true">${Array.from({length:steps},(_,i)=>`<i class="${i<cur||C.phase==='won'?'done':i===cur?'now':''}"></i>`).join('')}</span></span>`+
-  (C.hours0==null?`<span class="chip">⏱ No clock ${C.mode==='cold'?'on cold cases':'in training'}</span>`:`<span class="chip clock ${C.hours<=8?'low':''}">⏱ <span id="hrs">${Math.max(0,C.hours)}</span> hours left</span>`)}
+  (C.hours0==null?`<span class="chip">⏱ No clock ${C.mode==='cold'?'on cold cases':C.mode==='train'?'in training':'in ♿ Support'}</span>`:`<span class="chip clock ${C.hours<=8?'low':''}">⏱ <span id="hrs">${Math.max(0,C.hours)}</span> hours left</span>`)}
 /* ---------- crime lab bench ---------- */
 const sampleHere=()=>C.phase==='leg'&&C.leg<C.samples&&!C.sampleUsed;
 const fitN=()=>SUS.filter(x=>C.tests.every(t=>t.ev.test(x))).length;
@@ -591,7 +631,7 @@ function labHTML(){const st=C.stage,busy=st&&st.pending,can=!state.done&&!busy&&
  else if(C.phase==='leg'&&!st&&!C.tests.length&&state.done)h+='<div>The sample here was not tested.</div>';
  if(st)h+=stageHTML(st);return h}
 function drawLab(){const b=$('labBox');if(!b)return;b.innerHTML=labHTML();b.querySelectorAll('.tbtn').forEach(x=>x.onclick=()=>runTest(x.dataset.t));b.querySelectorAll('.ich').forEach(x=>x.onclick=()=>answerLab(+x.dataset.i))}
-function trackLab(ok){try{if(!window.ddTrack)return;const m=MODES.find(x=>x.id===state.mode);window.ddTrack({game:GAME_ID,course:state.course,mode:m.title,topic:'Lab tests',correct:!!ok,slip:ok?'':'other',sec:Math.round((Date.now()-C.stage.t0)/1000)})}catch(e){}}
+function trackLab(ok){try{if(!window.ddTrack)return;const m=MODES.find(x=>x.id===state.mode);window.ddTrack({game:GAME_ID,course:state.course,mode:m.title,topic:SKN['lab:'+C.stage.eff]||'Lab tests',correct:!!ok,slip:ok?'':'other',sec:Math.round((Date.now()-C.stage.t0)/1000)})}catch(e){}}
 function runTest(cat){if(state.done||(C.stage&&C.stage.pending)||C.ran.includes(cat))return;
  if(C.phase==='warrant'){if(spend(COST.test))return lose()}else if(sampleHere())C.sampleUsed=true;else return;
  const c=C.culprit,noSol=!c.sol&&cat!=='flame'&&cat!=='fizz',eff=noSol?'sol':cat;   /* bulb and litmus need a solution */
@@ -617,7 +657,7 @@ function witHTML(c,i){const heard=C.heard[i];return heard?`<div class="wit heard
  `<button type="button" class="wit" data-w="${i}"><span class="who">${c.who}</span><span class="ask">🗣 Tap to ask${C.hours0!=null?' (1 hour)':''}</span></button>`}
 function drawWits(){const w=$('witnesses');if(!w)return;const leg=C.legs[C.leg];w.innerHTML=leg.clues.map(witHTML).join('');
  w.querySelectorAll('button.wit').forEach(b=>b.onclick=()=>{if(state.done)return;const i=+b.dataset.w;C.heard[i]=true;if(C.hours0!=null&&C.hours>1)C.hours-=COST.ask;drawWits();drawBar();if($('hintBox').classList.contains('on'))hint()})}
-function renderLeg(){const leg=C.legs[C.leg],here=hereEl();state.q={topic:'Periodic table clues',video:(leg.clues.find(c=>c.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();C.heard=[false,false,false];C.tried=[];C.sel=null;C.sampleUsed=false;C.stage=null;C.legMiss={};
+function renderLeg(){const leg=C.legs[C.leg],here=hereEl();hush();state.q={topic:SKN[leg.clues[0].type]||'Periodic table clues',video:(leg.clues.find(c=>c.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();C.heard=[false,false,false];C.tried=[];C.sel=null;C.sampleUsed=false;C.stage=null;C.legMiss={};
  $('checkBtn').textContent='🚆 Travel there';$('nextBottom').textContent=C.leg===C.L-1?'Make the arrest →':'Next stop →';
  const where=here?`<b class="where">📍 ${here.name} Station (${here.sym})</b><br>You picked up the trail. The thief already left on the Electron Express.`:
   `<b class="where">📍 Crime scene: ${C.place}</b><br>${C.mode==='boss'?`<b>The Catalyst</b>, ringleader of the Free Radicals, stole ${C.item}! A catalyst is never used up, and this one has never been caught. It carries one gang member's substance as a disguise.`:`A masked raccoon from the <b>Free Radicals</b> gang stole ${C.item}! The thief jumped on the Electron Express, which stops at every element.`}${C.mode==='daily'?`<br><b>📅 Daily Case for ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}.</b> Everyone gets this same case today.${J.daily.last===today()?' You already solved it, so this replay is just for practice.':''}`:C.mode==='cold'?'<br><b>🧊 Cold case.</b> These clues come from the skills you missed before. No clock.':''}`;
@@ -626,12 +666,12 @@ function renderLeg(){const leg=C.legs[C.leg],here=hereEl();state.q={topic:'Perio
   <p class="tip">Tap the element that fits <b>all</b> the clues.</p><div class="map" id="map" role="group" aria-label="Periodic table map. Tap an element to choose it."></div>
   <div class="legend"><span><i style="background:#eaf3fc"></i>metal</span><span><i style="background:#e6f5e6"></i>metalloid</span><span><i style="background:#fff6da"></i>nonmetal</span><span>Each box: atomic number, symbol, atomic mass</span>${C.pool.some(e=>e.period>=4)?'<span>⋯ transition metals (not in this chase)</span>':''}</div>
   <p class="pickline" id="pickLine" aria-live="polite">Selected: none yet</p>`;
- drawLab();drawWits();drawMap();resetRow();video();stats()}
-function renderWarrant(){state.q={topic:'Substance tests',video:(C.tests.map(t=>t.ev).find(x=>x.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();C.sel=null;C.susTried=[];C.stage=null;const here=hereEl();
+ drawLab();drawWits();drawMap();resetRow();video();stats();sayAdd()}
+function renderWarrant(){hush();state.q={topic:'Substance tests',video:(C.tests.map(t=>t.ev).find(x=>x.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();C.sel=null;C.susTried=[];C.stage=null;const here=hereEl();
  $('checkBtn').textContent='🚨 Make the arrest';$('nextBottom').textContent='New case →';
  $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief"><b class="where">📍 ${here.name} Station (${here.sym})</b><br>The trail ends here. ${C.mode==='boss'?'The Catalyst is hiding in the station lab, disguised as one of the gang. Which substance matches your lab tests?':'The thief is hiding in the station lab! Every Free Radical carries one signature substance. Which one matches your lab tests?'}</div><div class="lab" id="labBox"></div>
   <p class="prompt">${C.mode==='boss'?'Who is The Catalyst disguised as?':'Who is the thief?'}</p><div class="lineup" id="lineup"></div>`;
- drawLab();drawLineup();resetRow();video();stats()}
+ drawLab();drawLineup();resetRow();video();stats();sayAdd()}
 function drawLineup(){const l=$('lineup');l.innerHTML=SUS.map(s=>{const no=C.susTried.includes(s);return `<button type="button" class="sus${C.sel===s?' sel':''}${no?' wrong':''}${state.done&&s===C.culprit?' right':''}" data-s="${s.id}" aria-pressed="${C.sel===s}" ${no||state.done?'disabled':''}><span class="mug" aria-hidden="true">🦝</span><b>${s.who}</b><span class="f">${s.f} <small>${s.what}</small></span></button>`}).join('');
  l.querySelectorAll('.sus').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=SUS.find(s=>s.id===b.dataset.s);drawLineup()})}
 function resetRow(){$('hintBox').className='hintbox';$('hintBox').innerHTML='';fb('','');$('nextBottom').classList.add('hidden');$('btnRow').classList.remove('hidden');$('newBtn').hidden=false;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=false);
@@ -669,14 +709,19 @@ function check(){if(state.done)return;if(C.stage&&C.stage.pending)return fb('bad
   if(!C.heard.some(Boolean))return fb('bad','Ask at least one witness first. Tap a witness card.');
   if(!e)return fb('bad','Tap an element on the map first.');
   if(e===leg.a)return finishLeg(false);
-  C.tried.push(e);C.wrong++;C.sel=null;const heard=leg.clues.filter((c,i)=>C.heard[i]),bad=heard.find(c=>!c.test(e)),out=spend(COST.wrong);if(bad)C.legMiss[bad.type]=1;drawMap();$('pickLine').innerHTML='Selected: none yet';
+  C.tried.push(e);C.wrong++;C.sel=null;const heard=leg.clues.filter((c,i)=>C.heard[i]),bads=heard.filter(c=>!c.test(e)),bad=bads[0],out=spend(COST.wrong);bads.forEach(b=>C.legMiss[b.type]=1);drawMap();$('pickLine').innerHTML='Selected: none yet';
   if(out)return lose();
-  return miss(`🔎 No sign of the thief at ${e.name}${C.hours0!=null?` (−${COST.wrong} hours)`:''}. `+(bad?`${bad.miss(e)} Check that clue again.`:`${e.name} fits the clue${heard.length>1?'s':''} you have heard, but so do other elements. Ask another witness to narrow it down.`))}
+  if(bad&&SKN[bad.type])state.q.topic=SKN[bad.type];
+  /* why not: every clue heard so far, marked ✗ (with the reason) or ✓ for the element that was picked */
+  const whoTxt=c=>esc(c.who.replace(/^\S+\s/,'')),list=`<ul class="why">${heard.map(c=>c.test(e)?`<li class="y">✓ <b>${whoTxt(c)}:</b> ${e.name} is an element ${c.desc}.</li>`:`<li class="n">✗ <b>${whoTxt(c)}:</b> ${c.miss(e)}</li>`).join('')}</ul>`;
+  return miss(`🔎 No sign of the thief at ${e.name}${C.hours0!=null?` (−${COST.wrong} hours)`:''}. `+(bad?`${e.name} does not fit ${bads.length>1?bads.length+' of the clues':heard.length>1?'one of the clues':'the clue'} you heard.${list}`:`${e.name} fits the clue${heard.length>1?'s':''} you have heard, but so do other elements. Ask another witness to narrow it down.${heard.length>1?list:''}`))}
  if(C.phase==='warrant'){const s=C.sel;if(!s)return fb('bad','Tap a suspect first.');
   if(s===C.culprit)return win(false);
-  C.susTried.push(s);C.sel=null;const bad=C.tests.map(t=>t.ev).find(x=>!x.test(s)),out=spend(COST.warrant);if(bad&&!C.arrMiss[bad.cat]){C.arrMiss[bad.cat]=1;sk('lab:'+bad.cat,false)}drawLineup();
+  C.susTried.push(s);C.sel=null;const evs=C.tests.map(t=>t.ev),bads=evs.filter(x=>!x.test(s)),bad=bads[0],out=spend(COST.warrant);bads.forEach(b=>{if(!C.arrMiss[b.cat]){C.arrMiss[b.cat]=1;sk('lab:'+b.cat,false)}});drawLineup();
   if(out)return lose();
-  return miss(`🔎 ${s.who} has an alibi${C.hours0!=null?` (−${COST.warrant} hours)`:''}. `+(bad?`${bad.why(s)}. That does not match your test: “${bad.text.replace(/<\/?b>/g,'')}”`:`${s.f} fits every test you have run, but so does at least one other suspect. Run another test to tell them apart.`))}}
+  if(bad&&SKN['lab:'+bad.cat])state.q.topic=SKN['lab:'+bad.cat];
+  const plain=x=>x.text.replace(/<\/?b>/g,''),list=`<ul class="why">${evs.map(x=>x.test(s)?`<li class="y">✓ ${s.f} fits: “${plain(x)}”</li>`:`<li class="n">✗ ${x.why(s)}. Your test showed: “${plain(x)}”</li>`).join('')}</ul>`;
+  return miss(`🔎 ${s.who} has an alibi${C.hours0!=null?` (−${COST.warrant} hours)`:''}. `+(bad?`${s.f} does not match ${bads.length>1?bads.length+' of your tests':evs.length>1?'one of your tests':'your test'}.${list}`:`${s.f} fits every test you have run, but so does at least one other suspect. Run another test to tell them apart.`))}}
 function hint(){if(state.done)return;let h;const lab=C.stage&&C.stage.pending?`For the crime lab question: ${C.stage.ev.tip}<br>`:'';
  if(C.phase==='leg'){const heard=C.legs[C.leg].clues.filter((c,i)=>C.heard[i]);
   h=heard.length?`How to use your clue${heard.length>1?'s':''}:<ul>${heard.map(c=>`<li>${c.tip}</li>`).join('')}</ul>${heard.length<3?'Still more than one choice? Ask another witness.':'Find the one box that fits all three.'}`:'Tap a witness card to hear a clue. Then tap 💡 Hint again to see how to use it.'}
@@ -710,7 +755,8 @@ function checkShow(){check();revealFb()}
 function nextFocus(){nextStep();goTop()}
 $('checkBtn').onclick=checkShow;$('hintBtn').onclick=hint;$('showBtn').onclick=()=>{if(!state.done){show();revealFb()}};$('newBtn').onclick=()=>{newCase();goTop()};$('nextBottom').onclick=nextFocus;
 {let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;{const lb=J.lb,pn=J.pn,wk=J.wk;J=jBlank();J.lb=lb;J.pn=pn;J.wk=wk;if(lb)lb.j=0}saveJ();   /* the week's tally and the class board entry stay: that work was done */$('resetBtn').textContent='Reset progress';renderJ();renderBook();if(locked({id:state.mode})){state.mode=MODES[0].id;newCase()}buildModes()}}
-if(!matchMedia('(max-width:1000px)').matches){$('journey').open=true}
+if(!LB.teach&&!matchMedia('(max-width:1000px)').matches){$('journey').open=true}
+$('easyBtn').onclick=easyToggle;
 /* keyboard: Enter travels / arrests (or goes on once answered) */
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target.tagName;if(/^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A)$/.test(t)||e.target.isContentEditable)return;
  if(e.key==='Enter'){e.preventDefault();state.done?nextFocus():checkShow()}});
@@ -741,16 +787,19 @@ function audit(n=300){const bad=[],note=m=>{if(bad.length<40)bad.push(m)};let ca
   q.options.filter(o=>o!==q.answer).forEach(o=>{if(!q.whyNot[o])note('mc: no whyNot for '+o)})}}
  return bad.length?bad:`OK · ${cases} cases checked`}
 
+if(QP.get('dsps')==='1'&&!ui.easy){ui.easy=true;saveUI()}easyApply();
 buildModes();buildCourses();buildRef();renderJ();renderBook();renderBoard();newCase();
-$('boardPanel').addEventListener('toggle',()=>{if($('boardPanel').open&&J.lb&&J.lb.c)lbSync(false)});
+if(LB.teach){$('boardPanel').open=true;const showT=()=>{if(window.ddView)ddView.reveal($('boardPanel'),{block:'start'})};teachLoad().then(()=>{if(document.readyState==='complete')showT();else addEventListener('load',showT)})}
+$('boardPanel').addEventListener('toggle',()=>{if($('boardPanel').open&&!LB.teach&&J.lb&&J.lb.c)lbSync(false)});
 /* First-time tour (tour.v2.js): runs once for a new student, never in a small frame; 🧭 Tour replays it. */
 const TOUR_STEPS=[
  ['#coursePick','Pick your class first.'],
+ ['#easyBtn','♿ Support makes the text larger, turns the clock off in every case, and adds a 🔊 Read aloud button.'],
  ['#modes','Pick a case. Start with Detective Training: no clock, and every clue comes with a note. 📅 Daily Case is new every day. 🧊 Cold Cases bring back what you missed.'],
  ['#labBox','🧪 The thief left a sample. Pick one test, watch it, then say what it means. You need the results for the arrest.'],
  ['#witnesses','Tap a witness to hear a clue about the next element. On the clock, each one costs 1 hour.'],
  ['#map','This periodic table is your map. Tap the one element that fits all the clues.'],
- ['#btnRow','Travel there, get a free 💡 Hint, or 👀 Show answer (no point). A wrong trip costs 4 hours.'],
+ ['#btnRow','Travel there, get a free 💡 Hint, or 👀 Show answer (no point). A wrong trip costs 4 hours, and you see which clue the element did not fit.'],
  ['#refPanel','The Detective\'s Handbook has the rule behind every clue and lab test.'],
  ['#bookPanel','📒 Every thief you catch goes in your Case Book. Catch all 10 to open the final case.'],
  ['#logPanel','📋 Your week: cases closed, a code to send your instructor, and a skill report that shows what to practice.'],

@@ -2,8 +2,12 @@
 
 A detective chase across the periodic table. Live at https://itsdrdan.github.io/periodicpursuit/
 
-Current version: 1.2
+Current version: 1.3
 
+- v1.3: three additions.
+  - **Why-not list.** A wrong trip now lists every clue the student has heard, marked ✗ with the reason the picked element fails it or ✓ when it fits. A wrong arrest does the same for every lab test. Every failed clue or test counts as a miss for that skill (before, only the first one did).
+  - ♿ **Support mode** (button next to Tour, or `?dsps=1`): larger text, no clock in any case, and a 🔊 Read aloud button that reads the clues heard so far, the lab question or the test results. Stored in `ui.easy`. Copied from Mole-ky Way!.
+  - 📋 **Instructor view** (`?teach=<class code>`), copied from Mole-ky Way!: this week and the three before it from the class board (nicknames and weekly XP only), plus student links. It writes nothing. The board cannot hold skills, so the per-skill view is the Professor Hub link; for that, each stop is now logged to track.js under a skill name (the missed clue, or the first clue when right) and each lab question under its test.
 - v1.2: three reasons to come back.
   - 📋 **Case report and 🧊 Cold Cases.** The game now keeps right and wrong counts for every clue type and lab test (`J.sk`). A miss is a wrong trip that breaks a clue the student heard, a wrong first answer to a lab question, a wrong arrest that breaks a test result, or Show answer. Every case ends with a report of the skills missed. Cold Cases (Practice, 3 stops, no clock) builds its clues from the missed skills and asks for the missed lab tests; with no misses it uses the skills practiced least. A miss adds 2 to a skill's practice debt and a right answer pays back 1, so a skill leaves Cold Cases after it is answered right about twice.
   - 📅 **Daily Case.** One 4-stop, 36-hour case a day, the same for everyone in the same course (the random generator is seeded with the date). Solving it without Show answer gives +20 XP and a day streak. It can be replayed for practice; only the first solve counts.
