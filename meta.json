@@ -6,7 +6,7 @@
     "CHEM 3A": "Chapter 2: Atomic Structure (periodic table, protons/neutrons/electrons, ions) and Chapter 4: Compounds and Chemical Bonds; lab tests from Chapter 10 (electrolytes) and Chapter 12 (acids and bases)",
     "CHEM 1A": "Chapter 2: Atoms, Molecules, and Ions; Chapter 6: Electronic Structure and Periodic Properties; Chapter 4 (electrolytes, acids and bases)"
   },
-  "description": "A detective chase across the periodic table (original design). A masked raccoon from the Free Radicals gang steals something from the chemistry department and rides the Electron Express from element to element. At each stop, three witnesses give clues about the next element (period, group or family, valence electrons and Lewis dots, protons, mass number and neutrons, atomic mass, ion charge, ionic formulas, noble-gas electron counts, metal/nonmetal/metalloid, state, diatomic; CHEM 1A adds configurations, unpaired electrons and atomic radius). The student taps the one element that fits all the clues on a periodic table map. Crime lab bench: the thief leaves a sample at each stop, and the student picks one test to run (add water, conductivity bulb, litmus, flame test, acid drop), watches it, and says what the result means. At the last stop the student names the thief from a lineup of 10 substances, and can run more tests for 2 hours each. Case Book: every thief caught is filed with its test results; catching all 10 opens the final case against the ringleader, The Catalyst. Modes: Detective Training (no clock, a note on every clue), Case Files (4 stops, 36 hours), Chief's Challenge (5 stops, tougher clues) and The Ringleader (6 stops). Wrong picks explain which clue or test the element or substance fails. Hints, Show answer, XP, ranks and badges, tour, Present to class.",
+  "description": "A detective chase across the periodic table (original design). A masked raccoon from the Free Radicals gang steals something from the chemistry department and rides the Electron Express from element to element. At each stop, three witnesses give clues about the next element (period, group or family, valence electrons and Lewis dots, protons, mass number and neutrons, atomic mass, ion charge, ionic formulas, noble-gas electron counts, metal/nonmetal/metalloid, state, diatomic; CHEM 1A adds configurations, unpaired electrons and atomic radius). The student taps the one element that fits all the clues on a periodic table map. Crime lab bench: the thief leaves a sample at each stop, and the student picks one test to run (add water, conductivity bulb, litmus, flame test, acid drop), watches it, and says what the result means. At the last stop the student names the thief from a lineup of 10 substances, and can run more tests for 2 hours each. Case Book: every thief caught is filed with its test results; catching all 10 opens the final case against the ringleader, The Catalyst. A case report after every case lists the skills missed, and Cold Cases builds new cases from them. The Daily Case is the same for everyone each day, with a day streak. The Detective's Log shows the week's tally, a proof-of-practice code and a skill report, and a class board shows the class top 10 by weekly XP with a team goal. Modes: Detective Training (no clock, a note on every clue), Case Files (4 stops, 36 hours), Chief's Challenge (5 stops, tougher clues) and The Ringleader (6 stops). Wrong picks explain which clue or test the element or substance fails. Hints, Show answer, XP, ranks and badges, tour, Present to class.",
   "icon": "periodic",
   "tags": [
     "chemistry",
@@ -23,7 +23,7 @@
     "detective",
     "mystery"
   ],
-  "version": "1.1",
+  "version": "1.2",
   "status": "working",
   "provides": [
     {
@@ -40,6 +40,21 @@
       "what": "Tappable main-group periodic table map (8 columns, fits a phone at 37 x 50 px per box) with metal/metalloid/nonmetal colors",
       "where": "index.html (mapHTML, drawMap, .map/.el CSS)",
       "use": "Copy when a game needs a periodic table students can tap on a phone"
+    },
+    {
+      "what": "Skill tracking with a case report and a weak-spot mode: right/wrong per clue type and per lab test, a practice debt that a miss raises and a right answer pays down, and a case builder that prefers the owed skills",
+      "where": "index.html (SKN, sk, reportHTML, weakKeys, coldPlan, pickClues want argument, renderSkills)",
+      "use": "Copy the pattern for any game that wants missed skills to come back on purpose"
+    },
+    {
+      "what": "Date-seeded daily case: a seeded random generator swapped in while the case is built, so every student gets the same case on the same day, with a day streak",
+      "where": "index.html (RAND, seeded, hash, makeCase, J.daily)",
+      "use": "Route every random call in a generator through RAND, then seed it with the date and course"
+    },
+    {
+      "what": "Class board and proof-of-practice code, copied from Mole-ky Way! with the board stored under mwboards/pp-<class> so no new Firebase rules were needed",
+      "where": "index.html (LB, lbSync, renderBoard, teamNow; PF_F, pfCode, pfRead, renderProof)",
+      "use": "A third game should move these into one shared file in games/brand instead of copying again"
     }
   ]
 }
