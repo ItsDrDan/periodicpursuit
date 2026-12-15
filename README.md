@@ -2,8 +2,15 @@
 
 A detective chase across the periodic table. Live at https://itsdrdan.github.io/periodicpursuit/
 
-Current version: 1.5
+Current version: 1.6
 
+- v1.6: scenes, animations and sound, all for show only (no change to answers, the clock or tracking).
+  - 🎬 **Opening scene** for each case (`cutOpen`): a night station drawn in code as one side-view picture (`sceneArt`): the thief slips out of the building, the alarm lamp flashes, the thief runs to the train car, and the Electron Express pulls out with its wheels turning. Typed captions. The full scene plays the first time in each mode; after that a 2 second shot of the train at full speed. Tap the scene or Skip to end it. No scene on page load.
+  - 🚆 **Travel animation** (`fxTravel`): a small side-view engine rides a track laid under the row to the element that was picked, then the pick is checked (a ? pops up at a wrong stop).
+  - 🚨 **Arrest scene** (`cutArrest`): spotlight, mugshot and a CAUGHT! stamp; The Catalyst also gets the evidence jar. A wrong suspect card shakes.
+  - Game feel: witness lines type out, the clock chip ticks when hours come off, buttons press in.
+  - 🔇 **Sound** button (off by default, three settings: off, sound effects, effects + chase music). Everything is made in code with Web Audio (`SND`); the tune is an original 32-step loop.
+  - Scenes and animations are off in ♿ Support, with the reduced-motion setting, in Present to class, and when 🎬 Scenes is turned off under More tips. The scene box is in the page flow (not a fixed overlay) so it works inside Canvas.
 - v1.5: painted art. 19 pictures in `assets/` (256 px WebP, logo also 512 px): the logo, 10 suspect mugshots, The Catalyst, three mode pictures, the Electron Express and two badges. They show in the header, the lineup (now on phones too), the Case Book, the arrest message, the mode cards (Detective Training, Case Files, Chief’s Challenge, The Ringleader), the Travel button and the Full Case Book and Caught the Catalyst badges. Daily Case and Cold Cases keep their emoji. `ART`, `MODE_ART` and `pic()` near the top of the script control this.
 - v1.4: two additions, and the game is now in the question bank skill map.
   - 🔁 **Second chance.** After a wrong trip, the next stop marks one witness 🔁: a free clue on the skill that was missed (an existing witness with that skill, or a fourth witness added for it). Hearing it and travelling right on the first try wins back the 4 hours and counts as a right answer for that skill. If the skill cannot apply to the next element, the next missed skill is tried, or it carries to the stop after (`C.again`, `againClue`).

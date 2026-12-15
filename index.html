@@ -160,6 +160,65 @@ body.big .prompt{font-size:23px;line-height:1.4}body.big .brief,body.big .wit,bo
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50}.toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(calc(var(--ddVh,1vh)*105)) rotate(720deg)}}
 @media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "book" "log" "board" "jour" "vid"}}
+/* ---------- v1.6 scenes, travel animation and game feel ---------- */
+.scene{position:relative;aspect-ratio:16/10;width:100%;max-width:560px;margin:10px auto;border-radius:16px;overflow:hidden;background:linear-gradient(#10163a,#272c6a 62%,#3a3472);cursor:pointer;color:#fff;border:3px solid #1b1f44;user-select:none;-webkit-user-select:none}
+.scene.boss{background:linear-gradient(#1c0f3a,#3d1f72 62%,#5a2c8f)}.scene.day{background:linear-gradient(#bfe6fb,#e9f6ff 62%,#fff6da)}
+.scene::before,.scene::after{content:"";position:absolute;left:0;right:0;height:7%;background:#05060f;z-index:5}.scene::before{top:0}.scene::after{bottom:0}
+.sc-in{position:absolute;left:0;top:0;width:100%;height:100%}
+@supports not (aspect-ratio:1){.scene{height:0;padding-top:min(62.5%,350px)}}
+.sc-stars{position:absolute;left:0;top:0;width:100%;height:56%;background-image:radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#ffe9a8 1px,transparent 1.6px);background-size:46px 38px,71px 57px;background-position:7px 9px,29px 21px;opacity:.75;animation:twinkle 1.6s steps(2) infinite}
+.sc-title{position:absolute;top:11%;left:0;right:0;text-align:center;font:900 clamp(12px,3.4vw,19px)/1.1 "Courier New",ui-monospace,monospace;letter-spacing:.18em;color:#f7d37a;text-shadow:2px 2px 0 #05060f}
+.sc-cap{position:absolute;left:0;right:0;bottom:7%;min-height:23%;padding:8px 84px 8px 12px;background:rgba(6,8,26,.92);border-top:3px solid #f0cf86;font:700 clamp(13px,3.5vw,17px)/1.35 "Courier New",ui-monospace,monospace;color:#fff;z-index:4;text-align:left}
+.sc-cap::after{content:"▮";margin-left:2px;animation:blink .7s steps(2) infinite;color:#f7d37a}
+.sc-skip{position:absolute;bottom:9%;right:8px;z-index:6;min-height:32px;padding:4px 10px;border-radius:999px;border:2px solid #ffffff80;background:#05060fb0;color:#fff;font:800 13px/1 inherit;cursor:pointer}
+.sc-act{position:absolute;bottom:37%;width:22%;z-index:2}.sc-act img{display:block;width:100%;height:auto}
+.sc-bang{position:absolute;top:17%;left:19%;transform:translateX(-50%);font:900 clamp(34px,11vw,64px)/1 "Courier New",monospace;color:#ff6b5e;text-shadow:3px 3px 0 #05060f;opacity:0;animation:sc-pop .5s 2.5s both,sc-fadeout .3s 3.5s forwards;z-index:3}
+.sc-spot{position:absolute;left:0;top:0;width:100%;height:100%;background:radial-gradient(circle at 50% 44%,#fff8d6 0 17%,#fff8d640 30%,transparent 46%);animation:fadein .5s both}
+.sc-mug{left:36%;width:28%;bottom:34%;animation:sc-zoom .6s .25s cubic-bezier(.2,1.6,.4,1) both}
+.sc-stamp{position:absolute;left:66%;top:57%;z-index:3;padding:2px 12px;border:5px solid #e0392b;border-radius:10px;color:#e0392b;background:#fff8f0e0;font:900 clamp(17px,5.2vw,30px)/1.1 "Courier New",monospace;letter-spacing:.06em;transform:translate(-50%,-50%) rotate(-12deg);opacity:0;animation:sc-stamp .32s 1.15s cubic-bezier(.3,1.4,.5,1) both}
+.sc-jar{left:39%;width:22%;bottom:36%;opacity:0;animation:sc-drop .6s 2.5s cubic-bezier(.3,1.4,.5,1) both}.sc-mug.out{animation:sc-zoom .6s .25s cubic-bezier(.2,1.6,.4,1) both,sc-fadeout .4s 2.3s forwards}
+.sc-stamp.out{animation:sc-stamp .32s 1.15s cubic-bezier(.3,1.4,.5,1) both,sc-fadeout .4s 2.3s forwards}
+#practice.cutting>#qArea,#practice.cutting>#btnRow,#practice.cutting>#hintBox,#practice.cutting>#fb,#practice.cutting>#nextBottom{display:none!important}
+#practice.fxbusy #qArea,#practice.fxbusy #btnRow{pointer-events:none}
+.map{position:relative}
+.fxq{position:absolute;z-index:7;margin:-46px 0 0 -14px;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid #e0675a;color:#e0675a;font:900 18px/22px system-ui,sans-serif;text-align:center;pointer-events:none;animation:sc-pop .35s both}
+.el.fxno{animation:fxshake .4s}.el.fxyes{animation:fxhit .5s}.sus.fxno{animation:fxshake .45s}
+.btn:active,.mode:active,.el:active,.sus:active,.wit:active,.tbtn:active,.ich:active{transform:translateY(2px) scale(.98)}
+body.fx .brief{animation:fxslide .35s ease-out both}body.fx .wit.fresh{animation:fxwit .4s cubic-bezier(.3,1.5,.5,1)}body.fx .el.sel{animation:fxsel .22s}
+body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:-20px 0 0 6px;font-weight:900;color:#c0463a;pointer-events:none;animation:rise .9s ease-out both}
+@keyframes twinkle{50%{opacity:.4}}@keyframes blink{50%{opacity:0}}
+@keyframes sc-bob{to{transform:translateY(-6%)}}@keyframes sc-pop{0%{opacity:0;transform:translateX(-50%) scale(.2)}70%{opacity:1;transform:translateX(-50%) scale(1.25)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+.fxq{animation-name:fxqpop}@keyframes fxqpop{0%{opacity:0;transform:scale(.2)}70%{transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+
+@keyframes sc-zoom{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}@keyframes sc-stamp{from{opacity:0;transform:translate(-50%,-50%) rotate(-12deg) scale(3.2)}to{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}}
+@keyframes sc-drop{from{opacity:0;transform:translateY(-140%)}to{opacity:1;transform:none}}@keyframes sc-fadeout{to{opacity:0}}
+@keyframes fxshake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}@keyframes fxhit{40%{transform:scale(1.18)}}
+@keyframes fxslide{from{opacity:0;transform:translateY(-8px)}}@keyframes fxwit{from{transform:scale(.96);opacity:.4}}@keyframes fxsel{from{transform:scale(1.14)}}@keyframes fxtick{30%{transform:scale(1.12) rotate(-2deg);background:#ffe3df}}
+
+/* the drawn scene: station, thief and train */
+.sc-svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.scene.boss .sc-sky rect:first-child,.scene.boss .sc-sky rect:nth-child(4n+1){fill:#2a1658}
+.whl{animation:whl .26s linear infinite}.full .whl{animation-delay:4.8s}@keyframes whl{to{stroke-dashoffset:-11px}}
+.puff{opacity:0;animation:puff 1s ease-out infinite}@keyframes puff{0%{opacity:0;transform:translate(0,4px)}18%{opacity:.9}100%{opacity:0;transform:translate(-20px,-22px)}}
+.sc-beam{opacity:.15}.sc-peek{opacity:0}.full .sc-peek{animation:sc-show .25s 3.95s forwards}@keyframes sc-show{to{opacity:1}}.chase .sc-peek{opacity:1}
+.sc-doorlit{opacity:0;animation:sc-door 3s .15s both}@keyframes sc-door{12%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.sc-lampglow{opacity:0;animation:sc-alarm .32s 2.5s steps(2) 8}@keyframes sc-alarm{50%{opacity:.55}}.sc-lamp{animation:sc-lampon .01s 2.5s forwards}@keyframes sc-lampon{to{fill:#ff5a4a}}
+.sc-run{opacity:0;animation:sc-thief 3.75s linear both,sc-fadeout .01s 3.8s forwards}
+@keyframes sc-thief{0%{opacity:0;transform:translate(6px,0)}7%{opacity:1;transform:translate(9px,0)}44%{opacity:1;transform:translate(34px,0)}66%{opacity:1;transform:translate(34px,0)}69%{opacity:1;transform:translate(34px,-7px)}72%{opacity:1;transform:translate(34px,0)}88%{opacity:1;transform:translate(66px,0)}94%{opacity:1;transform:translate(80px,-7px)}100%{opacity:1;transform:translate(92px,0)}}
+.sc-hop{animation:sc-step .3s ease-in-out infinite alternate}@keyframes sc-step{to{transform:translateY(-1.6px)}}
+.leg.la{animation:lega .3s steps(1) infinite}.leg.lb{animation:legb .3s steps(1) infinite}@keyframes lega{0%{opacity:1}50%{opacity:0}}@keyframes legb{0%{opacity:0}50%{opacity:1}}
+.full .sc-trn{animation:sc-idle .5s 0s steps(2) 9,sc-depart 2.7s 4.8s cubic-bezier(.55,0,.9,.55) both}@keyframes sc-idle{50%{transform:translateY(-.7px)}}@keyframes sc-depart{from{transform:translate(0,0)}to{transform:translate(310px,0)}}
+.chase .sc-trn{animation:sc-rock .2s ease-in-out infinite alternate}@keyframes sc-rock{to{transform:translateY(-1.2px)}}
+.chase .sc-sky{animation:sc-skyscroll 2.6s linear infinite}@keyframes sc-skyscroll{to{transform:translate(-182px,0)}}
+.chase .sc-ties{animation:sc-tiescroll .1s linear infinite}@keyframes sc-tiescroll{to{transform:translate(-16px,0)}}
+.chase .sc-lines{opacity:.5;animation:sc-linescroll .5s linear infinite}@keyframes sc-linescroll{to{transform:translate(-340px,0)}}
+.chase .puff{animation-duration:.6s}.chase .puff{animation-name:puffgo}@keyframes puffgo{0%{opacity:0;transform:translate(0,4px)}18%{opacity:.9}100%{opacity:0;transform:translate(-58px,-12px)}}
+.sc-desk{position:absolute;left:31%;width:38%;bottom:30%;height:6.5%;border-radius:6px 6px 0 0;background:#7a4f2e;border:3px solid #3d2613;border-bottom:0;opacity:0;animation:sc-show .3s 2.35s forwards;z-index:1}
+/* the trip on the map */
+.fxtrack{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:5;pointer-events:none;animation:fadein .18s both;opacity:.9}
+.fxtrain{position:absolute;left:0;top:0;width:46px;height:29px;margin:-29px 0 0 -23px;z-index:6;pointer-events:none;transition:transform .9s cubic-bezier(.5,0,.3,1);will-change:transform;filter:drop-shadow(0 2px 2px #0005)}
+.fxtilt{display:block;width:100%;height:100%;transform-origin:50% 100%}.fxtrain svg{display:block;width:100%;height:100%;overflow:visible}
+.fxtrain .puff{animation-name:puffgo;animation-duration:.55s}.fxtrain.stop .whl,.fxtrain.stop .puff{animation-play-state:paused}
 @media(max-width:700px){.app{padding:10px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:64px;flex-basis:64px}.stats{width:100%}.stat{flex:1}
  .btnrow{grid-template-columns:1fr 1fr}.btnrow #checkBtn{grid-column:1/-1}.toprow h2{font-size:23px}.prompt{font-size:18px}
  #practice{padding:14px 10px}.stage{grid-template-columns:104px 1fr}.tbtn{font-size:11.5px}.wits{grid-template-columns:1fr}.wit{min-height:52px}.lineup{gap:6px}.sus{grid-template-columns:38px 1fr;column-gap:6px;padding:7px 8px}.sus .mug .mugimg{width:38px;height:38px}.map{gap:2px;grid-template-columns:13px repeat(2,minmax(0,1fr)) 6px repeat(6,minmax(0,1fr))}.el .s{font-size:16px}}
@@ -179,7 +238,7 @@ body.big .prompt{font-size:23px;line-height:1.4}body.big .brief,body.big .wit,bo
 <div class="logo" aria-hidden="true"><img src="assets/logo.webp" srcset="assets/logo-512.webp 2x" width="96" height="96" alt=""></div>
 </section>
 <ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Ask the witnesses</span></li><li><i>2</i><span>Tap the element, then <b>Travel</b></span></li><li><i>3</i><span>Run lab tests, then <b>arrest</b></span></li></ol>
-<div class="dd-help"><span id="tourSlot"></span><button type="button" class="dd-btn-quiet" id="easyBtn" aria-pressed="false">♿ Support</button><details class="dd-tips"><summary>More tips</summary><ul>
+<div class="dd-help"><span id="tourSlot"></span><button type="button" class="dd-btn-quiet" id="easyBtn" aria-pressed="false">♿ Support</button><button type="button" class="dd-btn-quiet" id="sndBtn" aria-pressed="false">🔇 Sound</button><details class="dd-tips"><summary>More tips</summary><ul>
  <li>New here? Start with <b>Detective Training</b>: no clock, and every clue comes with a note.</li>
  <li>Each witness costs 1 hour. A trip costs 3. A wrong trip costs 4.</li>
  <li><b>💡 Hint</b> explains the clues you have heard. <b>👀 Show answer</b> earns no point.</li>
@@ -188,13 +247,16 @@ body.big .prompt{font-size:23px;line-height:1.4}body.big .brief,body.big .wit,bo
  <li>📅 The Daily Case is the same for everyone and new each day. 🧊 Cold Cases bring back the skills you missed.</li>
  <li>📋 The Detective's Log has your week, a code to send your instructor, and your skill report.</li>
  <li>♿ <b>Support</b> makes the text larger, turns the clock off and adds a Read aloud button.</li>
- <li>🔁 After a wrong trip, one witness at the next stop has a free clue on the skill you missed. Use it right to win back 4 hours.</li></ul></details></div>
+ <li>🔁 After a wrong trip, one witness at the next stop has a free clue on the skill you missed. Use it right to win back 4 hours.</li>
+ <li>🎬 Each case opens with a short scene, and the Electron Express rolls across the map when you travel. Tap a scene to skip it. <button type="button" class="linkbtn" id="fxBtn" aria-pressed="true">🎬 Scenes: on</button></li>
+ <li>🔇 <b>Sound</b> is off until you turn it on. Tap it once for sound effects, twice to add the chase music.</li></ul></details></div>
 <nav class="modes" id="modes" aria-label="Choose a mode"></nav>
 <div class="main">
 <section class="card" id="practice">
  <div class="toprow"><h2 id="modeTitle">Mode</h2><button type="button" class="dd-btn-quiet" id="newBtn">New case ↻</button><div class="stats">
   <span class="stat s1"><b id="nCorrect">0</b><small>✅ Correct</small></span><span class="stat s2"><b id="nStreak">0</b><small>🔥 Streak</small></span><span class="stat s3"><b id="nAssist">0</b><small>👀 Assisted</small></span>
   </div></div>
+ <div class="scene hidden" id="scene"></div>
  <div id="qArea"></div>
  <div class="btnrow dd-answer" id="btnRow"><button class="btn dd-btn" id="checkBtn"><img class="pic" src="assets/train.webp" alt=""> Travel there</button><button class="btn dd-btn-soft dd-hint" id="hintBtn">💡 Hint</button><button class="btn dd-btn-soft dd-show" id="showBtn">👀 Show answer</button></div>
  <div class="hintbox" id="hintBox"></div><div class="fb" id="fb" role="status" aria-live="polite"></div>
@@ -440,6 +502,123 @@ function makeCase0(modeId,course){const m=MODES.find(x=>x.id===modeId),pool=pool
 /* ============================ ENGINE ============================ */
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let ui={};try{ui=JSON.parse(localStorage.getItem(GAME_KEY+'-ui')||'{}')}catch(e){}
+/* ---------- v1.6: scenes, travel and arrest animations, sound ----------
+   All of this is for show only: the case is already built and drawn before a scene plays, and every scene ends by itself
+   (or on a tap), so nothing here changes an answer, the clock or the tracking.
+   Off when: 🎬 Scenes is turned off, ♿ Support is on, the device asks for reduced motion, or Present to class is running. */
+const FX={t:0,ty:0,timers:[],done:null,busy:0,ready:false,h:null};
+const fxOn=()=>ui.fx!==false&&!ui.easy&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]present\b/.test(location.search)&&!document.querySelector('.cgp-stage,.cgp-on');
+function fxApply(){document.body.classList.toggle('fx',fxOn());const b=$('fxBtn');if(b){b.textContent=ui.fx===false?'🎬 Scenes: off':'🎬 Scenes: on';b.setAttribute('aria-pressed',ui.fx!==false)}}
+const fxAt=(ms,fn)=>FX.timers.push(setTimeout(fn,ms));
+function fxType(text,snd){clearInterval(FX.ty);const c=$('scCap');if(!c)return;let i=0;c.textContent='';FX.ty=setInterval(()=>{i+=2;c.textContent=text.slice(0,i);if(snd!==false&&i%6===0)SND.p('type');if(i>=text.length)clearInterval(FX.ty)},34)}
+function endScene(){clearTimeout(FX.t);FX.timers.forEach(clearTimeout);FX.timers=[];clearInterval(FX.ty);const s=$('scene');if(!s||s.classList.contains('hidden'))return;
+ s.className='scene hidden';s.innerHTML='';$('practice').classList.remove('cutting');const d=FX.done;FX.done=null;if(d)try{d()}catch(e){}}
+function playScene(kind,html,ms,done){endScene();const s=$('scene');if(!s){if(done)done();return}
+ s.className='scene '+kind;s.innerHTML=`<div class="sc-in">${html}<div class="sc-cap" id="scCap"></div></div><button type="button" class="sc-skip" id="scSkip">Skip ▸▸</button>`;
+ $('practice').classList.add('cutting');FX.done=done||null;FX.t=setTimeout(endScene,ms);s.onclick=endScene;
+ if(window.ddView)ddView.toQuestion($('practice'),{behavior:'auto'})}
+/* the scene art is drawn in code as one side-view picture (viewBox 320 x 200), so the train, the thief and the station move as real things on a track, not as round badges */
+const K='stroke="#10163a" stroke-width="1.6" stroke-linejoin="round"';
+const WHL=x=>`<circle cx="${x}" cy="-6.5" r="6.5" fill="#1b1f44" stroke="#0b0e26" stroke-width="1.5"/><circle class="whl" cx="${x}" cy="-6.5" r="3.5" fill="none" stroke="#f7d37a" stroke-width="2.2" stroke-dasharray="5.5 5.5"/><circle cx="${x}" cy="-6.5" r="1.3" fill="#f7d37a"/>`;
+const PUFFS=[0,1,2].map(i=>`<circle class="puff" cx="${55.5-i}" cy="-50" r="${4+i*1.3}" fill="#e8ecf6" style="animation-delay:${(i*.33).toFixed(2)}s"/>`).join('');
+const ENG=`<g class="eng">${PUFFS}<polygon points="66,-13 79,-1 66,-1" fill="#e0564a" ${K}/><rect x="4" y="-14" width="64" height="6" rx="2" fill="#1b1f44"/><rect x="28" y="-33" width="38" height="20" rx="7" fill="#2aa7a0" ${K}/><rect x="34" y="-26" width="27" height="3" fill="#f7d37a"/><rect x="6" y="-43" width="24" height="30" rx="2" fill="#2aa7a0" ${K}/><rect x="3" y="-47" width="30" height="6" rx="2" fill="#e0564a" ${K}/><rect x="11" y="-38" width="14" height="12" rx="2" fill="#ffe9a8" ${K}/><rect x="51" y="-45" width="9" height="13" fill="#1b1f44"/><rect x="49" y="-48" width="13" height="4" rx="1" fill="#e0564a" ${K}/><circle cx="42" cy="-34" r="5" fill="#f7d37a" ${K}/><circle cx="66" cy="-24" r="3.2" fill="#fff6c9" ${K}/>${WHL(16)}${WHL(36)}${WHL(54)}<path class="rod" d="M16 -6.5H54" stroke="#c9d2ff" stroke-width="2" stroke-linecap="round"/></g>`;
+const CAR=`<g class="car"><path d="M-5 -9H7" stroke="#1b1f44" stroke-width="3"/><rect x="-58" y="-14" width="54" height="6" rx="2" fill="#1b1f44"/><rect x="-58" y="-39" width="54" height="27" rx="3" fill="#f0b84c" ${K}/><rect x="-61" y="-43" width="60" height="5" rx="2" fill="#e0564a" ${K}/><rect x="-58" y="-18" width="54" height="3" fill="#e0564a"/><rect x="-52" y="-34" width="18" height="13" rx="2" fill="#ffe9a8" ${K}/><rect x="-28" y="-34" width="18" height="13" rx="2" fill="#ffe9a8" ${K}/><g class="sc-peek"><path d="M-51 -21.6v-5q8-8 16 0v5z" fill="#8d93a8"/><rect x="-50" y="-30" width="14" height="4.6" rx="2" fill="#2a2d45"/><circle cx="-46.2" cy="-27.7" r="1.5" fill="#fff"/><circle cx="-39.8" cy="-27.7" r="1.5" fill="#fff"/></g>${WHL(-46)}${WHL(-16)}</g>`;
+/* the thief: a plain grey raccoon with a sack (purple for The Catalyst), so the scene never shows which suspect it is */
+const thiefArt=boss=>{const a=boss?'#8a63c9':'#8d93a8',b=boss?'#a98be0':'#a9afc2';return `<path d="M8 -12q-12 -2 -9 -16q6 6 12 8z" fill="${a}" ${K}/><path d="M0 -22l5 3M1 -16l6 1" stroke="#2a2d45" stroke-width="2.4" fill="none"/><circle cx="11" cy="-23" r="8" fill="#c9a66b" ${K}/><path d="M11 -31l3 -4" stroke="#10163a" stroke-width="2" stroke-linecap="round"/><path class="leg la" d="M14 -7l-5 7M22 -7l6 7" stroke="#2a2d45" stroke-width="3.6" stroke-linecap="round"/><path class="leg lb" d="M15 -7l2 7M21 -7l-1 7" stroke="#2a2d45" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="18" cy="-13" rx="10" ry="8" fill="${a}" ${K}/><path d="M22 -28l1 -7 5 4zM30 -30l5 -5 1 7z" fill="${a}" ${K}/><circle cx="28" cy="-22" r="8" fill="${b}" ${K}/><path d="M21.5 -24.5q7.5 -4 14.5 0l-1 4.4q-6 -3 -12.5 0z" fill="#2a2d45"/><circle cx="31" cy="-22.6" r="1.5" fill="#fff"/><circle cx="36" cy="-19" r="1.4" fill="#10163a"/>`};
+const SKY_H=[30,44,24,38,50,28,40];
+const skyline=n=>Array.from({length:n},(_,i)=>{const h=SKY_H[i%7],x=i*26,y=112-h;return `<rect x="${x}" y="${y}" width="22" height="${h}" fill="#1a2050"/><rect x="${x+4}" y="${y+5}" width="4" height="4" fill="#f7d37a" opacity="${i%3?'.75':'.25'}"/><rect x="${x+13}" y="${y+5}" width="4" height="4" fill="#f7d37a" opacity="${i%2?'.2':'.7'}"/><rect x="${x+4}" y="${y+14}" width="4" height="4" fill="#f7d37a" opacity="${i%4?'.25':'.8'}"/>`}).join('');
+const sleepers=(n,y)=>Array.from({length:n},(_,i)=>`<rect x="${i*16}" y="${y}" width="9" height="3" fill="#3a4170"/>`).join('');
+/* shot: 'full' = the station at night (thief leaves the building, runs to the train, the train pulls out); 'chase' = the train at full speed */
+function sceneArt(shot,boss){const chase=shot==='chase',tiles=Array.from({length:23},(_,i)=>`<rect x="${i*14}" y="108" width="13" height="18" fill="${['#cfe4f7','#d9efd9','#fff0c2'][i%3]}"/>`).join('');
+ return `<svg class="sc-svg ${chase?'chase':'full'}" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="272" cy="46" r="11" fill="#fff3c4"/><circle cx="268" cy="43" r="2.2" fill="#e6d79a"/><circle cx="276" cy="50" r="1.6" fill="#e6d79a"/>
+<g class="sc-sky">${skyline(chase?28:14)}</g>
+${chase?'<rect x="0" y="112" width="320" height="14" fill="#141a44"/>':`<rect x="0" y="106" width="320" height="2.5" fill="#0b0e26"/>${tiles}
+<rect x="0" y="56" width="46" height="70" fill="#2b3170" ${K}/><rect x="-2" y="52" width="52" height="6" fill="#1b1f44"/><rect x="9" y="86" width="26" height="40" rx="2" fill="#0b0e26"/><rect class="sc-doorlit" x="11" y="88" width="22" height="38" rx="1" fill="#ffe9a8"/><circle class="sc-lampglow" cx="22" cy="74" r="15" fill="#ff5a4a"/><circle class="sc-lamp" cx="22" cy="74" r="4.5" fill="#5a2330" ${K}/>
+<polygon points="69,79 82,79 100,126 51,126" fill="#fff3b0" opacity=".14"/><rect x="74" y="78" width="3" height="48" fill="#0b0e26"/><rect x="67" y="74" width="17" height="5" rx="2" fill="#0b0e26"/>
+<rect x="284" y="96" width="3" height="30" fill="#0b0e26"/><rect x="257" y="80" width="58" height="17" rx="3" fill="#f7d37a" ${K}/><text x="286" y="92.5" text-anchor="middle" font-family="Courier New,monospace" font-weight="900" font-size="8.5" fill="#10163a">e⁻ EXPRESS</text>`}
+<rect x="0" y="126" width="320" height="22" fill="#0b0e26"/><g class="sc-ties">${sleepers(chase?42:21,129)}</g><rect x="0" y="125.4" width="320" height="2" fill="#9aa3c7"/>
+${chase?'<g class="sc-lines"><rect x="20" y="70" width="46" height="2" fill="#fff"/><rect x="190" y="58" width="60" height="2" fill="#fff"/><rect x="120" y="98" width="38" height="2" fill="#fff"/><rect x="330" y="82" width="52" height="2" fill="#fff"/><rect x="420" y="64" width="40" height="2" fill="#fff"/></g>':`<g transform="translate(8,124)"><g class="sc-run"><g class="sc-hop">${thiefArt(boss)}</g></g></g>`}
+<g transform="translate(${chase?128:150},126)"><g class="sc-trn"><polygon class="sc-beam" points="68,-28 150,-46 150,-4 68,-20" fill="#fff6c9"/>${CAR}${ENG}</g></g></svg>`}
+const miniTrain=()=>`<svg viewBox="-2 -52 84 53" aria-hidden="true">${ENG}</svg>`;
+/* the opening of a case: the full scene the first time in each mode, a 2 second chase shot after that */
+function cutOpen(){if(!fxOn()||!FX.ready||!C||C.leg!==0||C.phase!=='leg')return;const seen=ui.cut||(ui.cut={}),boss=C.mode==='boss',m=MODES.find(x=>x.id===C.mode),place=C.place.replace(/^the /,'The '),head=`<div class="sc-stars"></div>`,title=`<div class="sc-title">${esc(m.title.toUpperCase())}</div>`;
+ if(seen[C.mode]){playScene(boss?'boss':'',head+sceneArt('chase',boss)+title,2000);fxType(`${place}. The chase is on!`,false);SND.p('go');return}
+ seen[C.mode]=1;saveUI();
+ playScene(boss?'boss':'',head+sceneArt('full',boss)+title+'<div class="sc-bang" aria-hidden="true">!</div>',7700);
+ fxType(`${place}. Late at night...`);SND.p('sneak');
+ fxAt(2500,()=>{fxType(boss?`The Catalyst took ${C.item}!`:`A masked raccoon took ${C.item}!`);SND.p('alarm')});
+ fxAt(4800,()=>{fxType('The thief jumped on the Electron Express. After them, detective!');SND.p('go')})}
+/* the arrest: spotlight, mugshot, stamp (and the evidence jar for The Catalyst) */
+function cutArrest(done){const s=C.culprit,boss=C.mode==='boss',id=boss?'boss':s.id;
+ playScene(boss?'boss':'day',`<div class="sc-spot"></div><div class="sc-title" style="color:${boss?'#f7d37a':'#2f4a6b'};text-shadow:none">THE ARREST</div><div class="sc-act sc-mug${boss?' out':''}">${pic('sus-'+id,'')}</div><div class="sc-stamp${boss?' out':''}">CAUGHT!</div>${boss?`<div class="sc-desk"></div><div class="sc-act sc-jar">${pic('badge-boss','')}</div>`:''}`,boss?4300:2700,done);
+ fxType(boss?`The Catalyst was hiding as ${s.who}...`:`Gotcha, ${s.who}!`,false);fxAt(1150,()=>SND.p('stamp'));
+ if(boss)fxAt(2500,()=>{fxType('The gold flask is sealed in evidence. Case closed!',false);SND.p('win')})}
+/* the Electron Express rolls along a track on the map to the element that was picked; then the game checks the pick */
+function fxTravel(e,right,done){const map=$('map'),to=map&&map.querySelector(`.el[data-z="${e.z}"]`);if(!to){done();return}
+ const mr=map.getBoundingClientRect(),ctr=el=>{const r=el.getBoundingClientRect();return [r.left-mr.left+r.width/2,r.bottom-mr.top+2]}   /* the track runs in the gap under the row, so it does not cross the numbers */,here=map.querySelector('.el.here'),b=ctr(to),a=here&&here!==to?ctr(here):[-34,b[1]];
+ const dx=b[0]-a[0],dy=b[1]-a[1],left=dx<0,tilt=Math.max(-26,Math.min(26,Math.atan2(dy,Math.abs(dx)||1)*180/Math.PI)),dist=Math.sqrt(dx*dx+dy*dy),ms=Math.round(Math.max(650,Math.min(1150,420+dist*3)));
+ const NS='http://www.w3.org/2000/svg',tk=document.createElementNS(NS,'svg');tk.setAttribute('class','fxtrack');tk.setAttribute('aria-hidden','true');
+ tk.innerHTML=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#7d86ad" stroke-width="6" stroke-dasharray="2.5 5" fill="none"/><path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#3a4170" stroke-width="2" fill="none"/><circle cx="${b[0]}" cy="${b[1]}" r="4.5" fill="#f7d37a" stroke="#3a4170" stroke-width="2"/>`;map.appendChild(tk);
+ const t=document.createElement('span');t.className='fxtrain';t.style.transitionDuration=ms+'ms';t.innerHTML=`<span class="fxtilt" style="transform:${left?'scaleX(-1) ':''}rotate(${tilt.toFixed(1)}deg)">${miniTrain()}</span>`;t.style.transform=`translate(${a[0]}px,${a[1]}px)`;map.appendChild(t);SND.p('go');
+ const clear=()=>{t.remove();tk.remove()};
+ setTimeout(()=>{if(t.isConnected)t.style.transform=`translate(${b[0]}px,${b[1]}px)`},170);
+ setTimeout(()=>{t.classList.add('stop');if(right){to.classList.add('fxyes');setTimeout(()=>{clear();done()},300)}
+  else{to.classList.add('fxno');const q=document.createElement('span');q.className='fxq';q.textContent='?';q.style.left=b[0]+'px';q.style.top=(b[1]-24)+'px';map.appendChild(q);setTimeout(()=>{clear();q.remove();done()},650)}},ms+200)}
+/* what Travel / Arrest is about to find, without changing anything: 'right', 'wrong' or '' (the game will ask for something first) */
+function fxVerdict(){if(!C||state.done||(C.stage&&C.stage.pending)||sampleHere())return '';
+ if(C.phase==='leg')return C.heard.some(Boolean)&&C.sel?(C.sel===C.legs[C.leg].a?'right':'wrong'):'';
+ if(C.phase==='warrant')return C.sel?(C.sel===C.culprit?'right':'wrong'):'';return ''}
+function checkShow(){if(FX.busy)return;const v=fxVerdict(),go=()=>{FX.busy=0;clearTimeout(FX.bt);$('practice').classList.remove('fxbusy');const ph=C.phase;check();if(v)SND.p(v==='wrong'?'wrong':C.phase==='won'?'win':C.phase==='lost'?'lose':'right');revealFb()};
+ if(!v||!fxOn())return go();
+ FX.busy=1;$('practice').classList.add('fxbusy');FX.bt=setTimeout(()=>{if(FX.busy)go()},6000);   /* safety net: never leave the buttons locked */
+ if(C.phase==='leg')fxTravel(C.sel,v==='right',go);
+ else if(v==='right')cutArrest(go);
+ else{const b=$('lineup').querySelector(`.sus[data-s="${C.sel.id}"]`);if(b)b.classList.add('fxno');SND.p('wrong');setTimeout(go,460)}}
+/* a witness answers: the card pops and the line types out */
+function fxHeard(i){SND.p('ask');if(!fxOn())return;const w=$('witnesses').children[i],say=w&&w.querySelector('.say');if(!w)return;w.classList.add('fresh');
+ if(!say||say.children.length)return;const full=say.textContent;let n=0;say.style.display='block';say.style.minHeight=say.offsetHeight+'px';   /* keep the card its full height while the line types, so the map below does not jump */say.textContent='';const iv=setInterval(()=>{n+=3;if(!say.isConnected){clearInterval(iv);return}say.textContent=full.slice(0,n);if(n>=full.length)clearInterval(iv)},24)}
+/* the clock chip ticks when hours come off */
+function fxClock(){if(!C)return;const h=C.hours0==null?null:C.hours,old=FX.h;FX.h=h;if(h==null||old==null||h>=old)return;SND.p('tick');if(!fxOn())return;const c=$('caseBar')&&$('caseBar').querySelector('.clock');if(!c)return;
+ c.classList.add('tick');const m=document.createElement('span');m.className='fxminus';m.textContent='−'+(old-h);c.appendChild(m);setTimeout(()=>m.remove(),900)}
+
+/* ---------- sound: made in code (Web Audio), nothing to download. Off until the student turns it on. ---------- */
+const SND={ctx:null,gain:null,mus:0,step:0,next:0,
+ on(){return (ui.snd||0)>0},
+ start(){if(this.ctx||!this.on())return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;this.ctx=new A();this.gain=this.ctx.createGain();this.gain.gain.value=.5;this.gain.connect(this.ctx.destination)}catch(e){this.ctx=null}},
+ tone(f,d,type,vol,at,f2){const c=this.ctx;if(!c)return;const t=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.12,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(this.gain);o.start(t);o.stop(t+d+.03)},
+ noise(d,vol,at,hp){const c=this.ctx;if(!c)return;const t=c.currentTime+(at||0),n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);
+  const s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();f.type='highpass';f.frequency.value=hp||800;s.buffer=b;g.gain.value=vol||.1;s.connect(f);f.connect(g);g.connect(this.gain);s.start(t)},
+ p(k){if(!this.on())return;this.start();const c=this.ctx;if(!c)return;if(c.state==='suspended')try{c.resume()}catch(e){}
+  const T=(f,d,ty,v,at,f2)=>this.tone(f,d,ty,v,at,f2),N=(d,v,at,hp)=>this.noise(d,v,at,hp);
+  if(k==='type')T(1250,.025,'square',.03);
+  else if(k==='pick')T(660,.05,'square',.07);
+  else if(k==='ask'){T(520,.06,'square',.08);T(780,.08,'square',.08,.07)}
+  else if(k==='tick')T(300,.05,'triangle',.12);
+  else if(k==='lab'){[0,.09,.18,.27].forEach((a,i)=>T(500+i*140,.07,'sine',.1,a,900+i*160))}
+  else if(k==='go'){[0,.16,.32,.48].forEach(a=>N(.09,.12,a,500));T(784,.22,'square',.07,.1);T(988,.3,'square',.07,.34)}
+  else if(k==='right'){[523,659,784,1047].forEach((f,i)=>T(f,.11,'square',.09,i*.08))}
+  else if(k==='wrong'){T(220,.18,'sawtooth',.09,0,150);T(160,.26,'sawtooth',.09,.16,95)}
+  else if(k==='sneak'){[330,311,294,277].forEach((f,i)=>T(f,.12,'triangle',.11,i*.3))}
+  else if(k==='alarm'){[0,.22,.44].forEach(a=>{T(880,.1,'square',.08,a);T(660,.1,'square',.08,a+.11)})}
+  else if(k==='stamp'){T(140,.22,'sine',.3,0,48);N(.12,.18,0,300)}
+  else if(k==='win'){[523,659,784,1047,784,1047,1319].forEach((f,i)=>T(f,i===6?.4:.12,'square',.09,i*.11));T(262,.9,'triangle',.1,0)}
+  else if(k==='lose'){[392,370,349,262].forEach((f,i)=>T(f,i===3?.5:.2,'triangle',.12,i*.2))}},
+ /* the chase tune: a short original loop (A minor, 16 steps). Plays only on the "Sound + music" setting. */
+ LEAD:[69,0,72,0,76,0,72,74,76,0,81,0,79,76,72,0,65,0,69,0,72,0,69,71,72,0,76,0,74,71,67,0],BASS:[45,45,0,45,45,0,45,0,45,45,0,45,45,0,48,0,41,41,0,41,41,0,41,0,43,43,0,43,43,0,47,0],
+ musicOn(){return ui.snd===2&&!ui.easy&&!document.hidden},
+ music(){clearInterval(this.mus);this.mus=0;if(!this.musicOn())return;this.start();const c=this.ctx;if(!c)return;if(c.state==='suspended')try{c.resume()}catch(e){}
+  const hz=n=>440*Math.pow(2,(n-69)/12),dt=.14;this.next=c.currentTime+.1;
+  this.mus=setInterval(()=>{if(!this.musicOn()){clearInterval(this.mus);this.mus=0;return}
+   while(this.next<c.currentTime+.3){const i=this.step%32,l=this.LEAD[i],b=this.BASS[i],at=this.next-c.currentTime;if(l)this.tone(hz(l),dt*.9,'square',.035,at);if(b)this.tone(hz(b),dt*.8,'triangle',.07,at);if(i%4===2)this.noise(.03,.025,at,4000);this.step++;this.next+=dt}},90)}};
+function sndApply(){const b=$('sndBtn');if(!b)return;const v=ui.snd||0;b.textContent=v===2?'🎵 Sound + music':v===1?'🔊 Sound on':'🔇 Sound';b.setAttribute('aria-pressed',v>0)}
+function sndToggle(){ui.snd=((ui.snd||0)+1)%3;saveUI();sndApply();if(ui.snd){SND.start();SND.p('right')}SND.music();toast(ui.snd===2?'Sound effects and chase music on.':ui.snd===1?'Sound effects on. Tap again to add music.':'Sound off.')}
+$('sndBtn').onclick=sndToggle;$('fxBtn').onclick=()=>{ui.fx=ui.fx===false;saveUI();fxApply();if(ui.fx===false)endScene();toast(ui.fx===false?'Scenes and travel animations off.':'Scenes and travel animations on.')};
+document.addEventListener('visibilitychange',()=>SND.music());
+addEventListener('pointerdown',function first(){removeEventListener('pointerdown',first);if(SND.on()){SND.start();SND.music()}},{passive:true});
+sndApply();fxApply();
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,function go(){removeEventListener(ev,go);FX.ready=true},{passive:true}));   /* no scene on page load: only after the student has touched the page */
 const saveUI=()=>{try{localStorage.setItem(GAME_KEY+'-ui',JSON.stringify(ui))}catch(e){}};
 const state={mode:MODES.some(m=>m.id===ui.mode)?ui.mode:MODES[0].id,course:COURSES.includes(ui.course)?ui.course:COURSES[0],q:null,done:false,missed:false,correct:0,streak:0,assist:0};
 let C=null;   /* the case being played */
@@ -605,7 +784,7 @@ function sayQ(){const b=$('sayBtn');if(!canSay())return;if(speechSynthesis.speak
  try{const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.lang='en-US';u.onend=u.onerror=()=>{const x=$('sayBtn');if(x)x.textContent='🔊 Read aloud'};speechSynthesis.cancel();speechSynthesis.speak(u);if(b)b.textContent='⏹ Stop reading'}catch(e){}}
 function sayAdd(){const old=$('sayBtn');if(old)old.remove();if(!ui.easy||!canSay())return;const p=$('qArea').querySelector('.prompt');if(!p)return;p.insertAdjacentHTML('beforebegin','<button type="button" class="saybtn" id="sayBtn">🔊 Read aloud</button>');$('sayBtn').onclick=sayQ}
 function easyApply(){document.body.classList.toggle('big',!!ui.easy);const b=$('easyBtn');if(b){b.textContent=ui.easy?'♿ Support on':'♿ Support';b.setAttribute('aria-pressed',!!ui.easy)}}
-function easyToggle(){ui.easy=!ui.easy;saveUI();easyApply();buildModes();
+function easyToggle(){ui.easy=!ui.easy;saveUI();easyApply();fxApply();if(ui.easy)endScene();SND.music();buildModes();
  if(ui.easy){if(C&&C.hours0!=null&&C.phase!=='won'&&C.phase!=='lost'){C.hours=null;C.hours0=null;drawBar();if(C.phase==='leg'&&!state.done)drawWits()}}else hush();
  sayAdd();toast(ui.easy?'Support on: larger text, no clock, and a Read aloud button.':'Support off. The clock comes back on your next case.')}
 function stats(){[['nCorrect',state.correct],['nStreak',state.streak],['nAssist',state.assist]].forEach(([id,v])=>{const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}})}
@@ -657,11 +836,11 @@ function runTest(cat){if(state.done||(C.stage&&C.stage.pending)||C.ran.includes(
  (noSol?['sol','bulb','lit']:[cat]).forEach(x=>C.ran.includes(x)||C.ran.push(x));
  const ev=evidenceFor(c).find(x=>x.cat===eff),q=interp(eff,c);q.options=shuf(q.options);
  C.stage={cat,eff,ev,q,pending:true,wrong:[],first:false,t0:Date.now(),note:noSol&&cat!=='sol'?`You stirred it into water for the ${cat==='bulb'?'bulb':'litmus'} test. `:''};
- if($('hintBox').classList.contains('on'))hint();fb('','');drawLab()}
+ if($('hintBox').classList.contains('on'))hint();fb('','');SND.p('lab');drawLab()}
 function closeStage(first){const st=C.stage;st.pending=false;st.first=first;C.tests.push({cat:st.eff,ev:st.ev})}
 function answerLab(i){const st=C.stage;if(!st||!st.pending)return;const o=st.q.options[i];
- if(o!==st.q.answer){if(!st.wrong.length){trackLab(false);tally(false);sk('lab:'+st.eff,false);saveJ();buildModes()}st.wrong.push(o)}
- else{const first=!st.wrong.length;if(first){trackLab(true);tally(true);sk('lab:'+st.eff,true);J.xp+=5;saveJ();renderJ()}closeStage(first);$('hintBox').className='hintbox'}
+ if(o!==st.q.answer){SND.p('wrong');if(!st.wrong.length){trackLab(false);tally(false);sk('lab:'+st.eff,false);saveJ();buildModes()}st.wrong.push(o)}
+ else{SND.p('right');const first=!st.wrong.length;if(first){trackLab(true);tally(true);sk('lab:'+st.eff,true);J.xp+=5;saveJ();renderJ()}closeStage(first);$('hintBox').className='hintbox'}
  drawLab()}
 function mapHTML(){const pool=C.pool,maxP=Math.max(...pool.map(e=>e.period)),cols=[1,2,0,13,14,15,16,17,18],here=hereEl(),seen=C.route.slice(0,Math.max(0,C.leg-1));
  let h='<span class="gh"></span>'+cols.map(g=>g?`<span class="gh">${g}<br>${GA(g)}</span>`:'<span class="gh"></span>').join('');
@@ -670,12 +849,12 @@ function mapHTML(){const pool=C.pool,maxP=Math.max(...pool.map(e=>e.period)),col
    const no=C.tried.includes(e),k=cls(e)==='metal'?'mt':cls(e)==='metalloid'?'ml':'nm';
    h+=`<button type="button" class="el ${k}${e===here?' here':''}${seen.includes(e)?' seen':''}${no?' no':''}${C.sel===e?' sel':''}" data-z="${e.z}" aria-pressed="${C.sel===e}" aria-label="${e.name}, atomic number ${e.z}, atomic mass ${e.mass}${e===here?', you are here':''}${no?', already tried':''}" ${no||e===here||state.done?'disabled':''}><span class="z">${e.z}</span><span class="s">${e.sym}</span><span class="m">${e.mass}</span></button>`}}
  return h}
-function drawMap(){const m=$('map');if(!m)return;m.innerHTML=mapHTML();m.querySelectorAll('.el').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=C.pool.find(e=>e.z===+b.dataset.z);drawMap();$('pickLine').innerHTML=`Selected: <b>${nm(C.sel)}</b>`})}
-function drawBar(){const b=$('caseBar');if(b)b.innerHTML=barHTML()}
+function drawMap(){const m=$('map');if(!m)return;m.innerHTML=mapHTML();m.querySelectorAll('.el').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=C.pool.find(e=>e.z===+b.dataset.z);SND.p('pick');drawMap();$('pickLine').innerHTML=`Selected: <b>${nm(C.sel)}</b>`})}
+function drawBar(){const b=$('caseBar');if(b){b.innerHTML=barHTML();fxClock()}}
 function witHTML(c,i){const heard=C.heard[i],tag=c.again?'<span class="tagq">🔁 Second chance</span>':'';return heard?`<div class="wit heard"><span class="who">${c.who}${tag}</span><span class="say">${c.line}</span>${C.mode==='train'||state.done?`<span class="note">📝 ${c.tip}</span>`:''}</div>`:
  `<button type="button" class="wit" data-w="${i}"><span class="who">${c.who}${tag}</span><span class="ask">🗣 Tap to ask${c.again?' (free)':C.hours0!=null?' (1 hour)':''}</span></button>`}
 function drawWits(){const w=$('witnesses');if(!w)return;const leg=C.legs[C.leg];w.innerHTML=leg.clues.map(witHTML).join('');
- w.querySelectorAll('button.wit').forEach(b=>b.onclick=()=>{if(state.done)return;const i=+b.dataset.w;C.heard[i]=true;if(C.hours0!=null&&C.hours>1&&!leg.clues[i].again)C.hours-=COST.ask;drawWits();drawBar();if($('hintBox').classList.contains('on'))hint()})}
+ w.querySelectorAll('button.wit').forEach(b=>b.onclick=()=>{if(state.done)return;const i=+b.dataset.w;C.heard[i]=true;if(C.hours0!=null&&C.hours>1&&!leg.clues[i].again)C.hours-=COST.ask;drawWits();drawBar();fxHeard(i);if($('hintBox').classList.contains('on'))hint()})}
 function renderLeg(){const leg=C.legs[C.leg],here=hereEl();hush();state.q={topic:SKN[leg.clues[0].type]||'Periodic table clues',video:(leg.clues.find(c=>c.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();
  let againT='';if(C.again&&C.again.length&&!leg.bt){leg.bt=1;   /* a witness here already has that skill: mark it; if not, add a fourth witness; if the skill cannot apply to this element, try the next missed skill or carry it on */
   for(const t of C.again){const ex=leg.clues.find(c=>c.type===t);if(ex){ex.again=true;againT=t;break}const b=againClue(leg,t,C.pool,C.course);if(b){leg.clues.push(b);againT=t;break}}
@@ -697,10 +876,10 @@ function renderWarrant(){hush();state.q={topic:'Substance tests',video:(C.tests.
   <p class="prompt">${C.mode==='boss'?'Who is The Catalyst disguised as?':'Who is the thief?'}</p><div class="lineup" id="lineup"></div>`;
  drawLab();drawLineup();resetRow();video();stats();sayAdd()}
 function drawLineup(){const l=$('lineup');l.innerHTML=SUS.map(s=>{const no=C.susTried.includes(s);return `<button type="button" class="sus${C.sel===s?' sel':''}${no?' wrong':''}${state.done&&s===C.culprit?' right':''}" data-s="${s.id}" aria-pressed="${C.sel===s}" ${no||state.done?'disabled':''}><span class="mug" aria-hidden="true">${mug(s)}</span><b>${s.who}</b><span class="f">${s.f} <small>${s.what}</small></span></button>`}).join('');
- l.querySelectorAll('.sus').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=SUS.find(s=>s.id===b.dataset.s);drawLineup()})}
+ l.querySelectorAll('.sus').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=SUS.find(s=>s.id===b.dataset.s);SND.p('pick');drawLineup()})}
 function resetRow(){$('hintBox').className='hintbox';$('hintBox').innerHTML='';fb('','');$('nextBottom').classList.add('hidden');$('btnRow').classList.remove('hidden');$('newBtn').hidden=false;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=false);
  $('modeTitle').textContent=MODES.find(m=>m.id===state.mode).title}
-function newCase(){C=makeCase(state.mode,state.course);renderLeg()}
+function newCase(){endScene();C=makeCase(state.mode,state.course);FX.h=C.hours0==null?null:C.hours;renderLeg();cutOpen()}
 
 /* ---------- playing ---------- */
 function spend(h){if(C.hours0==null)return false;C.hours-=h;drawBar();return C.hours<=0}
@@ -777,7 +956,6 @@ function buildRef(){const R=[['Rows and columns','Periods = rows (the shell of t
  $('refBody').innerHTML=R.map(([t,d])=>`<div class="refcard"><b>${t}</b><div>${d}</div></div>`).join('')}
 /* After Check / Show answer: bring the feedback AND the Next button into view, keeping the prompt on screen */
 function revealFb(){if(!window.ddView||!$('fb').innerHTML)return;const nb=$('nextBottom');ddView.reveal(nb.classList.contains('hidden')?$('fb'):nb,{keep:$('map')||$('qArea').querySelector('.prompt')||$('practice')})}
-function checkShow(){check();revealFb()}
 function nextFocus(){nextStep();goTop()}
 $('checkBtn').onclick=checkShow;$('hintBtn').onclick=hint;$('showBtn').onclick=()=>{if(!state.done){show();revealFb()}};$('newBtn').onclick=()=>{newCase();goTop()};$('nextBottom').onclick=nextFocus;
 {let armed=0;$('resetBtn').onclick=()=>{if(!armed){$('resetBtn').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('resetBtn').textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;{const lb=J.lb,pn=J.pn,wk=J.wk;J=jBlank();J.lb=lb;J.pn=pn;J.wk=wk;if(lb)lb.j=0}saveJ();   /* the week's tally and the class board entry stay: that work was done */$('resetBtn').textContent='Reset progress';renderJ();renderBook();if(locked({id:state.mode})){state.mode=MODES[0].id;newCase()}buildModes()}}
@@ -825,6 +1003,7 @@ $('boardPanel').addEventListener('toggle',()=>{if($('boardPanel').open&&!LB.teac
 const TOUR_STEPS=[
  ['#coursePick','Pick your class first.'],
  ['#easyBtn','♿ Support makes the text larger, turns the clock off in every case, and adds a 🔊 Read aloud button.'],
+ ['#sndBtn','🔇 Sound is off until you tap it: once for sound effects, twice to add the chase music. Cases open with a short scene; tap a scene to skip it, or turn scenes off under More tips.'],
  ['#modes','Pick a case. Start with Detective Training: no clock, and every clue comes with a note. 📅 Daily Case is new every day. 🧊 Cold Cases bring back what you missed.'],
  ['#labBox','🧪 The thief left a sample. Pick one test, watch it, then say what it means. You need the results for the arrest.'],
  ['#witnesses','Tap a witness to hear a clue about the next element. On the clock, each one costs 1 hour. After a wrong trip, a free 🔁 Second chance witness shows up at the next stop.'],

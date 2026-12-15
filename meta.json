@@ -23,7 +23,7 @@
     "detective",
     "mystery"
   ],
-  "version": "1.5",
+  "version": "1.6",
   "status": "working",
   "provides": [
     {
@@ -70,6 +70,16 @@
       "what": "Isotope table for average-atomic-mass questions: two main isotopes (mass, percent) for 11 main-group elements, each pair averaging to the periodic-table mass",
       "where": "index.html (ISO2, isoAvg)",
       "use": "Copy ISO2 for any average atomic mass question that should use real isotopes"
+    },
+    {
+      "what": "In-page scene player (DOM and CSS, no canvas): a letterboxed box in the page flow with typed captions, Skip, timed steps and a safety timeout; plus a pre-check animation gate (work out the verdict, play the animation, then run the real check); and a code-drawn side-view train (engine, car, turning wheels, smoke) with a night station",
+      "where": "index.html (playScene, endScene, fxType, fxAt, cutOpen, sceneArt, ENG, CAR, miniTrain, cutArrest, fxVerdict, checkShow)",
+      "use": "For a game that is not drawn on a canvas. Trail Mixture! has the canvas version (playCut). Copy the .scene CSS block with the functions."
+    },
+    {
+      "what": "Web Audio sound kit with a three-way button (off, effects, effects + music): named effects made from tones and noise, and a looping chiptune scheduler",
+      "where": "index.html (SND, sndToggle, sndApply)",
+      "use": "Copy SND and the #sndBtn button; call SND.p('right') and so on. Change LEAD and BASS (MIDI note numbers, 0 = rest) for a new tune."
     }
   ]
 }
