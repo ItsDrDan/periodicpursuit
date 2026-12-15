@@ -2,8 +2,13 @@
 
 A detective chase across the periodic table. Live at https://itsdrdan.github.io/periodicpursuit/
 
-Current version: 1.6
+Current version: 1.7
 
+- v1.7: two more scenes and a passport.
+  - 🛂 **Passport** (`renderPass`, `stampIt`, `J.stamps`): every element the student tracks the thief to without 👀 Show answer is stamped on their own small periodic table. Sets = a whole period or group of the class map (26 elements in CHEM 3A, 34 in CHEM 1A). Three new badges: Frequent Traveler (10 stamps), Full Set, Whole Table. Wrong trips first do not block a stamp; Show answer does.
+  - 🚉 **Arrival scene** (`cutArrive`, `arriveArt`): after a right trip the train pulls in under a station sign with the element on it, paw prints appear on the platform, and a STAMPED! mark lands when the stamp is new. About 2 seconds, skipped with a tap.
+  - 🚇 **Got-away scene** (`cutAway`): when the clock runs out the train carries the thief into a tunnel, then the usual explanation shows.
+  - All of it is off with scenes off, in ♿ Support, with reduced motion and in Present to class. Stamps still count there.
 - v1.6: scenes, animations and sound, all for show only (no change to answers, the clock or tracking).
   - 🎬 **Opening scene** for each case (`cutOpen`): a night station drawn in code as one side-view picture (`sceneArt`): the thief slips out of the building, the alarm lamp flashes, the thief runs to the train car, and the Electron Express pulls out with its wheels turning. Typed captions. The full scene plays the first time in each mode; after that a 2 second shot of the train at full speed. Tap the scene or Skip to end it. No scene on page load.
   - 🚆 **Travel animation** (`fxTravel`): a small side-view engine rides a track laid under the row to the element that was picked, then the pick is checked (a ? pops up at a wrong stop).

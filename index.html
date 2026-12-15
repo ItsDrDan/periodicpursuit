@@ -52,8 +52,8 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .mode .ic{grid-row:span 2;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--ma);color:#fff;font-size:22px}
 .mode b{font-size:17px;line-height:1.2}.mode small{font-size:12px;color:#4c5a65;font-weight:600}
 /* layout */
-.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"card ref" "card book" "card log" "card board" "card jour" "card vid";gap:14px;align-items:start;margin-top:10px}
-#practice{grid-area:card;position:relative;overflow:hidden}#refPanel{grid-area:ref}#bookPanel{grid-area:book}#logPanel{grid-area:log}#boardPanel{grid-area:board}#journey{grid-area:jour}#videoPanel{grid-area:vid}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"card ref" "card book" "card pass" "card log" "card board" "card jour" "card vid";gap:14px;align-items:start;margin-top:10px}
+#practice{grid-area:card;position:relative;overflow:hidden}#refPanel{grid-area:ref}#bookPanel{grid-area:book}#passPanel{grid-area:pass}#logPanel{grid-area:log}#boardPanel{grid-area:board}#journey{grid-area:jour}#videoPanel{grid-area:vid}
 #practice:before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#e0675a,#f7c968,#43b6a8,#2f8fd0,#ad8cce)}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .toprow h2{margin:0;font-size:27px;font-weight:900}
@@ -148,7 +148,7 @@ body.big .prompt{font-size:23px;line-height:1.4}body.big .brief,body.big .wit,bo
 .side{padding:0}.side>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:900;font-size:17px;min-height:48px;display:flex;align-items:center;gap:8px;border-radius:22px}
 .side>summary::-webkit-details-marker{display:none}.side>summary:after{content:'▸';margin-left:auto;transition:transform .15s}.side[open]>summary:after{transform:rotate(90deg)}
 .side>.body{padding:6px 16px 14px}
-#refPanel>summary{background:linear-gradient(120deg,#f2ecff,#eaf5ff)}#bookPanel>summary{background:linear-gradient(120deg,#fff3e0,#f3ecff)}#logPanel>summary{background:linear-gradient(120deg,#eaf7ee,#eef3ff)}#boardPanel>summary{background:linear-gradient(120deg,#fff6dc,#fdeef2)}#videoPanel>summary{background:linear-gradient(120deg,#fff1e6,#fdeef2)}#journey>summary{background:linear-gradient(120deg,#fff8e6,#eef6ff)}
+#refPanel>summary{background:linear-gradient(120deg,#f2ecff,#eaf5ff)}#bookPanel>summary{background:linear-gradient(120deg,#fff3e0,#f3ecff)}#passPanel>summary{background:linear-gradient(120deg,#e6f6ee,#fff6df)}#logPanel>summary{background:linear-gradient(120deg,#eaf7ee,#eef3ff)}#boardPanel>summary{background:linear-gradient(120deg,#fff6dc,#fdeef2)}#videoPanel>summary{background:linear-gradient(120deg,#fff1e6,#fdeef2)}#journey>summary{background:linear-gradient(120deg,#fff8e6,#eef6ff)}
 .refcard{background:#fff;border:1px solid #e6e0d2;border-left:5px solid #82afd2;border-radius:12px;padding:7px 10px;font-size:13.5px;margin-bottom:7px}
 .xprow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-weight:800;font-size:14px}
 .track{height:12px;background:#ece5d6;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#8fd8c8,#f7c968);transition:width .3s}
@@ -159,7 +159,7 @@ body.big .prompt{font-size:23px;line-height:1.4}body.big .brief,body.big .wit,bo
 .vwrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222}.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50}.toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(calc(var(--ddVh,1vh)*105)) rotate(720deg)}}
-@media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "book" "log" "board" "jour" "vid"}}
+@media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "book" "pass" "log" "board" "jour" "vid"}}
 /* ---------- v1.6 scenes, travel animation and game feel ---------- */
 .scene{position:relative;aspect-ratio:16/10;width:100%;max-width:560px;margin:10px auto;border-radius:16px;overflow:hidden;background:linear-gradient(#10163a,#272c6a 62%,#3a3472);cursor:pointer;color:#fff;border:3px solid #1b1f44;user-select:none;-webkit-user-select:none}
 .scene.boss{background:linear-gradient(#1c0f3a,#3d1f72 62%,#5a2c8f)}.scene.day{background:linear-gradient(#bfe6fb,#e9f6ff 62%,#fff6da)}
@@ -214,6 +214,17 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
 .chase .sc-lines{opacity:.5;animation:sc-linescroll .5s linear infinite}@keyframes sc-linescroll{to{transform:translate(-340px,0)}}
 .chase .puff{animation-duration:.6s}.chase .puff{animation-name:puffgo}@keyframes puffgo{0%{opacity:0;transform:translate(0,4px)}18%{opacity:.9}100%{opacity:0;transform:translate(-58px,-12px)}}
 .sc-desk{position:absolute;left:31%;width:38%;bottom:30%;height:6.5%;border-radius:6px 6px 0 0;background:#7a4f2e;border:3px solid #3d2613;border-bottom:0;opacity:0;animation:sc-show .3s 2.35s forwards;z-index:1}
+/* v1.7: arrival and got-away shots */
+.arrive .sc-trn{animation:sc-arrive 1s cubic-bezier(.1,.6,.3,1) both}@keyframes sc-arrive{from{transform:translate(-250px,0)}to{transform:translate(0,0)}}
+.arrive .whl{animation:whl .26s linear 4}.sc-paw{opacity:0;animation:sc-show .15s forwards}
+.sc-wave{opacity:0}.away .sc-wave{opacity:1;animation:sc-wave .28s ease-in-out infinite alternate}@keyframes sc-wave{to{transform:translateY(-2.6px)}}
+.chase.away .sc-trn{animation:sc-away 2.5s .35s cubic-bezier(.4,0,.9,.6) both}@keyframes sc-away{from{transform:translate(0,0)}to{transform:translate(300px,0)}}
+.sc-stamp.new{left:30%;top:27%;border-color:#2f9e5b;color:#2f9e5b;animation-delay:1s}
+/* passport */
+.pmap{margin:4px 0 8px}.pel{min-height:34px;border:2px dashed #cdd8e1;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:14px;color:#aab4bd;background:#fff;position:relative}
+.pel.got{border-style:solid;border-color:#4fa36a;color:#1c3b29;background:#e8f7ec}.pel.got:after{content:'🐾';position:absolute;right:-3px;top:-7px;font-size:10px}
+.pel.newst{animation:fxhit .6s 2}.psets{display:flex;flex-wrap:wrap;gap:5px}.pset{border:2px dashed #d5dce2;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:700;color:#6b7782;background:#fff}.pset.got{border:2px solid #f0cf86;background:#fff8e6;color:#263840}
+.stampok{margin-top:8px;padding:6px 10px;border-radius:10px;background:#e3f4ea}
 /* the trip on the map */
 .fxtrack{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:5;pointer-events:none;animation:fadein .18s both;opacity:.9}
 .fxtrain{position:absolute;left:0;top:0;width:46px;height:29px;margin:-29px 0 0 -23px;z-index:6;pointer-events:none;transition:transform .9s cubic-bezier(.5,0,.3,1);will-change:transform;filter:drop-shadow(0 2px 2px #0005)}
@@ -244,6 +255,7 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
  <li><b>💡 Hint</b> explains the clues you have heard. <b>👀 Show answer</b> earns no point.</li>
  <li>🧪 One lab test per stop. Pick tests that split the suspects.</li>
  <li>Every thief you catch goes in your 📒 Case Book. Catch all 10 to open the final case.</li>
+ <li>Every element you track the thief to (without 👀 Show answer) gets a stamp in your 🛂 Passport.</li>
  <li>📅 The Daily Case is the same for everyone and new each day. 🧊 Cold Cases bring back the skills you missed.</li>
  <li>📋 The Detective's Log has your week, a code to send your instructor, and your skill report.</li>
  <li>♿ <b>Support</b> makes the text larger, turns the clock off and adds a Read aloud button.</li>
@@ -264,6 +276,7 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
 </section>
 <details class="card side" id="refPanel"><summary>🧠 Detective's Handbook</summary><div class="body" id="refBody"></div></details>
 <details class="card side" id="bookPanel"><summary>📒 Case Book <span class="badge" id="bookChip" style="margin-left:auto;margin-right:6px">0 / 10</span></summary><div class="body"><p class="tip" style="margin-top:0">Catch all 10 Free Radicals to open the final case.</p><div class="bookgrid" id="bookGrid"></div></div></details>
+<details class="card side" id="passPanel"><summary>🛂 Passport <span class="badge" id="passChip" style="margin-left:auto;margin-right:6px">0</span></summary><div class="body"><p class="tip" style="margin-top:0">Track the thief to an element without 👀 Show answer and it gets stamped. Stamp a whole period (row) or group (column) to finish a set.</p><div class="map pmap" id="passGrid"></div><div class="psets" id="passSets"></div></div></details>
 <details class="card side" id="logPanel"><summary>📋 Detective's Log <span class="badge" id="logChip" style="margin-left:auto;margin-right:6px">This week</span></summary><div class="body lb"><div id="proof"></div><h3 class="skh">Skill report</h3><div id="skills"></div></div></details>
 <details class="card side" id="boardPanel"><summary>🏆 Class board <span class="badge" id="lbChip" style="margin-left:auto;margin-right:6px">Join</span></summary><div class="body lb" id="lbBody"></div></details>
 <details class="card side" id="journey"><summary>🧭 Chemistry Journey <span class="badge" id="jChip" style="margin-left:auto;margin-right:6px">Level 1</span></summary><div class="body">
@@ -522,7 +535,7 @@ const K='stroke="#10163a" stroke-width="1.6" stroke-linejoin="round"';
 const WHL=x=>`<circle cx="${x}" cy="-6.5" r="6.5" fill="#1b1f44" stroke="#0b0e26" stroke-width="1.5"/><circle class="whl" cx="${x}" cy="-6.5" r="3.5" fill="none" stroke="#f7d37a" stroke-width="2.2" stroke-dasharray="5.5 5.5"/><circle cx="${x}" cy="-6.5" r="1.3" fill="#f7d37a"/>`;
 const PUFFS=[0,1,2].map(i=>`<circle class="puff" cx="${55.5-i}" cy="-50" r="${4+i*1.3}" fill="#e8ecf6" style="animation-delay:${(i*.33).toFixed(2)}s"/>`).join('');
 const ENG=`<g class="eng">${PUFFS}<polygon points="66,-13 79,-1 66,-1" fill="#e0564a" ${K}/><rect x="4" y="-14" width="64" height="6" rx="2" fill="#1b1f44"/><rect x="28" y="-33" width="38" height="20" rx="7" fill="#2aa7a0" ${K}/><rect x="34" y="-26" width="27" height="3" fill="#f7d37a"/><rect x="6" y="-43" width="24" height="30" rx="2" fill="#2aa7a0" ${K}/><rect x="3" y="-47" width="30" height="6" rx="2" fill="#e0564a" ${K}/><rect x="11" y="-38" width="14" height="12" rx="2" fill="#ffe9a8" ${K}/><rect x="51" y="-45" width="9" height="13" fill="#1b1f44"/><rect x="49" y="-48" width="13" height="4" rx="1" fill="#e0564a" ${K}/><circle cx="42" cy="-34" r="5" fill="#f7d37a" ${K}/><circle cx="66" cy="-24" r="3.2" fill="#fff6c9" ${K}/>${WHL(16)}${WHL(36)}${WHL(54)}<path class="rod" d="M16 -6.5H54" stroke="#c9d2ff" stroke-width="2" stroke-linecap="round"/></g>`;
-const CAR=`<g class="car"><path d="M-5 -9H7" stroke="#1b1f44" stroke-width="3"/><rect x="-58" y="-14" width="54" height="6" rx="2" fill="#1b1f44"/><rect x="-58" y="-39" width="54" height="27" rx="3" fill="#f0b84c" ${K}/><rect x="-61" y="-43" width="60" height="5" rx="2" fill="#e0564a" ${K}/><rect x="-58" y="-18" width="54" height="3" fill="#e0564a"/><rect x="-52" y="-34" width="18" height="13" rx="2" fill="#ffe9a8" ${K}/><rect x="-28" y="-34" width="18" height="13" rx="2" fill="#ffe9a8" ${K}/><g class="sc-peek"><path d="M-51 -21.6v-5q8-8 16 0v5z" fill="#8d93a8"/><rect x="-50" y="-30" width="14" height="4.6" rx="2" fill="#2a2d45"/><circle cx="-46.2" cy="-27.7" r="1.5" fill="#fff"/><circle cx="-39.8" cy="-27.7" r="1.5" fill="#fff"/></g>${WHL(-46)}${WHL(-16)}</g>`;
+const CAR=`<g class="car"><path d="M-5 -9H7" stroke="#1b1f44" stroke-width="3"/><rect x="-58" y="-14" width="54" height="6" rx="2" fill="#1b1f44"/><rect x="-58" y="-39" width="54" height="27" rx="3" fill="#f0b84c" ${K}/><rect x="-61" y="-43" width="60" height="5" rx="2" fill="#e0564a" ${K}/><rect x="-58" y="-18" width="54" height="3" fill="#e0564a"/><rect x="-52" y="-34" width="18" height="13" rx="2" fill="#ffe9a8" ${K}/><rect x="-28" y="-34" width="18" height="13" rx="2" fill="#ffe9a8" ${K}/><circle class="sc-wave" cx="-19" cy="-26" r="3" fill="#8d93a8" ${K}/><g class="sc-peek"><path d="M-51 -21.6v-5q8-8 16 0v5z" fill="#8d93a8"/><rect x="-50" y="-30" width="14" height="4.6" rx="2" fill="#2a2d45"/><circle cx="-46.2" cy="-27.7" r="1.5" fill="#fff"/><circle cx="-39.8" cy="-27.7" r="1.5" fill="#fff"/></g>${WHL(-46)}${WHL(-16)}</g>`;
 /* the thief: a plain grey raccoon with a sack (purple for The Catalyst), so the scene never shows which suspect it is */
 const thiefArt=boss=>{const a=boss?'#8a63c9':'#8d93a8',b=boss?'#a98be0':'#a9afc2';return `<path d="M8 -12q-12 -2 -9 -16q6 6 12 8z" fill="${a}" ${K}/><path d="M0 -22l5 3M1 -16l6 1" stroke="#2a2d45" stroke-width="2.4" fill="none"/><circle cx="11" cy="-23" r="8" fill="#c9a66b" ${K}/><path d="M11 -31l3 -4" stroke="#10163a" stroke-width="2" stroke-linecap="round"/><path class="leg la" d="M14 -7l-5 7M22 -7l6 7" stroke="#2a2d45" stroke-width="3.6" stroke-linecap="round"/><path class="leg lb" d="M15 -7l2 7M21 -7l-1 7" stroke="#2a2d45" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="18" cy="-13" rx="10" ry="8" fill="${a}" ${K}/><path d="M22 -28l1 -7 5 4zM30 -30l5 -5 1 7z" fill="${a}" ${K}/><circle cx="28" cy="-22" r="8" fill="${b}" ${K}/><path d="M21.5 -24.5q7.5 -4 14.5 0l-1 4.4q-6 -3 -12.5 0z" fill="#2a2d45"/><circle cx="31" cy="-22.6" r="1.5" fill="#fff"/><circle cx="36" cy="-19" r="1.4" fill="#10163a"/>`};
 const SKY_H=[30,44,24,38,50,28,40];
@@ -540,6 +553,24 @@ ${chase?'<rect x="0" y="112" width="320" height="14" fill="#141a44"/>':`<rect x=
 <rect x="0" y="126" width="320" height="22" fill="#0b0e26"/><g class="sc-ties">${sleepers(chase?42:21,129)}</g><rect x="0" y="125.4" width="320" height="2" fill="#9aa3c7"/>
 ${chase?'<g class="sc-lines"><rect x="20" y="70" width="46" height="2" fill="#fff"/><rect x="190" y="58" width="60" height="2" fill="#fff"/><rect x="120" y="98" width="38" height="2" fill="#fff"/><rect x="330" y="82" width="52" height="2" fill="#fff"/><rect x="420" y="64" width="40" height="2" fill="#fff"/></g>':`<g transform="translate(8,124)"><g class="sc-run"><g class="sc-hop">${thiefArt(boss)}</g></g></g>`}
 <g transform="translate(${chase?128:150},126)"><g class="sc-trn"><polygon class="sc-beam" points="68,-28 150,-46 150,-4 68,-20" fill="#fff6c9"/>${CAR}${ENG}</g></g></svg>`}
+const TILES=Array.from({length:23},(_,i)=>`<rect x="${i*14}" y="108" width="13" height="18" fill="${['#cfe4f7','#d9efd9','#fff0c2'][i%3]}"/>`).join(''),MOON='<circle cx="272" cy="46" r="11" fill="#fff3c4"/><circle cx="268" cy="43" r="2.2" fill="#e6d79a"/><circle cx="276" cy="50" r="1.6" fill="#e6d79a"/>',
+ RAILS=n=>`<rect x="0" y="126" width="320" height="22" fill="#0b0e26"/><g class="sc-ties">${sleepers(n,129)}</g><rect x="0" y="125.4" width="320" height="2" fill="#9aa3c7"/>`,
+ PAW=(x,y,d)=>`<g class="sc-paw" style="animation-delay:${d}s" fill="#2a2d45"><ellipse cx="${x}" cy="${y}" rx="2.6" ry="2.1"/><circle cx="${x-2.6}" cy="${y-3}" r="1.05"/><circle cx="${x}" cy="${y-3.9}" r="1.05"/><circle cx="${x+2.6}" cy="${y-3}" r="1.05"/></g>`;
+/* a stop on the trail: the train pulls in under a station sign with the element on it, and the thief's paw prints lead off the platform */
+function arriveArt(e){const FT='font-family="Courier New,monospace" font-weight="900" fill="#10163a"';
+ return `<svg class="sc-svg arrive" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${MOON}<g class="sc-sky">${skyline(14)}</g><rect x="0" y="106" width="320" height="2.5" fill="#0b0e26"/>${TILES}
+<polygon points="187,79 200,79 218,126 169,126" fill="#fff3b0" opacity=".14"/><rect x="192" y="78" width="3" height="48" fill="#0b0e26"/><rect x="185" y="74" width="17" height="5" rx="2" fill="#0b0e26"/>
+<rect x="266" y="98" width="3" height="28" fill="#0b0e26"/><rect x="222" y="60" width="94" height="40" rx="4" fill="#f7d37a" ${K}/><rect x="227" y="65" width="30" height="30" rx="4" fill="#fffdf4" ${K}/><text x="242" y="74.5" text-anchor="middle" font-size="7.5" ${FT}>${e.z}</text><text x="242" y="90.5" text-anchor="middle" font-size="${e.sym.length>1?15:17}" ${FT}>${e.sym}</text><text x="286.5" y="80" text-anchor="middle" font-size="${e.name.length>8?7.2:8.6}" ${FT}>${e.name}</text><text x="286.5" y="91" text-anchor="middle" font-size="6.5" ${FT}>STATION</text>
+${PAW(196,118,.95)}${PAW(207,114,1.08)}${PAW(219,119,1.2)}${PAW(231,114.5,1.32)}${RAILS(21)}<g transform="translate(96,126)"><g class="sc-trn"><polygon class="sc-beam" points="68,-28 150,-46 150,-4 68,-20" fill="#fff6c9"/>${CAR}${ENG}</g></g></svg>`}
+function cutArrive(e,done){if(!fxOn()||!e){done();return}const fresh=!(J.stamps&&J.stamps[e.z]),last=C.leg>=C.L-1;
+ playScene('','<div class="sc-stars"></div>'+arriveArt(e)+(fresh?'<div class="sc-stamp new">STAMPED!</div>':''),fresh?2000:1600,done);
+ fxType(last?`${e.name} station. End of the line for the thief!`:`${e.name} station. Fresh paw prints!`,false);if(fresh)fxAt(1000,()=>SND.p('stamp'))}
+/* out of time: the train carries the thief into a tunnel */
+function cutAway(){if(!fxOn()||!FX.ready)return;const boss=C.mode==='boss';
+ playScene(boss?'boss':'',`<div class="sc-stars"></div><svg class="sc-svg chase away" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="ppTun"><rect x="-80" y="0" width="368" height="200"/></clipPath></defs>${MOON}<g class="sc-sky">${skyline(28)}</g><rect x="0" y="112" width="320" height="14" fill="#141a44"/>
+<path d="M214 126Q244 58 320 50V126Z" fill="#1d2356" ${K}/><path d="M250 126V98Q250 72 276 72Q302 72 302 98V126Z" fill="#05060f" stroke="#8d93a8" stroke-width="3"/>${RAILS(42)}
+<g clip-path="url(#ppTun)"><g transform="translate(64,126)"><g class="sc-trn">${CAR}${ENG}</g></g></g></svg><div class="sc-title">OUT OF TIME</div>`,3300,()=>revealFb());
+ fxType(boss?'The Catalyst got away... this time.':'The thief got away... this time.',false)}
 const miniTrain=()=>`<svg viewBox="-2 -52 84 53" aria-hidden="true">${ENG}</svg>`;
 /* the opening of a case: the full scene the first time in each mode, a 2 second chase shot after that */
 function cutOpen(){if(!fxOn()||!FX.ready||!C||C.leg!==0||C.phase!=='leg')return;const seen=ui.cut||(ui.cut={}),boss=C.mode==='boss',m=MODES.find(x=>x.id===C.mode),place=C.place.replace(/^the /,'The '),head=`<div class="sc-stars"></div>`,title=`<div class="sc-title">${esc(m.title.toUpperCase())}</div>`;
@@ -569,10 +600,10 @@ function fxTravel(e,right,done){const map=$('map'),to=map&&map.querySelector(`.e
 function fxVerdict(){if(!C||state.done||(C.stage&&C.stage.pending)||sampleHere())return '';
  if(C.phase==='leg')return C.heard.some(Boolean)&&C.sel?(C.sel===C.legs[C.leg].a?'right':'wrong'):'';
  if(C.phase==='warrant')return C.sel?(C.sel===C.culprit?'right':'wrong'):'';return ''}
-function checkShow(){if(FX.busy)return;const v=fxVerdict(),go=()=>{FX.busy=0;clearTimeout(FX.bt);$('practice').classList.remove('fxbusy');const ph=C.phase;check();if(v)SND.p(v==='wrong'?'wrong':C.phase==='won'?'win':C.phase==='lost'?'lose':'right');revealFb()};
+function checkShow(){if(FX.busy)return;const v=fxVerdict(),go=()=>{FX.busy=0;clearTimeout(FX.bt);$('practice').classList.remove('fxbusy');const ph=C.phase;check();if(v&&C.phase!=='lost')SND.p(v==='wrong'?'wrong':C.phase==='won'?'win':'right');if(!$('practice').classList.contains('cutting'))revealFb()};
  if(!v||!fxOn())return go();
  FX.busy=1;$('practice').classList.add('fxbusy');FX.bt=setTimeout(()=>{if(FX.busy)go()},6000);   /* safety net: never leave the buttons locked */
- if(C.phase==='leg')fxTravel(C.sel,v==='right',go);
+ if(C.phase==='leg'){const e=C.sel;fxTravel(e,v==='right',v==='right'?()=>cutArrive(e,go):go)}
  else if(v==='right')cutArrest(go);
  else{const b=$('lineup').querySelector(`.sus[data-s="${C.sel.id}"]`);if(b)b.classList.add('fxno');SND.p('wrong');setTimeout(go,460)}}
 /* a witness answers: the card pops and the line types out */
@@ -625,13 +656,27 @@ let C=null;   /* the case being played */
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(window.ddParty&&ddParty.celebrate())return;const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<50;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
 /* journey */
-const JK=GAME_KEY+'-journey',jBlank=()=>({xp:0,correct:0,best:0,cases:0,clean:0,chief:0,boss:0,cold:0,team:0,caught:{},modes:{},badges:{},sk:{},daily:{last:'',streak:0,best:0,n:0},wk:null,lb:null,pn:''});let J=jBlank();try{J=Object.assign(jBlank(),JSON.parse(localStorage.getItem(JK)||'{}'))}catch(e){}
+const JK=GAME_KEY+'-journey',jBlank=()=>({xp:0,correct:0,best:0,cases:0,clean:0,chief:0,boss:0,cold:0,team:0,caught:{},stamps:{},modes:{},badges:{},sk:{},daily:{last:'',streak:0,best:0,n:0},wk:null,lb:null,pn:''});let J=jBlank();try{J=Object.assign(jBlank(),JSON.parse(localStorage.getItem(JK)||'{}'))}catch(e){}
 const caughtN=j=>SUS.filter(x=>j.caught&&j.caught[x.id]).length,bossOpen=()=>caughtN(J)>=SUS.length,locked=m=>m.id==='boss'&&!bossOpen();
 if(locked({id:state.mode}))state.mode=MODES[0].id;
 const mug=x=>ART.includes(x.id)?`<img class="mugimg" src="assets/sus-${x.id}.webp" alt="">`:'🦝';
+/* passport: one stamp per element the thief was tracked to without Show answer. Sets = a whole period or group of the class's map. */
+const stampN=j=>poolFor(state.course).filter(e=>j.stamps&&j.stamps[e.z]).length;
+const passSets=j=>{const pool=poolFor(state.course),mk=(label,els)=>({label,n:els.filter(e=>j.stamps&&j.stamps[e.z]).length,of:els.length});
+ return [...new Set(pool.map(e=>e.period))].sort((a,b)=>a-b).map(p=>mk('Period '+p,pool.filter(e=>e.period===p))).concat([1,2,13,14,15,16,17,18].map(g=>mk('Group '+g,pool.filter(e=>e.group===g))))};
+const setsDone=j=>passSets(j).filter(x=>x.n===x.of).length;
+function renderPass(fresh){const pool=poolFor(state.course),maxP=Math.max(...pool.map(e=>e.period)),cols=[1,2,0,13,14,15,16,17,18],n=stampN(J);if(!$('passGrid'))return;$('passChip').textContent=n+' / '+pool.length;
+ let h='<span class="gh"></span>'+cols.map(g=>g?`<span class="gh">${g}</span>`:'<span class="gh"></span>').join('');
+ for(let p=1;p<=maxP;p++){h+=`<span class="ph">${p}</span>`;for(const g of cols){if(!g){h+='<span class="gap"></span>';continue}const e=pool.find(x=>x.period===p&&x.group===g);h+=e?`<span class="pel${J.stamps[e.z]?' got':''}${fresh===e.z?' newst':''}" title="${e.name}${J.stamps[e.z]?', stamped':', not stamped yet'}">${e.sym}</span>`:'<span></span>'}}
+ $('passGrid').innerHTML=h;$('passGrid').setAttribute('aria-label',`Passport: ${n} of ${pool.length} elements stamped`);
+ $('passSets').innerHTML=passSets(J).map(x=>`<span class="pset${x.n===x.of?' got':''}">${x.n===x.of?'✓ '+x.label:x.label+': '+x.n+'/'+x.of}</span>`).join('')}
+/* stamps the element; returns the line for the feedback box ('' when it was stamped before) */
+function stampIt(e){if(!J.stamps)J.stamps={};if(J.stamps[e.z])return '';const before=passSets(J).filter(x=>x.n===x.of).map(x=>x.label);J.stamps[e.z]=1;const now=passSets(J).filter(x=>x.n===x.of&&!before.includes(x.label)).map(x=>x.label);
+ badgeCheck();saveJ();renderJ();renderPass(e.z);return `<div class="stampok">🛂 <b>New passport stamp: ${e.name}</b> (${stampN(J)} of ${poolFor(state.course).length}).${now.length?` 🎉 Set finished: <b>${now.join(' and ')}</b>!`:''}</div>`}
 const BADGES=[['first','🌱 First Lead','Find one stop on your own',j=>j.correct>=1],['ten','🔟 Ten Leads','10 stops on your own',j=>j.correct>=10],['fifty','🏅 Fifty Leads','50 stops on your own',j=>j.correct>=50],
  ['s5','🔥 Hot Trail','5 in a row',j=>j.best>=5],['case1','🕵️ Case Closed','Catch your first thief',j=>j.cases>=1],['case5','📁 Five Cases','Close 5 cases',j=>j.cases>=5],
  ['clean','✨ Clean Chase','Close a case with no wrong trips',j=>j.clean>=1],['chief','🚨 Chief Material',"Close a Chief's Challenge",j=>j.chief>=1],['book','📒 Full Case Book','Catch all 10 Free Radicals',j=>caughtN(j)>=SUS.length],['boss','🎩 Caught the Catalyst','Close the final case',j=>j.boss>=1],['daily3','📅 On the Beat','Solve the Daily Case 3 days in a row',j=>j.daily.best>=3],['cold','🧊 Cold Case Closed','Close a Cold Case',j=>j.cold>=1],['team','🤝 Team Player','Help your class reach a team goal',j=>j.team>=1],
+ ['pass10','🛂 Frequent Traveler','Stamp 10 elements in your Passport',j=>stampN(j)>=10],['passset','🧾 Full Set','Stamp a whole period or group',j=>setsDone(j)>=1],['passall','🌍 Whole Table','Stamp every element on your map',j=>stampN(j)>=poolFor(state.course).length],
  ['all','🧭 Explorer','Training, Case Files and Chief',j=>['train','case','chief'].every(k=>j.modes[k])]];
 const dailyState=()=>{const D=J.daily;return D.last===today()?'done':D.last===yesterday()&&D.streak?'alive':'new'};
 function modeShort(m){if(locked(m))return `🔒 Catch all 10 thieves first (${caughtN(J)}/${SUS.length})`;
@@ -651,7 +696,7 @@ function renderBook(){const n=caughtN(J);$('bookChip').textContent=`${n} / ${SUS
 function saveJ(){lbTick();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}}
 function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textContent=`Level ${l} • ${J.xp} XP`;$('lvl').textContent='Level '+l;$('xpFill').style.width=i+'%';$('xpTxt').textContent=i+' / 100 XP';
  $('rankLine').innerHTML=`Rank: <b>${rankOf(J.cases)}</b> · Cases closed: <b>${J.cases}</b>`;
- $('badges').innerHTML=BADGES.map(([id,t,d])=>`<div class="bdg ${J.badges[id]?'got':''}"><b>${id==='book'||id==='boss'?pic('badge-'+id)+t.slice(t.indexOf(' ')):t}</b>${d}</div>`).join('');renderLog()}
+ $('badges').innerHTML=BADGES.map(([id,t,d])=>`<div class="bdg ${J.badges[id]?'got':''}"><b>${id==='book'||id==='boss'?pic('badge-'+id)+t.slice(t.indexOf(' ')):t}</b>${d}</div>`).join('');renderLog();renderPass()}
 function award(assisted,bonus){const before=Math.floor(J.xp/100);if(assisted)J.xp+=2;else{J.xp+=10+Math.min(state.streak,5)*2+(bonus||0);J.correct++;J.best=Math.max(J.best,state.streak);J.modes[state.mode]=(J.modes[state.mode]||0)+1}
  badgeCheck();if(Math.floor(J.xp/100)>before)toast('Level up!');saveJ();renderJ()}
 /* ---------- class board ----------
@@ -797,7 +842,7 @@ function buildModes(){const fresh=!J.xp&&!J.correct;$('modes').innerHTML=GROUPS.
 /* Scrolling: only through ddView (embed.js), never scrollIntoView */
 function goTop(){if(window.ddView){ddView.toQuestion($('practice'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion($('practice'),{behavior:'auto'}),250)}}
 function buildCourses(){$('coursePick').innerHTML=COURSES.map(c=>`<button type="button" class="${c===state.course?'on':''}" aria-pressed="${c===state.course}" data-c="${c}">CHEM ${c}</button>`).join('');
- $('coursePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.course=b.dataset.c;ui.course=state.course;saveUI();buildCourses();buildRef();newCase()})}
+ $('coursePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.course=b.dataset.c;ui.course=state.course;saveUI();buildCourses();buildRef();renderPass();newCase()})}
 
 /* ---------- drawing the case ---------- */
 const hereEl=()=>C.leg>0?C.route[C.leg-1]:null;
@@ -890,12 +935,12 @@ function finishLeg(revealed){const leg=C.legs[C.leg],a=leg.a;if(C.stage&&C.stage
  const hit=$('map').querySelector(`.el[data-z="${a.z}"]`);if(hit){hit.classList.remove('sel');hit.classList.add('hit')}$('pickLine').innerHTML=`The trail leads to <b>${nm(a)}</b>.`;
  const why=`<ul>${leg.clues.map(c=>`<li>${c.ok}</li>`).join('')}</ul>`;
  if(revealed){state.assist++;state.streak=0;C.help++;fb('good',`👀 The thief went to <b>${nm(a)}</b>.${why}<small>Assisted: no point this time.</small>`);award(true)}
- else{spend(COST.trip);if(won2&&C.hours0!=null){C.hours=Math.min(C.hours0,C.hours+COST.wrong);drawBar()}if(!state.missed){state.correct++;state.streak++;confetti();award(false)}
-  fb('good',`✅ ${state.missed?'There it is.':'Right on the trail!'} The thief went to <b>${nm(a)}</b>.${why}${won2?`<div class="againok">🔁 <b>Second chance cleared${C.hours0!=null?`: +${COST.wrong} hours back`:''}.</b> You used the clue on ${SKN[leg.clues[bi].type]} correctly this time.</div>`:''}`)}stats();buildModes()}
+ else{const stampLine=stampIt(a);spend(COST.trip);if(won2&&C.hours0!=null){C.hours=Math.min(C.hours0,C.hours+COST.wrong);drawBar()}if(!state.missed){state.correct++;state.streak++;confetti();award(false)}
+  fb('good',`✅ ${state.missed?'There it is.':'Right on the trail!'} The thief went to <b>${nm(a)}</b>.${why}${won2?`<div class="againok">🔁 <b>Second chance cleared${C.hours0!=null?`: +${COST.wrong} hours back`:''}.</b> You used the clue on ${SKN[leg.clues[bi].type]} correctly this time.</div>`:''}${stampLine}`)}stats();buildModes()}
 function lose(){state.done=true;C.phase='lost';ddLog(false,'time');endRow();$('nextBottom').textContent='New case →';const rest=C.route.slice(C.leg).map(nm).join(' → ');drawBar();
  if(C.stage&&C.stage.pending)C.stage=null;drawLab();if($('map'))drawMap();if($('lineup'))drawLineup();
  fb('bad',`⏰ <b>Out of time.</b> The thief got away with ${C.item}.<br>${rest?`The rest of the trail was: <b>${rest}</b>.<br>`:''}The thief was <b>${C.culprit.who}</b> (${C.culprit.f}):<ul>${evidenceFor(C.culprit).filter(x=>x.cat!=='comp').map(x=>`<li>${x.why(C.culprit)}.</li>`).join('')}</ul>Try a new case. Ask fewer witnesses only when you are sure, and use 💡 Hint: it is free.${reportHTML()}`);
- if(C.mode==='daily')$('nextBottom').textContent='Try today\'s case again →';saveJ();renderJ();buildModes();lbDone()}
+ if(C.mode==='daily')$('nextBottom').textContent='Try today\'s case again →';saveJ();renderJ();buildModes();lbDone();SND.p('lose');cutAway()}
 function win(revealed){C.phase='won';ddLog(!revealed&&!state.missed,revealed?'shown':'');if(C.stage&&C.stage.pending)closeStage(false);endRow();drawLab();drawLineup();drawBar();const s=C.culprit,why=`<ul>${(C.tests.length?C.tests.map(t=>t.ev):evidenceFor(s).filter(x=>x.cat!=='comp')).map(x=>`<li>${x.why(s)}.</li>`).join('')}</ul>`;
  if(revealed){state.assist++;state.streak=0;fb('good',`👀 The thief is <b>${s.who}</b>, who carries ${s.f} (${s.what}).${why}<small>Assisted: this case does not count toward your rank or Case Book.</small>${reportHTML()}`);award(true);stats();buildModes();lbDone();return}
  const first=!state.missed,r0=rankOf(J.cases);if(first){state.correct++;state.streak++}
@@ -1011,6 +1056,7 @@ const TOUR_STEPS=[
  ['#btnRow','Travel there, get a free 💡 Hint, or 👀 Show answer (no point). A wrong trip costs 4 hours, and you see which clue the element did not fit.'],
  ['#refPanel','The Detective\'s Handbook has the rule behind every clue and lab test.'],
  ['#bookPanel','📒 Every thief you catch goes in your Case Book. Catch all 10 to open the final case.'],
+ ['#passPanel','🛂 Your Passport: every element you track the thief to gets a stamp. Fill a whole row or column to finish a set.'],
  ['#logPanel','📋 Your week: cases closed, a code to send your instructor, and a skill report that shows what to practice.'],
  ['#boardPanel','🏆 Join your class board with a class code and a nickname to see the top 10 this week.'],
  ['#journey','Your XP, rank and badges. Close cases to get promoted.']];

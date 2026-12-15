@@ -23,7 +23,7 @@
     "detective",
     "mystery"
   ],
-  "version": "1.6",
+  "version": "1.7",
   "status": "working",
   "provides": [
     {
@@ -80,6 +80,11 @@
       "what": "Web Audio sound kit with a three-way button (off, effects, effects + music): named effects made from tones and noise, and a looping chiptune scheduler",
       "where": "index.html (SND, sndToggle, sndApply)",
       "use": "Copy SND and the #sndBtn button; call SND.p('right') and so on. Change LEAD and BASS (MIDI note numbers, 0 = rest) for a new tune."
+    },
+    {
+      "what": "Passport collection: a small periodic table that fills in as elements are earned, with period and group sets and badges",
+      "where": "index.html (renderPass, stampIt, passSets, .pmap/.pel CSS)",
+      "use": "Copy for any game that wants a collect-every-element goal. Call stampIt(element) when one is earned; it returns the feedback line."
     }
   ]
 }
