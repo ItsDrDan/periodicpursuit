@@ -8,7 +8,8 @@
  the next element (period, group, valence electrons, protons, ions, formulas...).
  Lab reports along the way describe the thief's signature substance (solubility,
  conductivity, litmus, flame test, fizz with acid); at the last stop the student
- names the thief from a lineup of 10 substances.
+ names the thief from a lineup of 10 substances. CHEM 3B adds Biomolecule Pursuit (v1.15) with
+ its own biomolecule crime lab (Benedict's, Seliwanoff's, iodine, biuret, bromine).
  Shared pieces (never edited here): chemparse, tour.v2, track.js, present.js, icons, embed.js, party.
  Run audit() in the browser console before shipping: it checks that every set of
  clues points to exactly one element and every set of lab reports to one suspect.
@@ -106,7 +107,11 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .nuc{white-space:nowrap}.nuc .az{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.66em;line-height:1.05;vertical-align:middle;margin-right:1px;font-weight:800}
 .deq{display:block;font-size:19px;font-weight:800;margin-top:7px;text-align:center;color:#22304a}.deq .nw{white-space:nowrap}.deq .qb{display:inline-block;min-width:30px;padding:0 6px;border:2px dashed #8e97d8;border-radius:8px;color:#3a44b8}
 .map.board{grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px;gap:5px}.map.board.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.map.board.c2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
-.map.board .el{min-height:46px;padding:4px 3px}.map.board .el .s{font-size:15px;line-height:1.15;text-align:center;overflow-wrap:anywhere}.el.bx{background:#f4f6fb}.legend.bl>span:not(.bk){display:none}
+.map.board .el{min-height:46px;padding:4px 3px}.map.board .el .s{font-size:15px;line-height:1.15;text-align:center;overflow-wrap:anywhere}.el.bx{background:#f4f6fb}
+.el.fc{background:#fdf0d9}.el.fl{background:#fff8c8}.el.fp{background:#f1e7fb}.el.fn{background:#e2f0fb}
+.legend .lg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin:0 3px 0 8px;border:1px solid #0003}.legend .lg.fc{background:#fdf0d9;margin-left:0}.legend .lg.fl{background:#fff8c8}.legend .lg.fp{background:#f1e7fb}.legend .lg.fn{background:#e2f0fb}
+.tests.k6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lab.fu .deq{margin:4px 0 6px}.lab.fu .iq{font-weight:800;margin-bottom:6px}.ich.right{border-color:#6fb98a;background:#e9f7ee}.legend.bl>span:not(.bk){display:none}
 details.lines{grid-column:1/-1;border:2px dashed #c3cbe0;border-radius:16px;padding:2px 10px;background:#fafbff;margin-top:6px}details.lines>summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}details.lines>summary::-webkit-details-marker{display:none}details.lines>summary:after{content:'▾';margin-left:auto}details.lines[open]>summary:after{content:'▴'}details.lines>summary small{font-weight:600}details.lines>.modes{margin:2px 0 8px}
 .map.strip{grid-template-columns:repeat(6,minmax(0,1fr));max-width:420px}.map.strip .el .s{font-size:18px}
 .lab.shield{background:#fff8ec;border-color:#ecd29a}.shh{font-size:13px;letter-spacing:.04em;color:#8a5a12;font-weight:900}
@@ -140,6 +145,7 @@ details.lines{grid-column:1/-1;border:2px dashed #c3cbe0;border-radius:16px;padd
 .fl{transform-origin:50% 100%;transform-box:fill-box;animation:flick .5s ease-in-out infinite}.bub{animation:rise 1.3s linear infinite}.fin{animation:fadein 1.2s ease-out both}.halo{animation:glow 1.4s ease-in-out infinite}
 /* case book */
 .bookgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.bk.bkh{grid-column:1/-1;border:0;background:none;padding:10px 2px 0}
 .bk{border:2px dashed #d5dce2;border-radius:12px;padding:6px 8px;font-size:12.5px;background:#fff;line-height:1.25}.bk b{display:block;font-size:13.5px}
 .bk.got{border:2px solid #f0cf86;background:#fff8e6}.bk .rap{display:block;margin-top:3px;color:#4c5a65}.bk .tag{display:block;font-weight:900;color:#b0563c}.bk.got .tag{color:#2e8a6b}
 .bk.boss{grid-column:1/-1}.mugimg{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle}
@@ -306,6 +312,7 @@ body.fx .chip.clock.tick{animation:fxtick .5s}.fxminus{position:absolute;margin:
  <li>Every thief you catch goes in your 📒 Case Book. Catch all 10 to open the final case.</li>
  <li>🎯 Skill Drill: pick one skill (say, ion charges) and every stop has a clue on it. No clock.</li>
  <li>☢️ Decay Chase (CHEM 3A): the loot is radioactive. Read the detector, tap the element the sample turned into, then pick its mass number. In some cases you first run a 🛡️ shield test (paper, aluminum, lead) to find out what the sample gives off. A wrong call costs 2 hours.</li>
+ <li>🥚 Biomolecule Pursuit (CHEM 3B): a board of 18 biomolecules and its own crime lab: water or CH₂Cl₂, Benedict’s, Seliwanoff’s, iodine, biuret and bromine. After each right stop, a bonus lab note asks for one missing product.</li>
  <li>Every element you track the thief to (without 👀 Show answer) gets a stamp in your 🛂 Passport.</li>
  <li>📅 The Daily Case is the same for everyone and new each day. 🧊 Cold Cases bring back the skills you missed.</li>
  <li>📋 The Detective's Log has your week, a code to send your instructor, and your skill report.</li>
@@ -359,10 +366,11 @@ const MODES=[
  {id:'rxn',title:'Reaction Pursuit',short:'4 stops: name the reaction type, find the missing product',icon:'⚗️',mb:'#fdf0e3',ma:'#dba56b',group:'More lines',legs:4,hours:36,board:'rxn',b3:true},
  {id:'quantum',title:'Quantum Address',short:'4 stops in the orbital hotel: n, ℓ and filling order',icon:'🏨',mb:'#f3ecfb',ma:'#aa8fd3',group:'More lines',legs:4,hours:36,board:'quantum',only:'1A'},
  {id:'fg',title:'Functional Group Pursuit',short:'4 stops: track the thief by functional group',icon:'🧪',mb:'#eaf7e6',ma:'#86b877',group:'More lines',legs:4,hours:36,board:'fg',only:'3B'},
+ {id:'mac',title:'Biomolecule Pursuit',short:'4 stops: carbohydrates, lipids, proteins and nucleic acids, with biomolecule lab tests',icon:'🥚',mb:'#fdf3e3',ma:'#d9a75f',group:'More lines',legs:4,hours:36,board:'mac',only:'3B'},
  {id:'chief',title:"Chief's Challenge",short:'5 stops, tougher clues, 38 hours',icon:'🚨',mb:'#fdeeed',ma:'#d98f87',group:'Test yourself',legs:5,hours:38},
  {id:'boss',title:'The Ringleader',short:'Final case: 6 stops, 44 hours',icon:'🎩',mb:'#f1eafc',ma:'#a58ad0',group:'Test yourself',legs:6,hours:44}];
 const GROUPS=['Learn','Practice','Test yourself','More lines'];
-/* a mode with only:'3A' shows for that class alone; CHEM 3B has just its own line (Functional Group Pursuit) */
+/* a mode with only:'3A' shows for that class alone; CHEM 3B has its own lines (Functional Group and Biomolecule Pursuit, plus the 3B versions of Molecule and Reaction Pursuit) */
 const modeOK=(m,c)=>m.only?m.only===c:c!=='3B'||!!m.b3,firstMode=c=>MODES.find(m=>modeOK(m,c)).id;
 const COST={ask:1,trip:3,wrong:4,warrant:3,test:2};
 /* Painted art (see ART-BRIEF.md): add a suspect id here once assets/sus-<id>.webp is in the repo; until then a raccoon emoji shows */
@@ -592,7 +600,7 @@ function coldPlan(pool,course,L){const weak=weakKeys(),want={};weak.filter(k=>k.
   const seen={};pool.slice(0,12).forEach(a=>cluesFor(a,pool,course).forEach(c=>seen[c.type]=1));
   Object.keys(seen).sort((p,q)=>((J.sk[p]||{}).r||0)+((J.sk[p]||{}).w||0)-((J.sk[q]||{}).r||0)-((J.sk[q]||{}).w||0)).slice(0,4).forEach(k=>want[k]=1)}
  const route=shuf(pool).map(a=>[new Set([0,1,2].reduce((t,i)=>t.concat(cluesFor(a,pool,course).map(c=>c.type)),[]).filter(t=>want[t])).size,a]).sort((p,q)=>q[0]-p[0]).slice(0,L).map(x=>x[1]);
- return {want,route:shuf(route),force:shuf(weak.filter(k=>!k.indexOf('lab:')).map(k=>k.slice(4)))}}
+ return {want,route:shuf(route),force:shuf(weak.filter(k=>!k.indexOf('lab:')).map(k=>k.slice(4)).filter(t=>TESTS.some(x=>x.cat===t)))}}
 function makeCase(modeId,course){if(modeId!=='daily')return makeCase0(modeId,course);
  RAND=seeded(hash('pp-daily|'+today()+'|'+course));try{return makeCase0(modeId,course)}finally{RAND=Math.random}}
 /* ---------- ☢️ Decay Chase (CHEM 3A Ch 14) ----------
@@ -859,20 +867,95 @@ function bioClues(a){const N=a.name,g=pick(a.g),qT=e=>e.q?(e.q===-1?'one negativ
   BC('b_c','C',`with ${numW(a.nc)} carbon atoms`,e=>e.nc===a.nc,`${N} has ${numW(a.nc)} carbon atoms.`,e=>`${e.name} has ${numW(e.nc)} carbon atoms.`,'Count every C in the formula, including the ones in COO⁻ and C=O.'),
   BC('b_chg','Q',`with ${qT(a)}`,e=>e.q===a.q,`${N} has ${qT(a)}.`,e=>`${e.name} has ${qT(e)}.`,'Count the –COO⁻ groups: each one is 1−.'),
   BC(rx[0],'Z',rx[1],e=>rx[2].includes(e.name),rx[3],e=>`${e.name} is not it. ${rx[4]}`,BTIP[rx[0]],{rxn:true})]}
+/* ----- 🥚 Biomolecule Pursuit (CHEM 3B): 18 biomolecules in four families. All four families on one board, the way a final review mixes them.
+   fam c carbohydrate, l lipid, p protein family, n nucleic acid family · size mono, di, poly (lipids are not polymers) · uk: what it is built from
+   link: gly glycosidic, pep peptide, pd phosphodiester, est ester · el: cho only C H O, n + nitrogen, np + nitrogen and phosphorus
+   np: nonpolar (dissolves in CH₂Cl₂, not water) · cc: a lipid with a C=C · red: reducing sugar · ket: has a ketose part ----- */
+const MAC_ITEMS=[
+ {name:'Glucose',fam:'c',size:'mono',el:'cho',red:1,det:'is an aldose: a six-carbon sugar with its C=O as an aldehyde at carbon 1',job:'is the main fuel carried in your blood'},
+ {name:'Fructose',fam:'c',size:'mono',el:'cho',red:1,ket:1,det:'is a ketose: a six-carbon sugar with its C=O at carbon 2',job:'is the very sweet sugar in fruit and honey'},
+ {name:'Sucrose',fam:'c',size:'di',uk:'gf',link:'gly',el:'cho',ket:1,det:'is a nonreducing sugar: both sugar ends are tied up in its glycosidic bond',job:'is table sugar, from sugar cane and sugar beets'},
+ {name:'Lactose',fam:'c',size:'di',uk:'galg',link:'gly',el:'cho',red:1,det:'has a β(1→4) bond between a galactose and a glucose',job:'is the sugar in milk'},
+ {name:'Starch',fam:'c',size:'poly',uk:'glc',link:'gly',el:'cho',det:'has glucose units joined α(1→4), which your digestive enzymes can break',job:'is how plants store glucose, in potatoes, rice and bread'},
+ {name:'Cellulose',fam:'c',size:'poly',uk:'glc',link:'gly',el:'cho',det:'has glucose units joined β(1→4), which humans cannot digest',job:'is the fiber in plant cell walls, like cotton and paper'},
+ {name:'Stearic acid',fam:'l',el:'cho',np:1,det:'has 18 carbons and no C=C: a saturated fatty acid',job:'is a fatty acid in beef fat and cocoa butter'},
+ {name:'Oleic acid',fam:'l',el:'cho',np:1,cc:1,det:'has 18 carbons and one cis C=C: an unsaturated fatty acid',job:'is the main fatty acid in olive oil'},
+ {name:'Tristearin',fam:'l',uk:'g3',link:'est',el:'cho',np:1,det:'is a triglyceride (triacylglycerol): three fatty acids joined to one glycerol',job:'is how animals store energy as solid fat'},
+ {name:'Lecithin',fam:'l',uk:'g2p',link:'est',el:'np',det:'has a polar phosphate head and two nonpolar fatty acid tails',job:'forms the double layer of every cell membrane'},
+ {name:'Cholesterol',fam:'l',el:'cho',np:1,cc:1,det:'has four fused carbon rings: a steroid',job:'keeps cell membranes flexible and is used to make steroid hormones'},
+ {name:'Amino acid',fam:'p',size:'mono',el:'n',det:'has an amino group and a carboxyl group on the same carbon, plus an R group',job:'is the building block of proteins'},
+ {name:'Dipeptide',fam:'p',size:'di',uk:'aa2',link:'pep',el:'n',det:'has exactly one peptide bond'},
+ {name:'Protein',fam:'p',size:'poly',uk:'aa',link:'pep',el:'n',det:'folds into a 3-D shape that is held in place by its R groups',job:'can speed up a reaction as an enzyme, like amylase'},
+ {name:'Nucleotide',fam:'n',size:'mono',el:'np',det:'has three parts: a sugar, a phosphate group and a nitrogen base',job:'is the building block of DNA and RNA'},
+ {name:'DNA',fam:'n',size:'poly',uk:'nt',link:'pd',el:'np',det:'has deoxyribose as its sugar and thymine (T) as one of its bases',job:'stores the genetic code in the nucleus'},
+ {name:'RNA',fam:'n',size:'poly',uk:'nt',link:'pd',el:'np',det:'has ribose as its sugar and uracil (U) instead of thymine',job:'carries the code from the nucleus to the ribosome'},
+ {name:'ATP',fam:'n',size:'mono',el:'np',det:'has three phosphate groups in a row',job:"is the cell's energy currency"}]
+ .map((x,i)=>Object.assign({bd:'mac',z:7001+i,sym:x.name,aria:x.name,tile:x.name,full:x.name,stn:`${x.name} Station`,size:null,uk:null,link:null,np:0,cc:0,red:0,ket:0,job:null},x));
+const MGAME={c:['Sweet Structures','carbohydrates'],l:['Lipid Lab','lipids'],p:['Peptide Party!','aminoacids'],n:['Helix Hustle','nucleicacids']},mGame=f=>`<a href="https://itsdrdan.github.io/${MGAME[f][1]}/" target="_blank" rel="noopener">${MGAME[f][0]}</a>`;
+const MFAM={c:'a carbohydrate (a sugar or a chain of sugars)',l:'a lipid',p:'from the protein family (an amino acid, a peptide or a protein)',n:'from the nucleic acid family (a nucleotide, or a chain of them)'},
+ MFAMS={c:'a carbohydrate',l:'a lipid',p:'in the protein family',n:'in the nucleic acid family'},
+ MSIZE={mono:'a single building block (a monomer)',di:'made of exactly two building blocks',poly:'a polymer: a long chain of building blocks'},
+ MUK={gf:'one glucose and one fructose',galg:'one galactose and one glucose',glc:'glucose units only',g3:'glycerol and three fatty acids',g2p:'glycerol, two fatty acids, a phosphate group and choline',aa2:'two amino acids',aa:'many amino acids',nt:'nucleotides'},
+ MLINK={gly:'glycosidic bonds (sugar to sugar, through an O)',pep:'peptide bonds (C=O to N–H, between amino acids)',pd:'phosphodiester bonds (sugar to phosphate to sugar)',est:'ester bonds (fatty acid to glycerol)'},
+ MEL={cho:'only carbon, hydrogen and oxygen',n:'nitrogen, but no phosphorus',np:'both nitrogen and phosphorus'},
+ MTIP={F:'Carbohydrates are sugars and chains of sugars. Lipids are fats, oils, steroids and membrane lipids. Proteins are built from amino acids. Nucleic acids are built from nucleotides.',
+  S:'A monomer is one building block. Two joined blocks make a “di-” molecule (a disaccharide or a dipeptide). Many joined blocks make a polymer. Lipids are not polymers.',
+  U:'Starch and cellulose are made of glucose only. Proteins are chains of amino acids. DNA and RNA are chains of nucleotides. A triglyceride is glycerol plus three fatty acids.',
+  L:'Each family has its own link. Sugars join by glycosidic bonds, amino acids by peptide bonds, nucleotides by phosphodiester bonds, and fatty acids join glycerol by ester bonds. Each link forms when water leaves (condensation) and breaks when water is added (hydrolysis).',
+  E:'Carbohydrates and most lipids have only C, H and O. Proteins add N, in their amino groups. Nucleic acids, ATP and phospholipids add P, in their phosphate groups, and they have N too (in the bases, or in choline).',
+  P:'Like dissolves like. Long C–H chains and carbon rings are nonpolar, so fats, oils and cholesterol dissolve in CH₂Cl₂, not in water. Sugars, amino acids and nucleotides have polar groups (–OH, charged ends) that water attracts.',
+  R:'A reducing sugar has a free C=O end. It reduces the blue Cu²⁺ in Benedict’s reagent to brick-red Cu₂O. Glucose, fructose and lactose are reducing sugars. Sucrose is not: both of its ends are tied up.',
+  K:'Seliwanoff’s reagent turns red fast with a ketose. Fructose is a ketose, and sucrose is half fructose. Glucose is an aldose, so it stays pale.',
+  C:'An unsaturated lipid has at least one C=C. Bromine adds across a C=C, so its orange-brown color disappears (Experiment 9).',
+  D:'Picture the structure: which sugar, which bonds, how many rings, how long the chain.',J:'Think about what each biomolecule does in your body or in food.'};
+function macClues(a){const N=a.name,out=[],add=(t,cat,desc,test,ok,miss,x)=>out.push(BC(t,cat,desc,test,ok,miss,MTIP[cat],x));
+ add('g_fam','F',`that is ${MFAM[a.fam]}`,e=>e.fam===a.fam,`${N} is ${MFAMS[a.fam]}.`,e=>`${e.name} is ${MFAMS[e.fam]}.`);
+ if(a.size)add('g_size','S',`that is ${MSIZE[a.size]}`,e=>e.size===a.size,`${N} is ${MSIZE[a.size]}.`,e=>e.size?`${e.name} is ${MSIZE[e.size]}.`:`${e.name} is a lipid, and lipids are not built as chains of repeating units.`);
+ if(a.uk)add('g_unit','U',`built from ${MUK[a.uk]}`,e=>e.uk===a.uk,`${N} is built from ${MUK[a.uk]}.`,e=>e.uk?`${e.name} is built from ${MUK[e.uk]}.`:`${e.name} is a single molecule, not built from smaller units.`);
+ if(a.link)add('g_link','L',`whose parts are held together by ${MLINK[a.link]}`,e=>e.link===a.link,`${N}: ${MLINK[a.link]}.`,e=>e.link?`${e.name} has ${MLINK[e.link]}.`:`${e.name} is a single unit: no linking bonds between building blocks.`);
+ add('g_el','E',`that contains ${MEL[a.el]}`,e=>e.el===a.el,`${N} contains ${MEL[a.el]}.`,e=>`${e.name} contains ${MEL[e.el]}.`);
+ if(a.np)add('g_pol','P','that is nonpolar: it dissolves in CH₂Cl₂, but not in water',e=>!!e.np,`${N} is mostly C–H: nonpolar, so it dissolves in CH₂Cl₂.`,e=>e.name==='Lecithin'?'Lecithin has a polar, charged head that water attracts.':e.name==='Cellulose'?'Cellulose has many –OH groups. It is polar, even though its chains are too big to dissolve.':`${e.name} has polar groups that water attracts.`);
+ if(a.fam==='c')add('g_red','R',a.red?'that is a reducing sugar: it turns Benedict’s reagent brick red':'that is a carbohydrate but not a reducing sugar: Benedict’s reagent stays blue',e=>e.fam==='c'&&!!e.red===!!a.red,
+  a.red?`${N} has a free C=O end, so it reduces Cu²⁺: brick red.`:`${N} has no free C=O end to reduce Cu²⁺, so Benedict’s stays blue.`,e=>e.fam!=='c'?`${e.name} is not a carbohydrate.`:e.red?`${e.name} is a reducing sugar: Benedict’s turns brick red.`:`${e.name} is not a reducing sugar: Benedict’s stays blue.`);
+ if(a.ket)add('g_ket','K','that turns Seliwanoff’s reagent red fast: it has a ketose part',e=>!!e.ket,`${N} ${a.name==='Sucrose'?'is half fructose, a ketose':'is a ketose'}, so Seliwanoff’s turns red fast.`,e=>e.fam!=='c'?`${e.name} is not a sugar.`:`${e.name} has no ketose part, so Seliwanoff’s stays pale.`);
+ if(a.cc)add('g_cc','C','that is a lipid with a C=C double bond',e=>e.fam==='l'&&!!e.cc,`${N} has a C=C, so it takes the color out of bromine.`,e=>e.fam!=='l'?`${e.name} is not a lipid.`:e.name==='Lecithin'?'The lecithin on this board has saturated tails: no C=C.':`${e.name} has no C=C: it is saturated.`);
+ add('g_det','D',`that ${a.det}`,e=>e===a,`${N} ${a.det}.`,e=>`${e.name} ${e.det}.`);
+ if(a.job)add('g_job','J',`that ${a.job}`,e=>e===a,`${N} ${a.job}.`,e=>e.job?`${e.name} ${e.job}.`:`${e.name} does a different job.`);
+ return out}
+/* follow-up at each station: the thief's lab note with one product missing. [equation with ?, missing product, {wrong choice: why not}, what the reaction is] */
+const MFU={
+ Glucose:['C₆H₁₂O₆ → 2 CH₃CH₂OH + 2 ?','CO₂',{'O₂':'Fermentation runs without oxygen, and the atoms would not balance: the 2 C left over need a carbon product.','H₂O':'Water has no carbon. 6 C go in, and the 2 ethanol hold only 4 C.','CH₄':'Methane is not made by yeast, and 2 CH₄ would leave the O atoms unbalanced.'},'Fermentation (Experiment 8): yeast turns glucose into ethanol and carbon dioxide, the bubbles you collect.'],
+ Fructose:['Sucrose + H₂O → ? + fructose','glucose',{galactose:'Galactose comes from lactose, the milk sugar, not from table sugar.',glycerol:'Glycerol comes from fats, not from sugars.','amino acids':'Amino acids come from proteins, not from sugars.'},'Hydrolysis of sucrose: water breaks the glycosidic bond into its two monosaccharides.'],
+ Sucrose:['Sucrose + H₂O → glucose + ?','fructose',{galactose:'Galactose is the partner of glucose in lactose, the milk sugar.',ribose:'Ribose is the sugar in RNA, not part of table sugar.',glycerol:'Glycerol comes from fats, not from sugars.'},'Hydrolysis of sucrose: the products are glucose and fructose. Sucrase in your small intestine does this.'],
+ Lactose:['Lactose + H₂O → glucose + ?','galactose',{fructose:'Fructose is the partner of glucose in sucrose, table sugar.',ribose:'Ribose is the sugar in RNA.','fatty acids':'Fatty acids come from fats, not from sugars.'},'Hydrolysis of lactose by lactase. People with low lactase cannot do this step well.'],
+ Starch:['Starch + many H₂O → many ?','glucose',{fructose:'Starch has no fructose units in it.','amino acids':'Amino acids come from proteins, not from starch.',glycerol:'Glycerol comes from fats, not from starch.'},'Complete hydrolysis of starch. Amylase starts it in your mouth (Experiment 13).'],
+ Cellulose:['many glucose → cellulose + many ?','H₂O',{'CO₂':'No carbon leaves when glucose units join: every C ends up in the cellulose.','O₂':'Joining sugars does not make oxygen gas.',fructose:'Cellulose has no fructose units, and no sugar is left over when the units join.'},'Condensation: each glycosidic bond that forms gives off one H₂O. A plant builds cellulose this way.'],
+ 'Stearic acid':['Tristearin + 3 H₂O → ? + 3 stearic acid','glycerol',{glucose:'Glucose comes from carbohydrates, not from fats.',cholesterol:'Cholesterol is a steroid. It is not part of a triglyceride.','amino acids':'Amino acids come from proteins, not from fats.'},'Hydrolysis of a triglyceride: lipase breaks the three ester bonds, giving glycerol and three fatty acids.'],
+ 'Oleic acid':['Oleic acid + 2 [H] → ?','stearic acid',{'oleic acid':'Adding H across the C=C changes the molecule: it becomes saturated.',glycerol:'Glycerol is the backbone of a fat, not what forms when a fatty acid gains H.','CO₂':'Adding [H] is a reduction. Nothing is burned, so no CO₂ forms.'},'Hydrogenation: [H] adds across the one C=C, so the unsaturated fatty acid becomes saturated (18 C, no C=C).'],
+ Tristearin:['Tristearin + 3 H₂O → glycerol + 3 ?','stearic acid',{'oleic acid':'Oleic acid has a C=C, and the fatty acids in tristearin have none.',glucose:'Glucose comes from carbohydrates, not from fats.','amino acids':'Amino acids come from proteins, not from fats.'},'Hydrolysis of a triglyceride: the three ester bonds break, so the three fatty acids are freed.'],
+ Lecithin:['Lecithin + 4 H₂O → glycerol + 2 fatty acids + phosphate + ?','choline',{glucose:'A phospholipid has no sugar in it.',cholesterol:'Cholesterol sits next to lecithin in a membrane, but it is not part of it.','amino acids':'Amino acids come from proteins.'},'Complete hydrolysis of lecithin: its head is phosphate plus choline, which holds the N.'],
+ 'Amino acid':['2 amino acids → dipeptide + ?','H₂O',{'CO₂':'No carbon leaves when amino acids join: every C ends up in the dipeptide.','NH₃':'The N stays in the peptide bond. It does not leave as ammonia.','O₂':'Joining amino acids does not make oxygen gas.'},'Condensation: the peptide bond forms when water leaves.'],
+ Dipeptide:['Dipeptide + H₂O → 2 ?','amino acids',{nucleotides:'Nucleotides come from DNA and RNA.','fatty acids':'Fatty acids come from fats.','glucose':'Glucose comes from carbohydrates.'},'Hydrolysis of the one peptide bond gives back the two amino acids.'],
+ Protein:['Protein + many H₂O → many ?','amino acids',{nucleotides:'Nucleotides come from DNA and RNA, not from proteins.',glucose:'Glucose comes from carbohydrates.','fatty acids':'Fatty acids come from fats.'},'Complete hydrolysis of a protein: every peptide bond breaks. Digestion does this.'],
+ Nucleotide:['Nucleotide + 2 H₂O → sugar + phosphate + ?','nitrogen base',{'amino acid':'Amino acids are the units of proteins, not part of a nucleotide.',glycerol:'Glycerol is the backbone of a fat.','fatty acid':'Fatty acids are part of lipids.'},'A nucleotide has three parts: a sugar, a phosphate and a nitrogen base (A, G, C, T or U).'],
+ DNA:['DNA + many H₂O → many ?','nucleotides',{'amino acids':'Amino acids come from proteins.',glucose:'DNA has deoxyribose, but it is not a chain of glucose.','fatty acids':'Fatty acids come from fats.'},'Hydrolysis of DNA breaks the phosphodiester bonds and frees its nucleotides.'],
+ RNA:['many nucleotides → RNA + many ?','H₂O',{'CO₂':'No carbon leaves when nucleotides join.','NH₃':'The bases keep their N. No ammonia leaves.','O₂':'Joining nucleotides does not make oxygen gas.'},'Condensation: each phosphodiester bond that forms gives off water.'],
+ ATP:['ATP + H₂O → ? + phosphate + energy','ADP',{AMP:'AMP has only one phosphate. Water breaks just one phosphate bond here.',adenine:'Only the last phosphate breaks off. The base stays attached.','glucose':'ATP has ribose, not glucose, and it stays in the product.'},'Hydrolysis of ATP: the last phosphate breaks off, and the energy powers work in the cell.']};
 const BOARDS={
  ion:{icon:'🧲',one:'ion',noun:'an ion',cols:4,items:ION_ITEMS,clues:ionClues,aria:'Board of ions.',legend:'<i style="background:#eaf3fc"></i>cation (+) &nbsp; <i style="background:#fff6da"></i>anion (−) &nbsp; Each tile is one ion. The names are for you to work out.',blurb:'<b>🧲 Ion Pursuit.</b> This line stops at ions, not elements. The witnesses talk about charges, oxygens and names.'},
  mol:{icon:'💧',one:'molecule',noun:'a molecule',cols:4,items:MOL_ITEMS,clues:molClues,aria:'Board of molecules.',legend:'Each tile is one molecule. Sketch the Lewis structure to find the shape.',blurb:'<b>💧 Molecule Pursuit.</b> This line stops at molecules. The witnesses talk about shape, polarity and attractions between molecules.'},
  quantum:{icon:'🏨',one:'subshell',noun:'a subshell',cols:4,items:Q_ITEMS,clues:qClues,aria:'Board of subshells.',legend:'Each tile is one subshell: the number is n, the letter gives ℓ (s = 0, p = 1, d = 2, f = 3).',blurb:'<b>🏨 Quantum Address.</b> The thief is hiding in the orbital hotel. The witnesses talk in quantum numbers.'},
  fg:{icon:'🧪',one:'functional group',noun:'a functional group',cols:3,rej:1,want:true,items:FG_ITEMS,clues:fgClues,aria:'Board of functional groups.',legend:'R = a carbon group. Ar = a benzene ring. X = F, Cl, Br or I.',blurb:'<b>🧪 Functional Group Pursuit.</b> This line stops at functional groups. The witnesses describe the group or a molecule that has it.'},
  bio:{icon:'🧬',one:'molecule',noun:'a molecule',cols:2,want:true,items:BIO_ITEMS,clues:bioClues,aria:'Board of molecules from metabolism.',legend:'Each tile is one molecule. –COO⁻ is a carboxylic acid group that has lost its H⁺, as it has at body pH.',blurb:'<b>🧬 Molecule Pursuit.</b> This line stops at molecules from metabolism. The witnesses talk about the reactions that connect them: oxidation, reduction, hydration and hydrolysis.'},
+ mac:{icon:'🥚',one:'biomolecule',noun:'a biomolecule',cols:3,items:MAC_ITEMS,clues:macClues,aria:'Board of 18 biomolecules: carbohydrates, lipids, proteins and nucleic acids.',legend:'<i class="lg fc"></i>carbohydrate <i class="lg fl"></i>lipid <i class="lg fp"></i>protein family <i class="lg fn"></i>nucleic acid family',blurb:'<b>🥚 Biomolecule Pursuit.</b> Stops at carbohydrates, lipids, proteins and nucleic acids. The crime lab runs your biomolecule lab tests, and each station has a bonus lab note.'},
  rxn:{icon:'⚗️',one:'reaction type',noun:'a reaction type',cols:2,items:[],clues:()=>[],aria:'Reaction types.',legend:'',blurb:'<b>⚗️ Reaction Pursuit.</b> At every stop the thief sets off a reaction. Name the kind of reaction and find the missing product to stay on the trail.'}};
 Object.keys(BOARDS).forEach(k=>{BOARDS[k].pool=course=>BOARDS[k].items.filter(x=>!x.c1||course==='1A'||k==='ion')   /* the four rarer ions are on the CHEM 3A board too, but they are the answer less often (see boardCase) */});
 function boardPick(a,pool,B,course){const all=B.clues(a,pool,course);all.forEach(c=>c.u=pool.filter(c.test).length===1);const need=B.want&&all.some(c=>c.rxn);   /* CHEM 3B boards: every stop gets its reaction clue */const fits=t=>pool.filter(e=>t.every(c=>c.test(e))).length===1;let fbk=null;
  for(let i=0;i<700;i++){const t=shuf(all).slice(0,3);if(t.length<3||new Set(t.map(c=>c.cat)).size<3||!fits(t)||(need&&!t.some(c=>c.rxn)))continue;const solo=t.filter(c=>c.u&&!c.rxn).length;
   if(solo>1||(solo&&i<350&&RAND()<(B.rej||.5))){   /* at most one clue that settles it alone (a name, an example, the filling order), about half the time */if(!fbk||solo<fbk.s)fbk={t,s:solo};continue}return t}
  if(fbk)return fbk.t;throw new Error('no clues for '+a.name)}
-function caseShell(m,course,pool,route,legs,x){const hrs=ui.easy||(x&&x.train)?null:m.hours,fresh=SUS.filter(s=>!(J.caught||{})[s.id]);
- return Object.assign({mode:m.id,course,pool,L:m.legs,hours:hrs,hours0:hrs,route,culprit:!fresh.length?pick(SUS):RAND()<.75?pick(fresh):pick(SUS),item:pick(ITEMS),place:pick(PLACES),day:today(),force:[],rep:{},legMiss:{},arrMiss:{},legs,
+function caseShell(m,course,pool,route,legs,x){const hrs=ui.easy||(x&&x.train)?null:m.hours,K=m.board==='mac'?'bio':'chem',SS=KITS[K].SUS,CB=(K==='bio'?J.bcaught:J.caught)||{},fresh=SS.filter(s=>!CB[s.id]);
+ return Object.assign({kit:K,mode:m.id,course,pool,L:m.legs,hours:hrs,hours0:hrs,route,culprit:!fresh.length?pick(SS):RAND()<.75?pick(fresh):pick(SS),item:pick(ITEMS),place:pick(PLACES),day:today(),force:[],rep:{},legMiss:{},arrMiss:{},legs,
   again:null,samples:Math.min(m.legs,4),tests:[],ran:[],sampleUsed:false,stage:null,leg:0,phase:'leg',heard:[false,false,false],tried:[],sel:null,wrong:0,help:0,susTried:[]},x)}
 const lineNew=(m,c)=>!((J.bl||{})[blKey(m,c)]);   /* the first case on each line is a training run: no clock, a note on every clue */
 function wsample(pool,n,w){const c=pool.slice(),out=[];while(out.length<n&&c.length){let t=RAND()*c.reduce((s,x)=>s+w(x),0),i=0;while(i<c.length-1&&(t-=w(c[i]))>0)i++;out.push(c.splice(i,1)[0])}return out}
@@ -998,15 +1081,17 @@ function rxBalanced(eq){const dig=s=>s.replace(/[₀-₉]/g,d=>'₀₁₂₃₄�
    f=f.replace(/\(([^)]+)\)(\d*)/g,(x,inner,n)=>{let o='';for(let i=0;i<(+n||1);i++)o+=inner;return o});const re=/([A-Z][a-z]?)(\d*)/g;let a;while((a=re.exec(f)))tot[a[1]]=(tot[a[1]]||0)+k*(+a[2]||1)});return tot},
   [L,Rt]=eq.split(' → ').map(count);return Object.keys(Object.assign({},L,Rt)).every(k=>L[k]===Rt[k])}
 
-function boardHTML(){const here=hereEl();return C.pool.map(e=>{const no=C.tried.includes(e),k=e.bd==='ion'?(e.q>0?'mt':'nm'):'bx';
+function boardHTML(){const here=hereEl();return C.pool.map(e=>{const no=C.tried.includes(e),k=e.bd==='ion'?(e.q>0?'mt':'nm'):e.bd==='mac'?'f'+e.fam:'bx';
  return `<button type="button" class="el bt ${k}${e===here?' here':''}${no?' no':''}${C.sel===e?' sel':''}" data-z="${e.z}" aria-pressed="${C.sel===e}" aria-label="${e.aria||e.tile||e.sym}${e===here?', you are here':''}${no?', already tried':''}" ${no||(e===here&&!C.rx)||state.done||(C.rx&&C.legs[C.leg].s2open)?'disabled':''}><span class="s">${e.tile||e.sym}</span></button>`}).join('')}
-Object.assign(SKN,{i_chg:'Ion charges',i_bal:'Balancing ion charges',i_kind:'Cations and anions',i_poly:'Polyatomic ions',i_nO:'Oxygens in an ion',i_end:'Ion name endings',i_name:'Ion names',i_el:'Reading ion formulas',i_cmpd:'Roman numerals in names',
+Object.assign(SKN,{g_fam:'Biomolecule families',g_size:'Monomers, two-unit molecules and polymers',g_unit:'Building blocks of biomolecules',g_link:'Glycosidic, peptide, phosphodiester and ester bonds',g_el:'Elements in biomolecules',g_pol:'Polar or nonpolar biomolecules',g_red:'Reducing sugars',g_ket:'Ketoses (Seliwanoff’s test)',g_cc:'Unsaturated lipids',g_det:'Biomolecule structures',g_job:'Biomolecule jobs',g_eq:'Hydrolysis and condensation',
+ 'lab:bsol':'Lab: water or CH₂Cl₂','lab:ben':'Lab: Benedict’s test','lab:sel':'Lab: Seliwanoff’s test','lab:iod':'Lab: iodine test','lab:biu':'Lab: biuret test','lab:br':'Lab: bromine test',
+ i_chg:'Ion charges',i_bal:'Balancing ion charges',i_kind:'Cations and anions',i_poly:'Polyatomic ions',i_nO:'Oxygens in an ion',i_end:'Ion name endings',i_name:'Ion names',i_el:'Reading ion formulas',i_cmpd:'Roman numerals in names',
  m_shape:'Molecular shape (VSEPR)',m_ang:'Bond angles',m_grp:'Electron groups',m_lp:'Lone pairs',m_pol:'Polar or nonpolar',m_imf:'Attractions between molecules',m_ve:'Valence electron count',m_el:'Reading molecular formulas',
  q_n:'Quantum number n',q_l:'Quantum number ℓ',q_ml:'Quantum number mℓ',q_orb:'Orbitals in a subshell',q_cap:'Electrons in a subshell',q_last:'Subshells on the periodic table',q_fill:'Filling order',q_shape:'Orbital shapes',
  f_name:'Functional group names',f_key:'Functional group features',f_ex:'Functional groups in formulas',f_atom:'Atoms in functional groups',f_co:'Carbonyl groups',f_oh:'Hydroxyl groups',f_nO:'Oxygens in functional groups',
  f_ox:'Oxidation and reduction of functional groups',f_add:'Addition reactions',f_hyd:'Hydrolysis and condensation',f_ab:'Acids and bases at body pH',b_grp:'Functional groups in metabolism molecules',b_c:'Reading condensed formulas',b_chg:'Charge at body pH',b_ox:'Oxidation and reduction in metabolism',b_add:'Hydration and dehydration',b_hyd:'Hydrolysis and esterification',b_ab:'Acids and conjugate bases',o_type:'Organic reaction types',o_prod:'Predicting organic products',
  f_ring:'Benzene rings in functional groups',f_bond:'Single and multiple bonds',r_type:'Reaction types',r_prod:'Predicting products',r_s2:'Reaction types: Scheme 2'});
-Object.keys(SKN).filter(k=>/^[imqfrbo]_/.test(k)).forEach(k=>DK.push(k));   /* board skills stay out of Cold Cases, which are built on the periodic table */
+Object.keys(SKN).filter(k=>/^[imqfrbog]_/.test(k)||/^lab:(bsol|ben|sel|iod|biu|br)$/.test(k)).forEach(k=>DK.push(k));   /* board skills stay out of Cold Cases, which are built on the periodic table */
 
 /* ============================ ENGINE ============================ */
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1154,9 +1239,9 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(window.ddParty&&ddParty.celebrate())return;const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<50;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
 /* journey */
 const JK=GAME_KEY+'-journey',jBlank=()=>({xp:0,correct:0,best:0,cases:0,clean:0,chief:0,boss:0,cold:0,decay:0,team:0,caught:{},stamps:{},modes:{},badges:{},sk:{},daily:{last:'',streak:0,best:0,n:0},wk:null,lb:null,pn:''});let J=jBlank();try{J=Object.assign(jBlank(),JSON.parse(localStorage.getItem(JK)||'{}'))}catch(e){}
-const caughtN=j=>SUS.filter(x=>j.caught&&j.caught[x.id]).length,bossOpen=()=>caughtN(J)>=SUS.length,locked=m=>m.id==='boss'&&!bossOpen();
+const caughtN=j=>SUS.filter(x=>j.caught&&j.caught[x.id]).length,bCaughtN=j=>BSUS.filter(x=>j.bcaught&&j.bcaught[x.id]).length,bossOpen=()=>caughtN(J)>=SUS.length,locked=m=>m.id==='boss'&&!bossOpen();
 if(locked({id:state.mode}))state.mode=MODES[0].id;
-const mug=x=>ART.includes(x.id)?`<img class="mugimg" src="assets/sus-${x.id}.webp" alt="">`:'🦝';
+const mug=x=>ART.includes(x.art||x.id)?`<img class="mugimg" src="assets/sus-${x.art||x.id}.webp" alt="">`:'🦝';
 /* passport: one stamp per element the thief was tracked to without Show answer. Sets = a whole period or group of the class's map. */
 const stampN=j=>poolFor(state.course).filter(e=>j.stamps&&j.stamps[e.z]).length;
 const passSets=j=>{const pool=poolFor(state.course),mk=(label,els)=>({label,n:els.filter(e=>j.stamps&&j.stamps[e.z]).length,of:els.length});
@@ -1176,7 +1261,7 @@ function stampIt(e){if(e.bd==='fg'){if(!J.fst)J.fst={};if(J.fst[e.z])return '';J
  badgeCheck();saveJ();renderJ();renderPass(e.z);return `<div class="stampok">🛂 <b>New passport stamp: ${e.name}</b> (${stampN(J)} of ${poolFor(state.course).length}).${now.length?` 🎉 Set finished: <b>${now.join(' and ')}</b>!`:''}</div>`}
 const BADGES=[['first','🌱 First Lead','Find one stop on your own',j=>j.correct>=1],['ten','🔟 Ten Leads','10 stops on your own',j=>j.correct>=10],['fifty','🏅 Fifty Leads','50 stops on your own',j=>j.correct>=50],
  ['s5','🔥 Hot Trail','5 in a row',j=>j.best>=5],['case1','🕵️ Case Closed','Catch your first thief',j=>j.cases>=1],['case5','📁 Five Cases','Close 5 cases',j=>j.cases>=5],
- ['clean','✨ Clean Chase','Close a case with no wrong trips',j=>j.clean>=1],['chief','🚨 Chief Material',"Close a Chief's Challenge",j=>j.chief>=1],['book','📒 Full Case Book','Catch all 10 Free Radicals',j=>caughtN(j)>=SUS.length],['boss','🎩 Caught the Catalyst','Close the final case',j=>j.boss>=1],['daily3','📅 On the Beat','Solve the Daily Case 3 days in a row',j=>j.daily.best>=3],['cold','🧊 Cold Case Closed','Close a Cold Case',j=>j.cold>=1],['lines','🚉 Line Hopper','Close 3 cases on the lines under More lines',j=>(j.decay||0)+Object.keys(j.bl||{}).reduce((t,k)=>t+j.bl[k],0)>=3],['decay','☢️ Decay Detective','Close a Decay Chase',j=>j.decay>=1],['team','🤝 Team Player','Help your class reach a team goal',j=>j.team>=1],
+ ['clean','✨ Clean Chase','Close a case with no wrong trips',j=>j.clean>=1],['chief','🚨 Chief Material',"Close a Chief's Challenge",j=>j.chief>=1],['book','📒 Full Case Book','Catch all 10 Free Radicals',j=>caughtN(j)>=SUS.length],['boss','🎩 Caught the Catalyst','Close the final case',j=>j.boss>=1],['daily3','📅 On the Beat','Solve the Daily Case 3 days in a row',j=>j.daily.best>=3],['cold','🧊 Cold Case Closed','Close a Cold Case',j=>j.cold>=1],['lines','🚉 Line Hopper','Close 3 cases on the lines under More lines',j=>(j.decay||0)+Object.keys(j.bl||{}).reduce((t,k)=>t+j.bl[k],0)>=3],['macro','🥚 Biomolecule Sleuth','Catch all 9 suspects on Biomolecule Pursuit',j=>bCaughtN(j)>=BSUS.length],['decay','☢️ Decay Detective','Close a Decay Chase',j=>j.decay>=1],['team','🤝 Team Player','Help your class reach a team goal',j=>j.team>=1],
  ['pass10','🛂 Frequent Traveler','Stamp 10 elements in your Passport',j=>stampN(j)>=10],['passset','🧾 Full Set','Stamp a whole period or group',j=>setsDone(j)>=1],['passall','🌍 Whole Table','Stamp every element on your map',j=>stampN(j)>=poolFor(state.course).length],
  ['all','🧭 Explorer','Training, Case Files and Chief',j=>['train','case','chief'].every(k=>j.modes[k])]];
 const dailyState=()=>{const D=J.daily;return D.last===today()?'done':D.last===yesterday()&&D.streak?'alive':'new'};
@@ -1192,11 +1277,13 @@ function wkRoll(){const w=weekId();if(!J.wk||J.wk.id!==w)J.wk={id:w,c:0,d:0,q:0,
 function tally(ok){const w=wkRoll();w.q++;if(ok)w.f++}
 function reportHTML(){const ks=Object.keys(C.rep);if(!ks.length)return '';const miss=ks.some(k=>C.rep[k].w);
  const bad=ks.filter(k=>C.rep[k].w),good=ks.length-bad.length;
- return `<div class="rep"><b>📋 Case report</b>${miss?`<ul>${bad.map(k=>{const c=C.rep[k];return `<li>🔁 ${SKN[k]||k}: ${c.r} of ${c.r+c.w} right</li>`}).join('')}</ul>${good?`✅ No misses on the other ${pl(good,'skill')}.<br>`:''}<small>The 🔁 skills come back in 🧊 <b>Cold Cases</b>.</small>`:`<br>✅ No misses on ${pl(good,'skill')}. Clean work, detective.`}</div>`}
+ return `<div class="rep"><b>📋 Case report</b>${miss?`<ul>${bad.map(k=>{const c=C.rep[k];return `<li>🔁 ${SKN[k]||k}: ${c.r} of ${c.r+c.w} right</li>`}).join('')}</ul>${good?`✅ No misses on the other ${pl(good,'skill')}.<br>`:''}<small>${bad.every(k=>DK.includes(k))?'Play this line again to practice the 🔁 skills.':'The 🔁 skills come back in 🧊 <b>Cold Cases</b>.'}</small>`:`<br>✅ No misses on ${pl(good,'skill')}. Clean work, detective.`}</div>`}
 function badgeCheck(){BADGES.forEach(([id,t,,ok])=>{if(!J.badges[id]&&ok(J)){J.badges[id]=1;toast('Badge earned: '+t)}})}
 function renderBook(){const n=caughtN(J);$('bookChip').textContent=`${n} / ${SUS.length}`;
  $('bookGrid').innerHTML=SUS.map(x=>{const k=J.caught[x.id]||0;return `<div class="bk ${k?'got':''}"><b>${k?mug(x):'❔'} ${x.who}</b>${x.f} · ${x.what}<span class="tag">${k?`Caught${k>1?' ×'+k:''}`:'At large'}</span>${k?`<span class="rap">${TESTS.map(t=>t.icon+' '+SHORT[t.cat](x)).join('<br>')}</span>`:''}</div>`}).join('')+
-  `<div class="bk boss ${J.boss?'got':''}"><b>${mug({id:'boss'})} The Catalyst</b>The ringleader. Never used up, never caught.<span class="tag">${J.boss?`Caught${J.boss>1?' ×'+J.boss:''}`:n>=SUS.length?'The final case is open: pick The Ringleader':`Locked: catch ${SUS.length-n} more`}</span></div>`}
+  `<div class="bk boss ${J.boss?'got':''}"><b>${mug({id:'boss'})} The Catalyst</b>The ringleader. Never used up, never caught.<span class="tag">${J.boss?`Caught${J.boss>1?' ×'+J.boss:''}`:n>=SUS.length?'The final case is open: pick The Ringleader':`Locked: catch ${SUS.length-n} more`}</span></div>`+bookBio()}
+function bookBio(){const n=bCaughtN(J);if(!n&&state.course!=='3B')return '';
+ return `<div class="bk bkh">🥚 <b>Biomolecule Pursuit suspects: ${n} of ${BSUS.length}</b>The crew members who carry a biomolecule. Catch them on the Biomolecule Pursuit line (CHEM 3B).</div>`+BSUS.map(x=>{const k=(J.bcaught||{})[x.id]||0;return `<div class="bk ${k?'got':''}"><b>${k?mug(x):'❔'} ${x.who}</b>${x.f} · ${x.what}<span class="tag">${k?`Caught${k>1?' ×'+k:''}`:'At large'}</span>${k?`<span class="rap">${BTESTS.map(t=>t.icon+' '+BSHORT[t.cat](x)).join('<br>')}</span>`:''}</div>`}).join('')}
 function saveJ(){lbTick();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}}
 function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textContent=`Level ${l} • ${J.xp} XP`;$('lvl').textContent='Level '+l;$('xpFill').style.width=i+'%';$('xpTxt').textContent=i+' / 100 XP';
  $('rankLine').innerHTML=`Rank: <b>${rankOf(J.cases)}</b> · Cases closed: <b>${J.cases}</b>`;
@@ -1312,8 +1399,8 @@ function renderProof(){const el=$('proof');if(!el)return;if(document.activeEleme
  el.innerHTML=h;pfSetCode();$('pfName').oninput=()=>{J.pn=$('pfName').value.slice(0,30);try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}pfSetCode()};
  $('pfCopy').onclick=()=>{const t=$('pfCode').textContent;const done=()=>toast('Code copied.');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>toast('Could not copy. Type it out or take a screenshot.'));else toast('Could not copy. Type it out or take a screenshot.')};
  $('pfvGo').onclick=()=>{const r=pfRead($('pfvName').value,$('pfvCode').value);$('pfvOut').innerHTML=r?`✅ <b>Real code</b> for the week of ${r.week}.<br>Daily Cases solved: ${r.d} · Cases closed: ${r.c} · XP: ${r.x}<br>Questions: ${r.q} · Right on the first try: ${r.f}<br>Goal met: ${r.met?'yes':'no (or no goal was set on that device)'}`:'❌ That code does not match that name. Check the spelling of both.'}}
-const skLine=k=>/^lab:/.test(k)?'lab':(/^([imqfrbo])_/.exec(k)||[])[1]||(['dalpha','dbeta','dpos','dec','dshield'].includes(k)?'d':'pt'),
- SKG=[['🗺️ Periodic table','pt'],['🔬 Crime lab','lab'],['☢️ Decay Chase','d'],['🧲 Ion Pursuit','i'],['💧 Molecule Pursuit','m'],['⚗️ Reaction Pursuit','r'],['🏨 Quantum Address','q'],['🧪 Functional Group Pursuit','f'],['🧬 Metabolism molecules','b'],['⚗️ Organic reactions','o']];
+const skLine=k=>/^lab:(bsol|ben|sel|iod|biu|br)$/.test(k)?'g':/^lab:/.test(k)?'lab':(/^([imqfrbog])_/.exec(k)||[])[1]||(['dalpha','dbeta','dpos','dec','dshield'].includes(k)?'d':'pt'),
+ SKG=[['🗺️ Periodic table','pt'],['🔬 Crime lab','lab'],['☢️ Decay Chase','d'],['🧲 Ion Pursuit','i'],['💧 Molecule Pursuit','m'],['⚗️ Reaction Pursuit','r'],['🏨 Quantum Address','q'],['🧪 Functional Group Pursuit','f'],['🧬 Metabolism molecules','b'],['⚗️ Organic reactions','o'],['🥚 Biomolecule Pursuit','g']];
 function renderSkills(){const el=$('skills');if(!el)return;const ks=Object.keys(J.sk).filter(k=>SKN[k]&&J.sk[k].r+J.sk[k].w>0),rate=k=>J.sk[k].r/(J.sk[k].r+J.sk[k].w);
  if(!ks.length){el.innerHTML='<p>Play a case to see which skills are strong and which need practice.</p>';return}
  ks.sort((p,q)=>J.sk[q].m-J.sk[p].m||rate(p)-rate(q));const weak=ks.some(k=>J.sk[k].m>0);
@@ -1328,7 +1415,7 @@ const canSay=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance===
 const sayStrip=h=>String(h).replace(/<[^>]+>/g,' ').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').replace(/[“”]/g,'').replace(/\s+/g,' ').trim();
 function hush(){try{if(canSay())speechSynthesis.cancel()}catch(e){}const b=$('sayBtn');if(b)b.textContent='🔊 Read aloud'}
 function sayText(){if(!C)return '';let t='';const st=C.stage;
- if(st&&st.todo)t+='Crime lab. '+DO[st.eff].say+' ';else if(st&&st.pending)t+='Crime lab. '+sayStrip(st.note+st.ev.text)+'. '+sayStrip(st.q.q)+' '+st.q.options.map((o,i)=>'Choice '+(i+1)+': '+sayStrip(o)+'. ').join('');
+ if(st&&st.todo)t+='Crime lab. '+kit().DO[st.eff].say+' ';else if(st&&st.pending)t+='Crime lab. '+sayStrip(st.note+st.ev.text)+'. '+sayStrip(st.q.q)+' '+st.q.options.map((o,i)=>'Choice '+(i+1)+': '+sayStrip(o)+'. ').join('');
  if(C.phase==='leg'){const leg=C.legs[C.leg],heard=leg.clues.filter((c,i)=>C.heard[i]);t+='Where did the thief go next? ';
   t+=heard.length?heard.map(c=>sayStrip(c.who)+' says: '+sayStrip(c.line)+' ').join(''):'Tap a witness to hear a clue. ';if(heard.length<leg.clues.length&&heard.length)t+='You can ask '+pl(leg.clues.length-heard.length,'more witness').replace('witnesss','witnesses')+'. '}
  else if(C.phase==='warrant'){t+='Who is the thief? ';t+=C.tests.length?'Your lab tests: '+C.tests.map(x=>sayStrip(x.ev.text)+'. ').join(''):'You have no lab tests yet. '}
@@ -1353,7 +1440,7 @@ function buildModes(){const fresh=!J.xp&&!J.correct;$('modes').innerHTML=GROUPS.
 /* Scrolling: only through ddView (embed.js), never scrollIntoView */
 function goTop(){if(window.ddView){ddView.toQuestion($('practice'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion($('practice'),{behavior:'auto'}),250)}}
 function buildCourses(){{const s2=$('step2');if(s2)s2.innerHTML=(state.course==='3B'?'Tap the tile':'Tap the element')+', then <b>Travel</b>';const hb=$('hdrBadge');if(hb)hb.textContent=state.course==='3B'?'🕵️ Organic • ItsDrDan • CHEM 3B':'🕵️ Periodic Table • ItsDrDan • CHEM 3A • 1A'}$('coursePick').innerHTML=COURSES.map(c=>`<button type="button" class="${c===state.course?'on':''}" aria-pressed="${c===state.course}" data-c="${c}">CHEM ${c}</button>`).join('');
- $('coursePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.course=b.dataset.c;ui.course=state.course;{const m=MODES.find(x=>x.id===state.mode);if(!modeOK(m,state.course)){state.mode=firstMode(state.course);ui.mode=state.mode}}saveUI();buildCourses();buildModes();buildRef();renderPass();newCase()})}
+ $('coursePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.course=b.dataset.c;ui.course=state.course;{const m=MODES.find(x=>x.id===state.mode);if(!modeOK(m,state.course)){state.mode=firstMode(state.course);ui.mode=state.mode}}saveUI();buildCourses();buildModes();buildRef();renderPass();renderBook();newCase()})}
 
 /* ---------- drawing the case ---------- */
 const hereEl=()=>C.leg>0?C.route[C.leg-1]:null;
@@ -1362,7 +1449,7 @@ function barHTML(){const steps=C.L+1,cur=C.phase==='leg'?C.leg:C.L;
   (C.hours0==null?`<span class="chip">⏱ No clock ${C.mode==='cold'?'on cold cases':C.mode==='drill'?'in a skill drill':C.mode==='train'?'in training':C.train&&!ui.easy?'on a 🎓 training run':'in ♿ Support'}</span>`:`<span class="chip clock ${C.hours<=8?'low':''}">⏱ <span id="hrs">${Math.max(0,C.hours)}</span> hours left</span>`)}
 /* ---------- crime lab bench ---------- */
 const sampleHere=()=>C.phase==='leg'&&C.leg<C.samples&&!C.sampleUsed;
-const fitN=()=>SUS.filter(x=>C.tests.every(t=>t.ev.test(x))).length;
+const fitN=()=>kit().SUS.filter(x=>C.tests.every(t=>t.ev.test(x))).length;
 /* ---------- 🧪 hands-on bench (v1.11) ----------
    The student does each test: drag the tool onto the sample (a tap or the button does the same), then the result shows in the same picture.
    The pattern is Lab.scene from the virtual labs (chem3alabs/shared/lab.js): a pulsing hot spot over the tool that can be dragged or tapped, and a real button for the keyboard.
@@ -1384,23 +1471,91 @@ function benchSVG(cat,c,o){o=o||{};const pre=!!o.pre,W=`viewBox="${o.wide?BVB.jo
   return `<svg ${W} aria-label="Acid drop test"><path d="M30 92q45 26 90 0" fill="#fff" stroke="#7fa6c2" stroke-width="3"/><ellipse cx="75" cy="95" rx="22" ry="6" fill="#e3e8ec"/>${mv('<path d="M75 16v32" stroke="#7fa6c2" stroke-width="7" stroke-linecap="round"/><path d="M75 8v8" stroke="#e0675a" stroke-width="11" stroke-linecap="round"/>')}${pre?'':'<path class="fin" d="M75 56c4 6 5 8 5 11a5 5 0 0 1-10 0c0-3 1-5 5-11z" fill="#f3c56b"/>'}${bubs}</svg>`}
  if(pre)return `<svg ${W} aria-label="Add water test, not done yet"><path d="M45 30v70a8 8 0 0 0 8 8h44a8 8 0 0 0 8-8V30" fill="#fff" stroke="#7fa6c2" stroke-width="3"/><path d="M52 104q23-20 46 0z" fill="#f6f6f2" stroke="#aab2b9" stroke-width="1.5"/>${mv('<rect x="124" y="58" width="26" height="46" rx="6" fill="#eaf6ff" stroke="#7fa6c2" stroke-width="2.5"/><path d="M126 80h22v18a4 4 0 0 1-4 4h-14a4 4 0 0 1-4-4z" fill="#bfe1f6"/><rect x="131" y="50" width="12" height="9" rx="2" fill="#7fa6c2"/><path d="M137 50V40L118 34" fill="none" stroke="#7fa6c2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')}</svg>`;
  return `<svg ${W} aria-label="Add water test">${beaker('#d8eefb')}${c.sol?'<text x="75" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#4c7f9f">clear</text>':'<path class="fin" d="M52 104q23-20 46 0z" fill="#f6f6f2" stroke="#aab2b9" stroke-width="1.5"/>'}<path d="M114 20 97 50" stroke="#9aa7b2" stroke-width="4" stroke-linecap="round"/></svg>`}
-function stageHTML(st){const big=st.pending&&st.hands;return `<div class="stage${big?' doing':''}"><div class="bwrap" id="benchWrap">${benchSVG(st.eff,C.culprit,{wide:big,pre:st.todo})}${st.todo?`<div class="bhot" id="benchHot" aria-hidden="true"><span>${DO[st.eff].hot}</span></div>`:''}</div><div>`+(st.todo?`<div class="obs" id="benchSay">${DO[st.eff].say}</div><div class="ichoices"><button type="button" class="ich" id="benchGo">${DO[st.eff].btn}</button></div>`:st.pending?`<div class="obs">${st.note}${st.ev.text}</div><div class="iq">${st.q.q}</div><div class="ichoices">${st.q.options.map((o,i)=>`<button type="button" class="ich${st.wrong.includes(o)?' wrong':''}" data-i="${i}" ${st.wrong.includes(o)?'disabled':''}>${o}</button>`).join('')}</div>${st.wrong.length?`<div class="iwhy">🔎 Not quite. ${st.ev.tip}</div>`:''}`:
+/* ---------- 🥚 biomolecule crime lab (v1.15, Biomolecule Pursuit) ----------
+   Dr. Dan's CHEM 3B lab tests: water or CH₂Cl₂ and bromine drops (Experiment 9), Benedict's, Seliwanoff's and iodine (Experiments 8 and 13), biuret (Experiment 12).
+   Nine suspects that these tests can tell apart (glucose and lactose test the same, so do oleic acid and cholesterol: those stay on the board only).
+   water: w mixes into water, o dissolves in CH₂Cl₂ · ben brick red · sel fast red · iod bb blue-black, rb red-brown, no · biu violet · br takes the color out of bromine */
+const BSUS=[
+ {id:'glucose',who:'Dex Trose',f:'Glucose',what:'blood sugar, C₆H₁₂O₆',water:'w',ben:1,sel:0,iod:'no',biu:0,br:0},
+ {id:'fructose',who:'Frucie Tose',f:'Fructose',what:'fruit sugar, C₆H₁₂O₆',water:'w',ben:1,sel:1,iod:'no',biu:0,br:0},
+ {id:'b_sucrose',art:'sugar',who:'Sue Crose',f:'Sucrose',what:'table sugar, C₁₂H₂₂O₁₁',water:'w',ben:0,sel:1,iod:'no',biu:0,br:0},
+ {id:'starch',who:'Amy Lose',f:'Starch',what:'in potatoes and rice',water:'w',ben:0,sel:0,iod:'bb',biu:0,br:0},
+ {id:'glycogen',who:'Glyco Jen',f:'Glycogen',what:'stored in liver and muscle',water:'w',ben:0,sel:0,iod:'rb',biu:0,br:0},
+ {id:'oleic',who:'Olive Ole',f:'Oleic acid',what:'in olive oil',water:'o',ben:0,sel:0,iod:'no',biu:0,br:1},
+ {id:'stearin',who:'Stella Stearin',f:'Tristearin',what:'a solid fat in lard',water:'o',ben:0,sel:0,iod:'no',biu:0,br:0},
+ {id:'albumin',who:'Al Bumin',f:'Albumin',what:'egg-white protein',water:'w',ben:0,sel:0,iod:'no',biu:1,br:0},
+ {id:'glycine',who:'Gly Seen',f:'Glycine',what:'an amino acid',water:'w',ben:0,sel:0,iod:'no',biu:0,br:0}];
+const BTESTS=[{cat:'bsol',icon:'💧',name:'Water or CH₂Cl₂'},{cat:'ben',icon:'🔵',name:'Benedict’s'},{cat:'sel',icon:'🔴',name:'Seliwanoff’s'},{cat:'iod',icon:'🟤',name:'Iodine'},{cat:'biu',icon:'🟣',name:'Biuret'},{cat:'br',icon:'🟠',name:'Bromine'}];
+const BSHORT={bsol:s=>s.water==='w'?'mixes into water':'dissolves in CH₂Cl₂',ben:s=>s.ben?'Benedict’s brick red':'Benedict’s stays blue',sel:s=>s.sel?'Seliwanoff’s fast red':'Seliwanoff’s stays pale',
+ iod:s=>s.iod==='bb'?'iodine blue-black':s.iod==='rb'?'iodine red-brown':'iodine stays yellow-brown',biu:s=>s.biu?'biuret violet':'biuret stays blue',br:s=>s.br?'bromine loses its color':'bromine stays orange'};
+const sugarL=s=>['Glucose','Fructose','Sucrose','Starch','Glycogen'].includes(s.f);
+function bEvidence(c){return [
+ {cat:'bsol',text:c.water==='w'?'The sample mixed into <b>water</b>, not into CH₂Cl₂.':'The sample dissolved in <b>CH₂Cl₂</b>, not in water.',test:s=>s.water===c.water,
+  why:s=>s.water==='w'?`${s.f} has polar groups (–OH${s.f==='Albumin'||s.f==='Glycine'?', N–H and charged ends':''}) that water attracts`:`${s.f} is mostly long C–H chains: nonpolar, so it dissolves in nonpolar CH₂Cl₂`,
+  tip:'Like dissolves like. Sugars, amino acids and proteins have polar groups and mix into water. Fats and oils are nonpolar and dissolve in CH₂Cl₂ (Experiment 9).'},
+ {cat:'ben',text:c.ben?'Heated with Benedict’s reagent, it turned <b>brick red</b>.':'Heated with Benedict’s reagent, it <b>stayed blue</b>.',test:s=>s.ben===c.ben,
+  why:s=>s.ben?(s.f==='Fructose'?'Fructose is a reducing sugar too: in the hot, basic reagent its C=O can move to the end, and it reduces Cu²⁺ to red Cu₂O':`${s.f} is a reducing sugar: its free C=O end reduces blue Cu²⁺ to red Cu₂O`):
+   s.f==='Sucrose'?'Sucrose has no free C=O end: both sugar ends are tied up in its glycosidic bond, so it is not a reducing sugar':s.f==='Starch'||s.f==='Glycogen'?`${s.f} is a huge chain with almost no free ends, so Benedict’s stays blue`:`${s.f} is not a sugar, so it has no free C=O end to reduce Cu²⁺`,
+  tip:'Benedict’s reagent (blue Cu²⁺) turns brick red (Cu₂O) with a reducing sugar: a sugar with a free C=O end. Glucose and fructose are reducing sugars. Sucrose is not (Experiment 8).'},
+ {cat:'sel',text:c.sel?'Heated with Seliwanoff’s reagent, it turned <b>deep red</b> within a minute.':'Heated with Seliwanoff’s reagent, it <b>stayed pale</b>.',test:s=>s.sel===c.sel,
+  why:s=>s.sel?(s.f==='Sucrose'?'Sucrose is half fructose: the acid in the reagent splits it, and the fructose turns red fast':'Fructose is a ketose: ketoses turn Seliwanoff’s red fast'):sugarL(s)?`${s.f} has no ketose part${s.f==='Glucose'?' (glucose is an aldose)':''}, so Seliwanoff’s stays pale`:`${s.f} is not a sugar`,
+  tip:'Seliwanoff’s reagent tells a ketose from an aldose. Ketoses turn red fast: fructose, and sucrose, which is half fructose. Aldoses like glucose stay pale (Experiment 8).'},
+ {cat:'iod',text:c.iod==='bb'?'A drop of iodine turned it <b>blue-black</b>.':c.iod==='rb'?'A drop of iodine turned it <b>red-brown</b>.':'A drop of iodine <b>stayed yellow-brown</b>.',test:s=>s.iod===c.iod,
+  why:s=>s.iod==='bb'?'Starch coils into a helix that traps iodine: blue-black':s.iod==='rb'?'Glycogen is so branched that its chains are short, so iodine turns red-brown, not blue-black':`${s.f} is not a coiled chain of glucose, so iodine stays yellow-brown`,
+  tip:'Iodine turns blue-black with starch and red-brown with glycogen. Other sugars, fats and proteins leave it yellow-brown (Experiments 8 and 13).'},
+ {cat:'biu',text:c.biu?'With biuret reagent, it turned <b>violet</b>.':'With biuret reagent, it <b>stayed blue</b>.',test:s=>s.biu===c.biu,
+  why:s=>s.biu?'Albumin is a protein: its many peptide bonds hold Cu²⁺ and turn violet':s.f==='Glycine'?'Glycine is a single amino acid: it has no peptide bond, so biuret stays blue':`${s.f} has no peptide bonds, so biuret stays blue`,
+  tip:'Biuret reagent (Cu²⁺ in base) turns violet with two or more peptide bonds: proteins and long peptides. A single amino acid stays blue (Experiment 12).'},
+ {cat:'br',text:c.br?'Drops of bromine in CH₂Cl₂ <b>lost their orange-brown color</b>.':'Drops of bromine in CH₂Cl₂ <b>stayed orange-brown</b>.',test:s=>s.br===c.br,
+  why:s=>s.br?'Oleic acid has a C=C: bromine adds across it, and its color disappears':s.f==='Tristearin'?'Tristearin is saturated: it has no C=C for bromine to add to':`${s.f} has no C=C for bromine to add to`,
+  tip:'Bromine adds across a C=C, so an unsaturated fat or oil takes its color away. A saturated fat leaves it orange-brown (Experiment 9).'}]}
+function bInterp(cat,c){const Q=(q,O,a,why)=>({q,options:O,answer:a,why});
+ if(cat==='bsol'){const O=['It is polar: a sugar, an amino acid or a protein','It is nonpolar: a fat or an oil','It must be an acid'];return Q(c.water==='w'?'It mixed into water. What does that tell you?':'It dissolved in CH₂Cl₂, not water. What does that tell you?',O,O[c.water==='w'?0:1],'Like dissolves like: polar molecules mix into water, nonpolar ones dissolve in CH₂Cl₂.')}
+ if(cat==='ben'){const O=['It is a reducing sugar (a free C=O end)','It is not a reducing sugar','It has peptide bonds'];return Q('What does Benedict’s test tell you?',O,O[c.ben?0:1],'Only a reducing sugar turns Benedict’s brick red. Blue means no free C=O end to react.')}
+ if(cat==='sel'){const O=['It has a ketose part, like fructose','It has no ketose part','It is a fat'];return Q('What does Seliwanoff’s test tell you?',O,O[c.sel?0:1],'A fast red color means a ketose. An aldose, or anything that is not a sugar, stays pale.')}
+ if(cat==='iod'){const O=['It is starch','It is glycogen','It is not starch or glycogen'];return Q('What does the iodine tell you?',O,O[c.iod==='bb'?0:c.iod==='rb'?1:2],'Blue-black means starch. Red-brown means glycogen. Yellow-brown means neither.')}
+ if(cat==='biu'){const O=['It has peptide bonds: a protein','It has no peptide bonds','It is a reducing sugar'];return Q('What does the biuret test tell you?',O,O[c.biu?0:1],'Violet needs two or more peptide bonds. Blue means no peptide bonds (a single amino acid has none).')}
+ const O=['It has a C=C: it is unsaturated','It has no C=C','It is a reducing sugar'];return Q('What does the bromine tell you?',O,O[c.br?0:1],'Bromine adds across a C=C and loses its color. No C=C, no change.')}
+/* bench: a test tube in a rack, and a dropper of reagent to drag over it (water or CH₂Cl₂: a spatula of sample over two tubes) */
+const BDO={bsol:{btn:'🥄 Add the sample to both tubes',hot:'Drag over the tubes',say:'Add a little sample to the water and the CH₂Cl₂: drag the spatula over the tubes.',off:[52,6],zone:[30,0,92,112],miss:'Let go of the spatula over the tubes.'},
+ ben:{btn:'🔵 Add Benedict’s and heat',hot:'Drag over the tube',say:'Add Benedict’s reagent: drag the dropper over the test tube. The tube then goes into a hot water bath.',off:[50,-2],zone:[44,0,62,112],miss:'Let go of the dropper over the test tube.'},
+ sel:{btn:'🔴 Add Seliwanoff’s and heat',hot:'Drag over the tube',say:'Add Seliwanoff’s reagent: drag the dropper over the test tube. The tube then goes into a hot water bath.',off:[50,-2],zone:[44,0,62,112],miss:'Let go of the dropper over the test tube.'},
+ iod:{btn:'🟤 Add a drop of iodine',hot:'Drag over the tube',say:'Add iodine: drag the dropper over the test tube.',off:[50,-2],zone:[44,0,62,112],miss:'Let go of the dropper over the test tube.'},
+ biu:{btn:'🟣 Add biuret reagent',hot:'Drag over the tube',say:'Add biuret reagent: drag the dropper over the test tube.',off:[50,-2],zone:[44,0,62,112],miss:'Let go of the dropper over the test tube.'},
+ br:{btn:'🟠 Add bromine drops',hot:'Drag over the tube',say:'Add bromine in CH₂Cl₂: drag the dropper over the test tube.',off:[50,-2],zone:[44,0,62,112],miss:'Let go of the dropper over the test tube.'}};
+const BCOL={ben:['#5b8fd6','#c4552f','#5b8fd6'],sel:['#f3dede','#b3243a','#f3dede'],biu:['#7aa6e0','#8e5fc2','#7aa6e0'],br:['#d07a2c','#f3f1ea','#d07a2c']};   /* [reagent, positive, negative] */
+function bBench(cat,c,o){o=o||{};const pre=!!o.pre,W=`viewBox="${o.wide?BVB.join(' '):'0 0 150 120'}" role="img"`,mv=s=>`<g class="mv"${pre?` style="transform:translate(${BDO[cat].off[0]}px,${BDO[cat].off[1]}px)"`:''}>${s}</g>`,
+  tube=(x,liq,top,extra)=>`<path d="M${x-10} 28v64a10 10 0 0 0 20 0V28" fill="#fff" stroke="#7fa6c2" stroke-width="3"/><path ${pre?'':'class="fin" '}d="M${x-8} ${top}h16v${92-top}a8 8 0 0 1-16 0z" fill="${liq}"/>${extra||''}`,
+  rack='<rect x="34" y="96" width="82" height="7" rx="2" fill="#c9b18f"/><rect x="38" y="103" width="6" height="12" fill="#b0966f"/><rect x="106" y="103" width="6" height="12" fill="#b0966f"/>',
+  dropper=col=>mv(`<path d="M75 14v24" stroke="#7fa6c2" stroke-width="6" stroke-linecap="round"/><path d="M75 6v8" stroke="${col}" stroke-width="10" stroke-linecap="round"/>`),
+  bath=on=>on&&!pre?'<path d="M50 84h50v26a4 4 0 0 1-4 4H54a4 4 0 0 1-4-4z" fill="#fde2c8" opacity=".75"/><path d="M58 80q3-5 0-10M75 80q3-5 0-10M92 80q3-5 0-10" fill="none" stroke="#e58a4e" stroke-width="2" stroke-linecap="round"/>':'';
+ if(cat==='bsol'){const w=c.water==='w',sample='#f6f0d8',solid=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="3" fill="${sample}" stroke="#c9b98a" stroke-width="1.2"/>`;
+  const inW=pre?'':w?'<text x="56" y="80" text-anchor="middle" font-size="7.5" font-weight="700" fill="#4c7f9f">clear</text>':solid(56,52),inO=pre?'':!w?'<text x="94" y="80" text-anchor="middle" font-size="7.5" font-weight="700" fill="#4c7f9f">clear</text>':solid(94,95);
+  return `<svg ${W} aria-label="Water or CH₂Cl₂ test${pre?', not done yet':''}">${tube(56,'#d8eefb',48,inW)}${tube(94,'#eef0e6',48,inO)}<text x="56" y="22" text-anchor="middle" font-size="9" font-weight="700" fill="#3c6a8a">water</text><text x="94" y="22" text-anchor="middle" font-size="9" font-weight="700" fill="#6b6a4a">CH₂Cl₂</text>${rack}${pre?mv('<path d="M100 12 80 34" stroke="#8a96a1" stroke-width="4" stroke-linecap="round"/><ellipse cx="77" cy="37" rx="7" ry="4" fill="#f6f0d8" stroke="#c9b98a" stroke-width="1.5"/>'):''}</svg>`}
+ if(cat==='iod'){const col=pre?'#f1efe6':c.iod==='bb'?'#22264a':c.iod==='rb'?'#8a3b2a':'#d9a441';return `<svg ${W} aria-label="Iodine test${pre?', not done yet':''}">${tube(75,col,50)}${rack}${pre?dropper('#a0522d'):''}</svg>`}
+ const k=BCOL[cat],hot=cat==='ben'||cat==='sel',lipid=c.water==='o',col=pre?(cat==='br'&&lipid?'#f3f1ea':'#eef3f6'):c[cat]?k[1]:k[2],
+  floatL=!pre&&lipid&&cat!=='br'?'<path d="M67 52h16v6H67z" fill="#f6e7a8" opacity=".9"/>':'',settle=!pre&&!lipid&&cat==='br'?'<ellipse cx="75" cy="95" rx="6" ry="3" fill="#f6f0d8" stroke="#c9b98a" stroke-width="1.2"/>':'',
+  brick=!pre&&cat==='ben'&&c.ben?'<ellipse class="fin" cx="75" cy="96" rx="7" ry="3" fill="#a8431f"/>':'';
+ return `<svg ${W} aria-label="${BTESTS.find(t=>t.cat===cat).name} test${pre?', not done yet':''}">${bath(hot)}${tube(75,col,50,floatL+settle+brick)}${rack}${pre?dropper(k[0]):''}</svg>`}
+const KITS={chem:{SUS,TESTS,ev:evidenceFor,interp,SHORT,DO,bench:benchSVG,noSol:(c,cat)=>!c.sol&&cat!=='flame'&&cat!=='fizz'},bio:{SUS:BSUS,TESTS:BTESTS,ev:bEvidence,interp:bInterp,SHORT:BSHORT,DO:BDO,bench:bBench,noSol:()=>false}};
+const kit=()=>KITS[(C&&C.kit)||'chem'];
+function stageHTML(st){const big=st.pending&&st.hands;return `<div class="stage${big?' doing':''}"><div class="bwrap" id="benchWrap">${kit().bench(st.eff,C.culprit,{wide:big,pre:st.todo})}${st.todo?`<div class="bhot" id="benchHot" aria-hidden="true"><span>${kit().DO[st.eff].hot}</span></div>`:''}</div><div>`+(st.todo?`<div class="obs" id="benchSay">${kit().DO[st.eff].say}</div><div class="ichoices"><button type="button" class="ich" id="benchGo">${kit().DO[st.eff].btn}</button></div>`:st.pending?`<div class="obs">${st.note}${st.ev.text}</div><div class="iq">${st.q.q}</div><div class="ichoices">${st.q.options.map((o,i)=>`<button type="button" class="ich${st.wrong.includes(o)?' wrong':''}" data-i="${i}" ${st.wrong.includes(o)?'disabled':''}>${o}</button>`).join('')}</div>${st.wrong.length?`<div class="iwhy">🔎 Not quite. ${st.ev.tip}</div>`:''}`:
  `<div class="iwhy" style="margin-top:0">${st.note}${st.first?'✅':'👉'} <b>${st.q.answer}.</b> ${st.q.why}</div>`)+'</div></div>'}
-function labHTML(){const st=C.stage,busy=st&&st.pending,can=!state.done&&!busy&&(sampleHere()||C.phase==='warrant')&&TESTS.some(t=>!C.ran.includes(t.cat));
+function labHTML(){const st=C.stage,busy=st&&st.pending,can=!state.done&&!busy&&(sampleHere()||C.phase==='warrant')&&kit().TESTS.some(t=>!C.ran.includes(t.cat));
  let h=`<small>🧪 Crime lab${C.tests.length?` · ${pl(C.tests.length,'test')} run`:''}</small>`;
  if(C.tests.length)h+=`<ol>${C.tests.map(t=>`<li>${t.ev.text}</li>`).join('')}</ol>`;
- if(C.mode==='train'&&C.tests.length)h+=`<p class="fit">Suspects that still fit: ${fitN()} of ${SUS.length}</p>`;
+ if(C.mode==='train'&&C.tests.length)h+=`<p class="fit">Suspects that still fit: ${fitN()} of ${kit().SUS.length}</p>`;
  const must=C.phase==='leg'&&C.force[C.leg]&&!C.ran.includes(C.force[C.leg])?C.force[C.leg]:'';
- if(can)h+=`<div>${must?`The thief left a sample here. The cold case notes ask for one test you missed before: <b>${TESTS.find(t=>t.cat===must).name}</b>.`:C.phase==='leg'?'The thief left a sample here. There is enough for <b>one</b> test. Pick it:':`Not sure yet? Run another test${C.hours0!=null?` (${COST.test} hours each)`:''}:`}</div><div class="tests">${TESTS.map(t=>`<button type="button" class="tbtn" data-t="${t.cat}" ${C.ran.includes(t.cat)||(must&&must!==t.cat)?'disabled':''}><span aria-hidden="true">${t.icon}</span>${t.name}</button>`).join('')}</div>`;
+ if(can)h+=`<div>${must?`The thief left a sample here. The cold case notes ask for one test you missed before: <b>${kit().TESTS.find(t=>t.cat===must).name}</b>.`:C.phase==='leg'?'The thief left a sample here. There is enough for <b>one</b> test. Pick it:':`Not sure yet? Run another test${C.hours0!=null?` (${COST.test} hours each)`:''}:`}</div><div class="tests${kit().TESTS.length>5?' k6':''}">${kit().TESTS.map(t=>`<button type="button" class="tbtn" data-t="${t.cat}" ${C.ran.includes(t.cat)||(must&&must!==t.cat)?'disabled':''}><span aria-hidden="true">${t.icon}</span>${t.name}</button>`).join('')}</div>`;
  else if(C.phase==='leg'&&!st&&C.leg>=C.samples)h+='<div>No sample at this stop. The trail is hot: keep moving!</div>';
  else if(C.phase==='leg'&&!st&&!C.tests.length&&state.done)h+='<div>The sample here was not tested.</div>';
  if(st)h+=stageHTML(st);return h}
 function drawLab(){const b=$('labBox');if(!b)return;b.innerHTML=labHTML();b.querySelectorAll('.tbtn').forEach(x=>x.onclick=()=>runTest(x.dataset.t));b.querySelectorAll('.ich[data-i]').forEach(x=>x.onclick=()=>answerLab(+x.dataset.i));benchWire()}
 function benchDone(){const st=C.stage;if(!st||!st.todo||st.going)return;st.going=true;const w=$('benchWrap'),g=w&&w.querySelector('.mv'),h=$('benchHot'),b=$('benchGo');if(h)h.remove();if(b)b.disabled=true;
- if(g){g.style.transition='';g.style.transform=DO[st.eff].end||'translate(0px,0px)'}SND.p('pick');
+ if(g){g.style.transition='';g.style.transform=kit().DO[st.eff].end||'translate(0px,0px)'}SND.p('pick');
  setTimeout(()=>{if(C.stage!==st)return;st.todo=false;st.going=false;st.t0=Date.now();SND.p('lab');drawLab();if($('hintBox').classList.contains('on'))hint()},g?430:0)}
 function benchWire(){const st=C.stage,w=$('benchWrap'),h=$('benchHot'),go=$('benchGo');if(!st||!st.todo||!w)return;if(go)go.onclick=benchDone;const svg=w.querySelector('svg'),g=svg&&svg.querySelector('.mv');if(!h||!g)return;
- const D=DO[st.eff],home=()=>{h.style.transform='';g.style.transition='';g.style.transform=`translate(${D.off[0]}px,${D.off[1]}px)`},
+ const D=kit().DO[st.eff],home=()=>{h.style.transform='';g.style.transition='';g.style.transform=`translate(${D.off[0]}px,${D.off[1]}px)`},
   place=()=>{const E=w.getBoundingClientRect(),q=g.getBoundingClientRect();const ww=Math.max(48,q.width+12),hh=Math.max(48,q.height+12);Object.assign(h.style,{left:(q.left-E.left+q.width/2-ww/2)+'px',top:(q.top-E.top+q.height/2-hh/2)+'px',width:ww+'px',height:hh+'px'})}   /* at least a thumb wide */;
  place();let d=null;
  h.onpointerdown=e=>{if(e.button>0||st.going)return;e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(_){}const R=svg.getBoundingClientRect(),q=g.getBoundingClientRect(),k=R.width/BVB[2];d={x:e.clientX,y:e.clientY,on:false,k,cx:BVB[0]+(q.left+q.width/2-R.left)/k,cy:(q.top+q.height/2-R.top)/k}};
@@ -1413,9 +1568,9 @@ function benchWire(){const st=C.stage,w=$('benchWrap'),h=$('benchHot'),go=$('ben
 function trackLab(ok){try{if(!window.ddTrack)return;const m=MODES.find(x=>x.id===state.mode);window.ddTrack({game:GAME_ID,course:state.course,mode:m.title,topic:SKN['lab:'+C.stage.eff]||'Lab tests',correct:!!ok,slip:ok?'':'other',sec:Math.round((Date.now()-C.stage.t0)/1000),item:'pp.lab.'+C.stage.eff,pick:ok?0:1,key:0,ver:'out1'})}catch(e){}}
 function runTest(cat){if(state.done||(C.stage&&C.stage.pending)||C.ran.includes(cat))return;
  if(C.phase==='warrant'){if(spend(COST.test))return lose()}else if(sampleHere())C.sampleUsed=true;else return;
- const c=C.culprit,noSol=!c.sol&&cat!=='flame'&&cat!=='fizz',eff=noSol?'sol':cat;   /* bulb and litmus need a solution */
+ const c=C.culprit,noSol=kit().noSol(c,cat),eff=noSol?'sol':cat;   /* bulb and litmus need a solution */
  (noSol?['sol','bulb','lit']:[cat]).forEach(x=>C.ran.includes(x)||C.ran.push(x));
- const ev=evidenceFor(c).find(x=>x.cat===eff),q=interp(eff,c);q.options=shuf(q.options);
+ const ev=kit().ev(c).find(x=>x.cat===eff),q=kit().interp(eff,c);q.options=shuf(q.options);
  C.stage={cat,eff,ev,q,pending:true,todo:true,hands:true,wrong:[],first:false,t0:Date.now(),note:noSol&&cat!=='sol'?`You stirred it into water for the ${cat==='bulb'?'bulb':'litmus'} test. `:''};
  if($('hintBox').classList.contains('on'))hint();fb('','');SND.p('lab');drawLab()}
 function closeStage(first){const st=C.stage;st.pending=false;st.todo=false;st.first=first;C.tests.push({cat:st.eff,ev:st.ev})}
@@ -1432,7 +1587,7 @@ function mapHTML(){if(C.board)return boardHTML();if(C.strip)return stripHTML();c
    const no=C.tried.includes(e),k=cls(e)==='metal'?'mt':cls(e)==='metalloid'?'ml':'nm';
    h+=`<button type="button" class="el ${k}${e===here?' here':''}${seen.includes(e)?' seen':''}${no?' no':''}${C.sel===e?' sel':''}" data-z="${e.z}" aria-pressed="${C.sel===e}" aria-label="${e.name}, atomic number ${e.z}, atomic mass ${e.mass}${e===here?', you are here':''}${no?', already tried':''}" ${no||e===here||state.done?'disabled':''}><span class="z">${e.z}</span><span class="s">${e.sym}</span><span class="m">${e.mass}</span></button>`}}
  return h}
-function drawMap(){const m=$('map');if(!m)return;m.classList.toggle('strip',!!C.strip);m.classList.toggle('board',!!C.board);m.classList.toggle('c3',C.board==='fg');m.classList.toggle('c2',C.board==='rxn'||C.board==='bio');m.innerHTML=mapHTML();drawA();drawShield();drawP();drawS2();m.querySelectorAll('.el').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=C.pool.find(e=>e.z===+b.dataset.z);SND.p('pick');drawMap();pickTxt()})}
+function drawMap(){const m=$('map');if(!m)return;m.classList.toggle('strip',!!C.strip);m.classList.toggle('board',!!C.board);m.classList.toggle('c3',C.board==='fg'||C.board==='mac');m.classList.toggle('c2',C.board==='rxn'||C.board==='bio');m.innerHTML=mapHTML();drawA();drawShield();drawP();drawS2();m.querySelectorAll('.el').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=C.pool.find(e=>e.z===+b.dataset.z);SND.p('pick');drawMap();pickTxt()})}
 function drawBar(){const b=$('caseBar');if(b){b.innerHTML=barHTML();fxClock()}}
 function witHTML(c,i){const heard=C.heard[i],tag=c.again?'<span class="tagq">🔁 Second chance</span>':'';return heard?`<div class="wit heard"><span class="who">${c.who}${tag}</span><span class="say">${c.line}</span>${C.mode==='train'||C.train||state.done?`<span class="note">📝 ${c.tip}</span>`:''}</div>`:
  `<button type="button" class="wit" data-w="${i}"><span class="who">${c.who}${tag}</span><span class="ask">🗣 Tap to ask${c.again?' (free)':C.hours0!=null?' (1 hour)':''}</span></button>`}
@@ -1455,11 +1610,11 @@ function renderLeg(){const leg=C.legs[C.leg],here=hereEl();hush();state.q={topic
  drawLab();drawWits();drawMap();resetRow();video();stats();sayAdd()}
 function renderWarrant(){hush();state.q={topic:'Substance tests',item:'pp.warrant',video:(C.tests.map(t=>t.ev).find(x=>x.video)||{}).video};state.done=false;state.missed=false;state.t0=Date.now();C.sel=null;C.susTried=[];C.stage=null;const here=hereEl();
  $('checkBtn').textContent='🚨 Make the arrest';$('nextBottom').textContent='New case →';
- $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief"><b class="where">📍 ${stnOf(here)}</b><br>The trail ends here. ${C.mode==='boss'?'The Catalyst is hiding in the station lab, disguised as one of the crew. Which substance matches your lab tests?':'The thief is hiding in the station lab! Every Free Radical carries one signature substance. Which one matches your lab tests?'}</div><div class="desk"><div class="deskR"><div class="lab" id="labBox"></div></div><div class="deskL">
+ $('qArea').innerHTML=`<div class="casebar" id="caseBar">${barHTML()}</div><div class="brief"><b class="where">📍 ${stnOf(here)}</b><br>The trail ends here. ${C.mode==='boss'?'The Catalyst is hiding in the station lab, disguised as one of the crew. Which substance matches your lab tests?':(C.kit==='bio'?'The thief is hiding in the station lab! On this line, every Free Radical carries one biomolecule. Which one matches your lab tests?':'The thief is hiding in the station lab! Every Free Radical carries one signature substance. Which one matches your lab tests?')}</div><div class="desk"><div class="deskR"><div class="lab" id="labBox"></div></div><div class="deskL">
   <p class="prompt">${C.mode==='boss'?'Who is The Catalyst disguised as?':'Who is the thief?'}</p><div class="lineup" id="lineup"></div></div></div>`;
  drawLab();drawLineup();resetRow();video();stats();sayAdd()}
-function drawLineup(){const l=$('lineup');l.innerHTML=SUS.map(s=>{const no=C.susTried.includes(s);return `<button type="button" class="sus${C.sel===s?' sel':''}${no?' wrong':''}${state.done&&s===C.culprit?' right':''}" data-s="${s.id}" aria-pressed="${C.sel===s}" ${no||state.done?'disabled':''}><span class="mug" aria-hidden="true">${mug(s)}</span><b>${s.who}</b><span class="f">${s.f} <small>${s.what}</small></span></button>`}).join('');
- l.querySelectorAll('.sus').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=SUS.find(s=>s.id===b.dataset.s);SND.p('pick');drawLineup()})}
+function drawLineup(){const l=$('lineup');l.innerHTML=kit().SUS.map(s=>{const no=C.susTried.includes(s);return `<button type="button" class="sus${C.sel===s?' sel':''}${no?' wrong':''}${state.done&&s===C.culprit?' right':''}" data-s="${s.id}" aria-pressed="${C.sel===s}" ${no||state.done?'disabled':''}><span class="mug" aria-hidden="true">${mug(s)}</span><b>${s.who}</b><span class="f">${s.f} <small>${s.what}</small></span></button>`}).join('');
+ l.querySelectorAll('.sus').forEach(b=>b.onclick=()=>{if(state.done)return;C.sel=kit().SUS.find(s=>s.id===b.dataset.s);SND.p('pick');drawLineup()})}
 function resetRow(){$('hintBox').className='hintbox';$('hintBox').innerHTML='';fb('','');$('nextBottom').classList.add('hidden');$('btnRow').classList.remove('hidden');$('newBtn').hidden=false;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=false);
  $('modeTitle').textContent=MODES.find(m=>m.id===state.mode).title}
 function newCase(){endScene();drillUI();C=makeCase(state.mode,state.course);FX.h=C.hours0==null?null:C.hours;renderLeg();cutOpen()}
@@ -1474,22 +1629,27 @@ function finishLeg(revealed){const leg=C.legs[C.leg],a=leg.a;if(leg.sh&&!leg.sh.
  const why=`<ul>${leg.clues.map(c=>`<li>${c.ok}</li>`).join('')}</ul>`;
  if(revealed){state.assist++;state.streak=0;C.help++;fb('good',`👀 The thief went to <b>${nm(a)}</b>.${why}<small>Assisted: no point this time.</small>`);award(true)}
  else{const stampLine=stampIt(a);spend(COST.trip);if(won2&&C.hours0!=null){C.hours=Math.min(C.hours0,C.hours+COST.wrong);drawBar()}if(!state.missed){state.correct++;state.streak++;confetti();award(false)}
-  fb('good',`✅ ${state.missed?'There it is.':'Right on the trail!'} The thief went to <b>${nm(a)}</b>.${why}${won2?`<div class="againok">🔁 <b>Second chance cleared${C.hours0!=null?`: +${COST.wrong} hours back`:''}.</b> You used the clue on ${SKN[leg.clues[bi].type]} correctly this time.</div>`:''}${stampLine}`)}stats();buildModes()}
+  fb('good',`✅ ${state.missed?'There it is.':'Right on the trail!'} The thief went to <b>${nm(a)}</b>.${why}${won2?`<div class="againok">🔁 <b>Second chance cleared${C.hours0!=null?`: +${COST.wrong} hours back`:''}.</b> You used the clue on ${SKN[leg.clues[bi].type]} correctly this time.</div>`:''}${stampLine}${C.board==='mac'&&MFU[a.name]?'<div class="lab fu" id="fuBox"></div>':''}`);if($('fuBox'))fuDraw(a)}stats();buildModes()}
+/* 🥚 follow-up: the station's lab note has one product missing. Optional: it adds XP and practice, and Next stop works either way. */
+function fuDraw(a){const b=$('fuBox');if(!b)return;const f=MFU[a.name],st=C.fu&&C.fu.a===a?C.fu:(C.fu={a,o:shuf([f[1],...Object.keys(f[2])]),wrong:[],done:false}),last=st.wrong[st.wrong.length-1];
+ b.innerHTML=`<small>🧾 Lab note at ${a.name} Station · bonus</small><span class="deq">${eqWrap(f[0],st.done?'<u>'+f[1]+'</u>':'<span class="qb">?</span>')}</span>`+(st.done?`<div class="iwhy">${st.wrong.length?'👉':'✅ +5 XP.'} ${f[3]}<br>🎮 More practice: ${mGame(a.fam)}.</div>`:
+  `<div class="iq">What is the missing product?</div><div class="ichoices">${st.o.map((o,i)=>`<button type="button" class="ich${st.wrong.includes(o)?' wrong':''}" data-i="${i}" ${st.wrong.includes(o)?'disabled':''}>${o}</button>`).join('')}</div>${last?`<div class="iwhy">🔎 Not ${last}. ${f[2][last]}</div>`:''}`);
+ b.querySelectorAll('.ich[data-i]').forEach(x=>x.onclick=()=>{if(st.done)return;const o=st.o[+x.dataset.i];if(o===f[1]){st.done=true;SND.p('right');if(!st.wrong.length){sk('g_eq',true);J.xp+=5;renderJ()}saveJ()}else{SND.p('wrong');if(!st.wrong.length)sk('g_eq',false);st.wrong.push(o);saveJ()}fuDraw(a)})}
 function lose(){state.done=true;C.phase='lost';ddLog(false,'time');endRow();$('nextBottom').textContent='New case →';const rest=C.route.slice(C.leg).map(nm).join(' → ');drawBar();
  if(C.stage&&C.stage.pending)C.stage=null;drawLab();if($('map'))drawMap();if($('lineup'))drawLineup();
- fb('bad',`⏰ <b>Out of time.</b> The thief got away with ${C.item}.<br>${rest?`The rest of the trail was: <b>${rest}</b>.<br>`:''}The thief was <b>${C.culprit.who}</b> (${C.culprit.f}):<ul>${evidenceFor(C.culprit).filter(x=>x.cat!=='comp').map(x=>`<li>${x.why(C.culprit)}.</li>`).join('')}</ul>Try a new case. Ask fewer witnesses only when you are sure, and use 💡 Hint: it is free.${reportHTML()}`);
+ fb('bad',`⏰ <b>Out of time.</b> The thief got away with ${C.item}.<br>${rest?`The rest of the trail was: <b>${rest}</b>.<br>`:''}The thief was <b>${C.culprit.who}</b> (${C.culprit.f}):<ul>${kit().ev(C.culprit).filter(x=>x.cat!=='comp').map(x=>`<li>${x.why(C.culprit)}.</li>`).join('')}</ul>Try a new case. Ask fewer witnesses only when you are sure, and use 💡 Hint: it is free.${reportHTML()}`);
  if(C.mode==='daily')$('nextBottom').textContent='Try today\'s case again →';saveJ();renderJ();buildModes();lbDone();SND.p('lose');cutAway()}
-function win(revealed){C.phase='won';ddLog(!revealed&&!state.missed,revealed?'shown':'');if(C.stage&&C.stage.pending)closeStage(false);endRow();drawLab();drawLineup();drawBar();const s=C.culprit,why=`<ul>${(C.tests.length?C.tests.map(t=>t.ev):evidenceFor(s).filter(x=>x.cat!=='comp')).map(x=>`<li>${x.why(s)}.</li>`).join('')}</ul>`;
+function win(revealed){C.phase='won';ddLog(!revealed&&!state.missed,revealed?'shown':'');if(C.stage&&C.stage.pending)closeStage(false);endRow();drawLab();drawLineup();drawBar();const s=C.culprit,why=`<ul>${(C.tests.length?C.tests.map(t=>t.ev):kit().ev(s).filter(x=>x.cat!=='comp')).map(x=>`<li>${x.why(s)}.</li>`).join('')}</ul>`;
  if(revealed){state.assist++;state.streak=0;fb('good',`👀 The thief is <b>${s.who}</b>, who carries ${s.f} (${s.what}).${why}<small>Assisted: this case does not count toward your rank or Case Book.</small>${reportHTML()}`);award(true);stats();buildModes();lbDone();return}
  const first=!state.missed,r0=rankOf(J.cases);if(first){state.correct++;state.streak++}
- const open0=bossOpen();if(!C.help){J.cases++;if(!C.wrong&&first)J.clean++;if(C.mode==='chief')J.chief++;if(C.mode==='boss')J.boss++;else J.caught[s.id]=(J.caught[s.id]||0)+1;if(C.mode==='cold')J.cold++;if(C.mode==='decay')J.decay=(J.decay||0)+1;if(C.board){J.bl=J.bl||{};J.bl[C.blk||C.board]=(J.bl[C.blk||C.board]||0)+1}wkRoll().c++}
+ const open0=bossOpen();if(!C.help){J.cases++;if(!C.wrong&&first)J.clean++;if(C.mode==='chief')J.chief++;if(C.mode==='boss')J.boss++;else if(C.kit==='bio'){J.bcaught=J.bcaught||{};J.bcaught[s.id]=(J.bcaught[s.id]||0)+1}else J.caught[s.id]=(J.caught[s.id]||0)+1;if(C.mode==='cold')J.cold++;if(C.mode==='decay')J.decay=(J.decay||0)+1;if(C.board){J.bl=J.bl||{};J.bl[C.blk||C.board]=(J.bl[C.blk||C.board]||0)+1}wkRoll().c++}
  let dayMsg='';if(C.mode==='daily'){const D=J.daily,t=today();
   if(C.help)dayMsg='📅 Solve it without Show answer to count today\'s Daily Case.<br>';
   else if(D.last===t||C.day!==t)dayMsg='📅 Practice replay: today\'s Daily Case was already counted.<br>';
   else{D.streak=D.last===yesterday()?D.streak+1:1;D.best=Math.max(D.best,D.streak);D.last=t;D.n++;wkRoll().d++;J.xp+=20;dayMsg=`📅 <b>Daily Case solved!</b> +20 XP · 🔥 ${pl(D.streak,'day')} in a row. A new case comes tomorrow.<br>`}
   $('nextBottom').textContent='Next: Case Files →'}
  if(window.ddParty&&ddParty.big)try{ddParty.big()}catch(e){}confetti();award(!first,first?20:0);renderBook();if(!open0&&bossOpen()){buildModes();toast('🎩 All 10 caught! The Ringleader case is open.')}const r1=rankOf(J.cases);
- fb('good',`${ART.includes(C.mode==='boss'?'boss':s.id)?pic('sus-'+(C.mode==='boss'?'boss':s.id),'caughtpic'):''}🎉 <b>Case closed!</b> You caught <b>${C.mode==='boss'?`The Catalyst</b>, disguised as <b>${s.who}`:s.who}</b> with ${C.item}${C.hours0!=null?` and ${Math.max(0,C.hours)} hours to spare`:''}.${why}${!C.help&&C.mode!=='boss'?`📒 ${s.who} is in your Case Book: ${caughtN(J)} of ${SUS.length} caught.<br>`:''}${dayMsg}${C.help?'<small>You used Show answer on this case, so it does not count toward your rank or Case Book.</small>':r1!==r0?`<b>Promotion: you are now ${an(r1)}!</b>`:`Rank: <b>${r1}</b> · Cases closed: ${J.cases}`}${reportHTML()}${pfLine()}`);stats();buildModes();lbDone()}
+ fb('good',`${ART.includes(C.mode==='boss'?'boss':(s.art||s.id))?pic('sus-'+(C.mode==='boss'?'boss':(s.art||s.id)),'caughtpic'):''}🎉 <b>Case closed!</b> You caught <b>${C.mode==='boss'?`The Catalyst</b>, disguised as <b>${s.who}`:s.who}</b> with ${C.item}${C.hours0!=null?` and ${Math.max(0,C.hours)} hours to spare`:''}.${why}${!C.help&&C.mode!=='boss'?(C.kit==='bio'?`📒 ${s.who} is in your Case Book: ${bCaughtN(J)} of ${BSUS.length} biomolecule suspects caught.<br>`:`📒 ${s.who} is in your Case Book: ${caughtN(J)} of ${SUS.length} caught.<br>`):''}${dayMsg}${C.help?'<small>You used Show answer on this case, so it does not count toward your rank or Case Book.</small>':r1!==r0?`<b>Promotion: you are now ${an(r1)}!</b>`:`Rank: <b>${r1}</b> · Cases closed: ${J.cases}`}${reportHTML()}${pfLine()}`);stats();buildModes();lbDone()}
 function check(){if(state.done)return;if(C.stage&&C.stage.pending)return fb('bad',C.stage.todo?'Do the crime lab test first.':'Answer the crime lab question first.');
  if(sampleHere())return fb('bad','Run one lab test on the sample first. Tap a test in the 🧪 Crime lab box.');
  if(C.phase==='leg'){const leg=C.legs[C.leg],e=C.sel;if(C.decay)return checkDecay(leg);if(C.rx)return checkRx(leg);
@@ -1509,7 +1669,7 @@ function check(){if(state.done)return;if(C.stage&&C.stage.pending)return fb('bad
   if(bad&&SKN['lab:'+bad.cat])state.q.topic=SKN['lab:'+bad.cat];
   const plain=x=>x.text.replace(/<\/?b>/g,''),list=`<ul class="why">${evs.map(x=>x.test(s)?`<li class="y">✓ ${s.f} fits: “${plain(x)}”</li>`:`<li class="n">✗ ${x.why(s)}. Your test showed: “${plain(x)}”</li>`).join('')}</ul>`;
   return miss(`🔎 ${s.who} has an alibi${C.hours0!=null?` (−${COST.warrant} hours)`:''}. `+(bad?`${s.f} does not match ${bads.length>1?bads.length+' of your tests':evs.length>1?'one of your tests':'your test'}.${list}`:`${s.f} fits every test you have run, but so does at least one other suspect. Run another test to tell them apart.`))}}
-function hint(){if(state.done)return;let h;const lab=C.stage&&C.stage.pending?(C.stage.todo?`For the crime lab: ${DO[C.stage.eff].say} A tap on the tool works too.<br>`:`For the crime lab question: ${C.stage.ev.tip}<br>`):'';
+function hint(){if(state.done)return;let h;const lab=C.stage&&C.stage.pending?(C.stage.todo?`For the crime lab: ${kit().DO[C.stage.eff].say} A tap on the tool works too.<br>`:`For the crime lab question: ${C.stage.ev.tip}<br>`):'';
  if(C.phase==='leg'){const heard=C.legs[C.leg].clues.filter((c,i)=>C.heard[i]);
   h=heard.length?`${C.decay?'How to read the detector':`How to use your clue${heard.length>1?'s':''}`}:<ul>${heard.map(c=>`<li>${c.tip}</li>`).join('')}</ul>${heard.length<C.legs[C.leg].clues.length?'Still more than one choice? Ask another witness.':C.decay?'':'Find the one box that fits every clue.'}`:'Tap a witness card to hear a clue. Then tap 💡 Hint again to see how to use it.'}
  else h=C.tests.length?`Check each test result against the formulas:<ul>${C.tests.map(t=>`<li>${t.ev.tip}</li>`).join('')}</ul>Cross off suspects one test at a time. If more than one still fits, run another test.`:'You have no test results yet. Run a test in the 🧪 Crime lab box.';
@@ -1557,6 +1717,8 @@ function buildRef(){const R=[['Rows and columns','Periods = rows (the shell of t
  if(state.course==='3B')R.push(['🧬 Oxidation and reduction','Oxidation [O]: more bonds to oxygen or fewer to hydrogen. Reduction [H] is the reverse. 1° alcohol ⇄ aldehyde → carboxylic acid. 2° alcohol ⇄ ketone. Two thiols ⇄ disulfide. In metabolism: lactate ⇄ pyruvate, malate → oxaloacetate, succinate → fumarate.'],
   ['🧬 Addition, hydrolysis, condensation','Addition: a C=C opens and each carbon gets a new atom or group (water adds to fumarate to make malate). Hydrolysis: water splits an ester or an amide at the bond next to the C=O. Condensation: two molecules join and lose water (acid + alcohol → ester, acid + amine → amide).'],
   ['🧬 Acids and bases at body pH','Blood is at about pH 7.4. A carboxylic acid has lost its H⁺ there (–COO⁻), which is why the names end in -ate: lactate, pyruvate, acetate. An amine has gained an H⁺ (–NH₃⁺).']);
+ if(state.course==='3B')R.push(['🥚 Biomolecules (Biomolecule Pursuit)','<b>Families:</b> '+MTIP.F+'<br><b>Links:</b> '+MTIP.L+'<br><b>Elements:</b> '+MTIP.E+'<br><b>Practice games:</b> '+['c','l','p','n'].map(mGame).join(', ')+'.'],
+  ['🥚 Biomolecule lab tests',BTESTS.map(t=>`${t.icon} <b>${t.name}:</b> ${bEvidence(BSUS[0]).find(x=>x.cat===t.cat).tip}`).join('<br>')]);
  if(state.course==='3B')R.push(['🧪 Functional groups (Functional Group Pursuit)',FG_ITEMS.map(g=>`<b>${g.name}</b> (${g.sym}): ${g.key}.`).join('<br>')]);
  $('refBody').innerHTML=R.map(([t,d])=>`<div class="refcard"><b>${t}</b><div>${d}</div></div>`).join('')}
 /* After Check / Show answer: bring the feedback AND the Next button into view, keeping the prompt on screen */
@@ -1628,6 +1790,12 @@ function audit(n=300){const bad=[],note=m=>{if(bad.length<40)bad.push(m)};let ca
  Object.keys(BIO_RX).forEach(k=>{if(!BIO_ITEMS.some(b=>b.name===k))note('BIO_RX key: '+k);BIO_RX[k].forEach(r=>{if(!r[2].includes(k))note('BIO_RX members: '+k+' / '+r[1]);r[2].forEach(n=>{if(!BIO_ITEMS.some(b=>b.name===n))note('BIO_RX name: '+n)})})});
  BIO_ITEMS.forEach(b=>{if(!BIO_RX[b.name])note('BIO_RX missing: '+b.name)});
  RXT.forEach(t=>{if(RXNS.filter(r=>r[0]===t.id).length<3)note('rxn: fewer than 3 reactions for '+t.id)});
+ /* 🥚 biomolecule kit: the six tests single out every suspect; every follow-up has 3 wrong choices with reasons */
+ BSUS.forEach(c=>{const ev=bEvidence(c),fit=BSUS.filter(x=>ev.every(t=>t.test(x)));if(fit.length!==1||fit[0]!==c)note(`bio ${c.id}: all tests fit ${fit.map(x=>x.id).join(',')}`);
+  BTESTS.forEach(t=>{const e=ev.find(x=>x.cat===t.cat),q=bInterp(t.cat,c);if(!e||!BDO[t.cat]||!SKN['lab:'+t.cat])return note(`bio ${c.id}: no result for ${t.cat}`);if(!q.options.includes(q.answer)||new Set(q.options).size!==q.options.length||!q.why)note(`bio ${c.id} ${t.cat}: bad lab question`);
+   if(/undefined|null|NaN/.test(bBench(t.cat,c)+bBench(t.cat,c,{pre:true,wide:true})+BSHORT[t.cat](c)+e.text+e.tip+q.q))note(`bio ${c.id} ${t.cat}: bad text`);BSUS.forEach(x=>{const w=e.why(x);if(!w||/undefined|null|NaN/.test(w))note(`bio ${t.cat}: bad why for ${x.id}`)})})});
+ Object.keys(MFU).forEach(k=>{const f=MFU[k],w=Object.keys(f[2]);if(!MAC_ITEMS.some(x=>x.name===k))note('MFU name: '+k);if(f[0].split('?').length!==2||w.length!==3||w.includes(f[1])||!f[3])note('MFU: '+k);w.forEach(o=>{if(f[2][o].toLowerCase().includes(f[1].toLowerCase()))note(`MFU ${k}: the reason for ${o} names the answer`)})});
+ if(new Set(BSUS.map(x=>x.id).concat(SUS.map(x=>x.id))).size!==BSUS.length+SUS.length)note('bio suspect ids repeat chem ids');
  return bad.length?bad:`OK · ${cases} cases checked`}
 
 if(QP.get('dsps')==='1'&&!ui.easy){ui.easy=true;saveUI()}easyApply();
@@ -1636,13 +1804,13 @@ if(LB.teach){$('boardPanel').open=true;const showT=()=>{if(window.ddView)ddView.
 $('boardPanel').addEventListener('toggle',()=>{if($('boardPanel').open&&!LB.teach&&J.lb&&J.lb.c)lbSync(false)});
 /* First-time tour (tour.v2.js): runs once for a new student, never in a small frame; 🧭 Tour replays it. */
 const TOUR_STEPS=[
- ['#coursePick','Pick your class first. CHEM 3B has its own three lines: molecules, reactions and functional groups, built around the reactions of metabolism.'],
+ ['#coursePick','Pick your class first. CHEM 3B has its own four lines: molecules, reactions, functional groups and biomolecules, built around the reactions of metabolism.'],
  ['#howBtn','❓ How to play: the three steps and every tip, any time you need them.'],
  ['#setBtn','⚙️ Settings: ♿ Support mode (larger text, no clock, Read aloud), 🔊 sound and chase music (off until you turn them on), and 🎬 scenes and travel animations.'],
- ['#modes','Pick a case. Start with Detective Training: no clock, and every clue comes with a note. 📅 Daily Case is new every day. 🧊 Cold Cases bring back what you missed. 🎯 Skill Drill lets you pick one skill from a list and practice only that. ☢️ Decay Chase (CHEM 3A) follows a radioactive sample: read the detector, tap the new element, then pick its mass number. Some cases start each stop with a 🛡️ shield test: drag paper, aluminum or lead in front of the counter to find out what the sample gives off. 🚉 More lines opens extra chases on other maps: 🧲 ions, 💧 molecules, ⚗️ reactions, and more for your class. They work the same way: ask, tap a tile, travel. Your first case on each line is a 🎓 training run with no clock. On ⚗️ Reaction Pursuit, each stop ends with a follow-up: the kind of reaction (Scheme 2).'],
+ ['#modes','Pick a case. Start with Detective Training: no clock, and every clue comes with a note. 📅 Daily Case is new every day. 🧊 Cold Cases bring back what you missed. 🎯 Skill Drill lets you pick one skill from a list and practice only that. ☢️ Decay Chase (CHEM 3A) follows a radioactive sample: read the detector, tap the new element, then pick its mass number. Some cases start each stop with a 🛡️ shield test: drag paper, aluminum or lead in front of the counter to find out what the sample gives off. 🚉 More lines opens extra chases on other maps: 🧲 ions, 💧 molecules, ⚗️ reactions, and more for your class. They work the same way: ask, tap a tile, travel. Your first case on each line is a 🎓 training run with no clock. On ⚗️ Reaction Pursuit, each stop ends with a follow-up: the kind of reaction (Scheme 2). On 🥚 Biomolecule Pursuit (CHEM 3B), the crime lab runs the biomolecule tests, and each right stop has a bonus lab note: find the missing product.'],
  ['#labBox','🧪 The thief left a sample. Pick one test, then do it yourself: drag the tool onto the sample (a tap works too). Watch what happens, then say what it means. You need the results for the arrest.'],
  ['#witnesses','Tap a witness to hear a clue about the next element. On the clock, each one costs 1 hour. After a wrong trip, a free 🔁 Second chance witness shows up at the next stop.'],
- ['#map','This periodic table is your map. Tap the one element that fits all the clues. On the lines under 🚉 More lines, the map is a board of tiles: ions, molecules or reaction types.'],
+ ['#map','This periodic table is your map. Tap the one element that fits all the clues. On the lines under 🚉 More lines, the map is a board of tiles: ions, molecules, biomolecules or reaction types.'],
  ['#btnRow','Travel there, get a free 💡 Hint, or 👀 Show answer (no point). A wrong trip costs 4 hours, and you see which clue the element did not fit.'],
  ['#refPanel','The Detective\'s Handbook has the rule behind every clue and lab test.'],
  ['#bookPanel','📒 Every thief you catch goes in your Case Book. Catch all 10 to open the final case.'],

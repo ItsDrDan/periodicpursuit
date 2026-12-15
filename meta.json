@@ -1,13 +1,13 @@
 {
   "title": "Periodic Pursuit! — ItsDrDan",
   "author": "Dr. Dan (ItsDrDan)",
-  "course": "CHEM 3A and CHEM 1A (three lines for CHEM 3B)",
+  "course": "CHEM 3A and CHEM 1A (four lines for CHEM 3B)",
   "chapters": {
     "CHEM 3A": "Chapter 2: Atomic Structure (periodic table, protons/neutrons/electrons, ions) and Chapter 4: Compounds and Chemical Bonds; lab tests from Chapter 10 (electrolytes) and Chapter 12 (acids and bases); More lines: Chapter 4 (ions and names), Chapter 6 (shapes, polarity, attractions), Chapter 10 (reaction types), Chapter 14 (nuclear decay)",
     "CHEM 1A": "Chapter 2: Atoms, Molecules, and Ions; Chapter 6: Electronic Structure and Periodic Properties; Chapter 4 (electrolytes, acids and bases); More lines: ions and names, molecular shape and polarity, reaction types, quantum numbers and subshells",
-    "CHEM 3B": "Functional groups and their reactions: oxidation and reduction, addition, hydrolysis and condensation, acids and bases at body pH (Functional Group, Molecule and Reaction Pursuit)"
+    "CHEM 3B": "Functional groups and their reactions: oxidation and reduction, addition, hydrolysis and condensation, acids and bases at body pH (Functional Group, Molecule and Reaction Pursuit); biomolecules: carbohydrates, lipids, proteins and nucleic acids, with Benedict’s, Seliwanoff’s, iodine, biuret and bromine tests (Biomolecule Pursuit)"
   },
-  "description": "A detective chase across the periodic table (original design). A masked raccoon from the Free Radicals crew steals something from the chemistry department and rides the Electron Express from element to element. At each stop, three witnesses give clues about the next element (period, group or family, valence electrons and Lewis dots, protons, mass number and neutrons, atomic mass, ion charge, ionic formulas, noble-gas electron counts, metal/nonmetal/metalloid, state, diatomic; CHEM 1A adds configurations, unpaired electrons and atomic radius). The student taps the one element that fits all the clues on a periodic table map. Crime lab bench: the thief leaves a sample at each stop, and the student picks one test to run (add water, conductivity bulb, litmus, flame test, acid drop), watches it, and says what the result means. At the last stop the student names the thief from a lineup of 10 substances, and can run more tests for 2 hours each. Case Book: every thief caught is filed with its test results; catching all 10 opens the final case against the ringleader, The Catalyst. A case report after every case lists the skills missed, and Cold Cases builds new cases from them. The Daily Case is the same for everyone each day, with a day streak. The Detective's Log shows the week's tally, a proof-of-practice code and a skill report, and a class board shows the class top 10 by weekly XP with a team goal. Modes: Detective Training (no clock, a note on every clue), Case Files (4 stops, 36 hours), Chief's Challenge (5 stops, tougher clues) and The Ringleader (6 stops). Wrong picks explain which clue or test the element or substance fails. Hints, Show answer, XP, ranks and badges, tour, Present to class. Decay Chase (CHEM 3A Chapter 14): the loot is radioactive, and at each stop the student reads a nuclear equation with the product missing, taps the new element and picks its mass number (alpha, beta, positron emission, electron capture; real decays only). Decay-series cases add a shield test at each stop (paper, aluminum, lead in front of a Geiger counter) to work out what the sample gives off. More lines (v1.11): the same chase on other maps, in a folded box under the mode list. Ion Pursuit (a board of ions: charges, balancing, name endings, names, Roman numerals), Molecule Pursuit (shape, bond angle, lone pairs, polar or nonpolar, strongest attraction), Reaction Pursuit (name the reaction type and pick the missing product), Quantum Address (CHEM 1A: subshells by n, l, ml, capacity and filling order) and Functional Group Pursuit (CHEM 3B: 17 functional groups). The crime lab tests are hands-on: the student drags the tool onto the sample (or taps it) to see the result.",
+  "description": "A detective chase across the periodic table (original design). A masked raccoon from the Free Radicals crew steals something from the chemistry department and rides the Electron Express from element to element. At each stop, three witnesses give clues about the next element (period, group or family, valence electrons and Lewis dots, protons, mass number and neutrons, atomic mass, ion charge, ionic formulas, noble-gas electron counts, metal/nonmetal/metalloid, state, diatomic; CHEM 1A adds configurations, unpaired electrons and atomic radius). The student taps the one element that fits all the clues on a periodic table map. Crime lab bench: the thief leaves a sample at each stop, and the student picks one test to run (add water, conductivity bulb, litmus, flame test, acid drop), watches it, and says what the result means. At the last stop the student names the thief from a lineup of 10 substances, and can run more tests for 2 hours each. Case Book: every thief caught is filed with its test results; catching all 10 opens the final case against the ringleader, The Catalyst. A case report after every case lists the skills missed, and Cold Cases builds new cases from them. The Daily Case is the same for everyone each day, with a day streak. The Detective's Log shows the week's tally, a proof-of-practice code and a skill report, and a class board shows the class top 10 by weekly XP with a team goal. Modes: Detective Training (no clock, a note on every clue), Case Files (4 stops, 36 hours), Chief's Challenge (5 stops, tougher clues) and The Ringleader (6 stops). Wrong picks explain which clue or test the element or substance fails. Hints, Show answer, XP, ranks and badges, tour, Present to class. Decay Chase (CHEM 3A Chapter 14): the loot is radioactive, and at each stop the student reads a nuclear equation with the product missing, taps the new element and picks its mass number (alpha, beta, positron emission, electron capture; real decays only). Decay-series cases add a shield test at each stop (paper, aluminum, lead in front of a Geiger counter) to work out what the sample gives off. More lines (v1.11): the same chase on other maps, in a folded box under the mode list. Ion Pursuit (a board of ions: charges, balancing, name endings, names, Roman numerals), Molecule Pursuit (shape, bond angle, lone pairs, polar or nonpolar, strongest attraction), Reaction Pursuit (name the reaction type and pick the missing product), Quantum Address (CHEM 1A: subshells by n, l, ml, capacity and filling order) Functional Group Pursuit (CHEM 3B: 17 functional groups) and Biomolecule Pursuit (CHEM 3B: 18 biomolecules, a bonus missing-product equation at each stop, and its own crime lab with Benedict’s, Seliwanoff’s, iodine, biuret, bromine and water or CH₂Cl₂). The crime lab tests are hands-on: the student drags the tool onto the sample (or taps it) to see the result.",
   "icon": "periodic",
   "tags": [
     "chemistry",
@@ -31,9 +31,14 @@
     "reaction types",
     "quantum numbers",
     "functional groups",
-    "nuclear decay"
+    "nuclear decay",
+    "biomolecules",
+    "carbohydrates",
+    "lipids",
+    "proteins",
+    "nucleic acids"
   ],
-  "version": "1.14.2",
+  "version": "1.15",
   "status": "working",
   "provides": [
     {
@@ -125,6 +130,16 @@
       "what": "CHEM 3B organic reaction data: FG_RX (16 reaction clues by functional group), BIO_ITEMS + BIO_RX (12 metabolism molecules and the reactions that link them), RXT3 + RX3B (six organic reaction types, 20 equations with a missing product and the reason each wrong product is wrong), worded with [O] and [H] like the CHEM 3B textbook",
       "where": "index.html (FG_RX, BIO_ITEMS, BIO_RX, bioClues, RXT3, RX3B)",
       "use": "Copy the tables; audit() checks every name and that each type has at least 3 equations"
+    },
+    {
+      "what": "Biomolecule crime lab: 9 biomolecules (glucose, fructose, sucrose, starch, glycogen, oleic acid, tristearin, albumin, glycine) that six class lab tests tell apart (water or CH₂Cl₂, Benedict’s, Seliwanoff’s, iodine, biuret, bromine), each result with a reason for every substance, a 'what does it mean?' question, and a drag-and-drop test-tube bench picture",
+      "where": "index.html (BSUS, BTESTS, bEvidence, bInterp, BDO, bBench, KITS, kit())",
+      "use": "Copy for 'identify the biomolecule' questions; bBench(test, substance, {pre, wide}) draws the tube before and after"
+    },
+    {
+      "what": "Biomolecule board and missing-product equations: 18 biomolecules in four families with clue makers (family, monomer or polymer, building blocks, linking bond, elements, polarity, reducing sugar, ketose, C=C), and 17 hydrolysis / condensation / fermentation / [H] equations with one product missing and a reason for each wrong choice",
+      "where": "index.html (MAC_ITEMS, macClues, MTIP, MFU, fuDraw)",
+      "use": "Copy MFU for missing-product questions on biomolecules; audit() checks that no reason names the answer"
     }
   ]
 }
