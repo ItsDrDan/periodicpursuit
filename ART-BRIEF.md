@@ -204,3 +204,28 @@ If only one is made, make **45**: it is the picture students see most (the openi
 ## Status
 
 All three were made and added on 2026-12-15 (v1.16.1): `assets/bg-q-station.webp`, `bg-q-chase.webp`, `bg-q-tunnel.webp`, 1280 x 800. The scene code uses them only on the Quantum Address line (`bgFor` in `index.html`); every other line keeps `bg-station`, `bg-chase` and `bg-tunnel`. The hotel's door is 64 units right of the stockroom door, so on this line the opening scene's lit doorway, alarm light, thief and train start 64 units further right. A replacement must keep the door, the alarm light, the sign and the tunnel mouth in the same places.
+
+---
+
+# Set 6: the last three mode cards (Practice section)
+
+Daily Case, Cold Cases and Skill Drill are the only mode cards that still show an emoji (📅 🧊 🎯). They sit in the Practice section that every class sees first, between Case Files and Chief's Challenge, so they should match those badges.
+
+Paste this section into ChatGPT **after the logo**. Attach `logo.png` and `mode-case.png` (or say "same style as the Periodic Pursuit mode pictures"). Make **one image per request**.
+
+## Rules (same as Images 13 to 16 and Pictures 30 to 35)
+
+- A round badge with the **soft gold ring**, transparent outside the circle, the background tint listed inside.
+- Soft cartoon style, thick dark-navy outlines, one simple object group in the middle that still reads at 40 px.
+- **No words, letters or numbers**, including on the calendar, the folder and the target. No characters' faces.
+- Square PNG, at least 1024 x 1024.
+
+## Pictures 48–50
+
+48. **Daily Case:** a small flip desk calendar whose top page is **blank**, with a fresh dark-green raccoon **paw-print stamp** on it (like the passport stamp), and a tiny magnifying glass leaning on the calendar's side. Pale gold background. File: `mode-daily.png`
+49. **Cold Cases:** a manila case folder **frozen inside a clear block of ice**, with frost on the corners and a few small snowflakes around it; a red string trails out of the ice. Pale icy-blue background. File: `mode-cold.png`
+50. **Skill Drill:** a round red-and-white **target** with a single dart in the bull's-eye, and a magnifying glass leaning against the target's edge. Pale periwinkle background. File: `mode-drill.png`
+
+## Status
+
+Not made yet. When they are ready, send them (PNG is fine). They get saved in `assets/` as 256 px WebP and added to `MODE_ART` in `index.html` (`daily`, `cold`, `drill`); until then the cards show their emoji.
