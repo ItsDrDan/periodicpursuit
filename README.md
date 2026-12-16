@@ -2,7 +2,9 @@
 
 A detective chase across the periodic table. Live at https://itsdrdan.github.io/periodicpursuit/
 
-Current version: 1.16
+Current version: 1.16.1
+
+- v1.16.1: Quantum Address (CHEM 1A) now plays at the Orbital Hotel: its own station, chase and tunnel backgrounds (ART-BRIEF Set 5). On the station picture the thief comes out of the hotel's door, and the opening caption adds "by the Orbital Hotel". Every other line is unchanged.
 
 - v1.16: links that open a class and a line, for the CHEM 3B textbook's Practice Games pages: `?course=3B` (or `1A`, `3A`) and `?mode=<line id>`, for example `?course=3B&mode=mac` opens Biomolecule Pursuit. A line the class does not have is ignored, The Ringleader stays locked until all 10 thieves are caught, and the first-time tour waits when a link picks the line.
 - v1.15.1: painted pictures for every 🚉 More lines card (ART-BRIEF Set 3 and the Biomolecule Pursuit card, `mode-decay`, `mode-ion`, `mode-mol`, `mode-rxn`, `mode-quantum`, `mode-fg`, `mode-mac`) and mugshots for the eight new biomolecule suspects (Set 4, `sus-glucose` … `sus-glycine`), so the line-up and Case Book no longer show 🦝 for them. Only `ART` and `MODE_ART` changed in `index.html`.

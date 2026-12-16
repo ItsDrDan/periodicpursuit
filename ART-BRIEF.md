@@ -203,4 +203,4 @@ If only one is made, make **45**: it is the picture students see most (the openi
 
 ## Status
 
-Not made yet. When they are ready, send them (PNG is fine). They get saved in `assets/` as 1280 x 800 WebP and used by the scene code only when the case is on the Quantum Address line; every other line keeps `bg-station`, `bg-chase` and `bg-tunnel`.
+All three were made and added on 2026-12-15 (v1.16.1): `assets/bg-q-station.webp`, `bg-q-chase.webp`, `bg-q-tunnel.webp`, 1280 x 800. The scene code uses them only on the Quantum Address line (`bgFor` in `index.html`); every other line keeps `bg-station`, `bg-chase` and `bg-tunnel`. The hotel's door is 64 units right of the stockroom door, so on this line the opening scene's lit doorway, alarm light, thief and train start 64 units further right. A replacement must keep the door, the alarm light, the sign and the tunnel mouth in the same places.
