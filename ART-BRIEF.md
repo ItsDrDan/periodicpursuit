@@ -137,7 +137,7 @@ Paste this section into ChatGPT **after the logo** (attach `logo.png` or say "sa
 
 ## Status
 
-Not made yet. When the six files are ready, send them (PNG is fine). They get saved in `assets/` as 256 px WebP and added to `MODE_ART` in `index.html`; until then the cards show their emoji.
+All six were made and added on 2026-12-15 (v1.15.1): `assets/mode-*.webp`, 256 px, listed in `MODE_ART` in `index.html`. To replace one, save a new 256 x 256 WebP under the same file name.
 
 ---
 
@@ -172,4 +172,4 @@ Paste this section into ChatGPT **after the logo** (attach `logo.png` and one Se
 
 ## Status
 
-Not made yet. When the files are ready, send them (PNG is fine). The mugshots get saved in `assets/` as WebP like the first ten, and each id is added to `ART` in `index.html` (`glucose`, `fructose`, `starch`, `glycogen`, `oleic`, `stearin`, `albumin`, `glycine`). Until then the line-up and Case Book show 🦝 for these eight. `mode-mac` goes in `MODE_ART` (until then the card shows 🥚).
+All nine were made and added on 2026-12-15 (v1.15.1): `assets/sus-glucose.webp` … `sus-glycine.webp` (ids in `ART` in `index.html`) and `assets/mode-mac.webp` (in `MODE_ART`). To replace one, save a new 256 x 256 WebP under the same file name.

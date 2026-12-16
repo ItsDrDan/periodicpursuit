@@ -374,9 +374,9 @@ const GROUPS=['Learn','Practice','Test yourself','More lines'];
 const modeOK=(m,c)=>m.only?m.only===c:c!=='3B'||!!m.b3,firstMode=c=>MODES.find(m=>modeOK(m,c)).id;
 const COST={ask:1,trip:3,wrong:4,warrant:3,test:2};
 /* Painted art (see ART-BRIEF.md): add a suspect id here once assets/sus-<id>.webp is in the repo; until then a raccoon emoji shows */
-const ART=['nacl','kcl','cacl2','sugar','caco3','na2co3','hcl','acetic','naoh','nh3','boss'];
+const ART=['nacl','kcl','cacl2','sugar','caco3','na2co3','hcl','acetic','naoh','nh3','boss','glucose','fructose','starch','glycogen','oleic','stearin','albumin','glycine'];
 /* painted pictures for the mode cards, the travel button and two badges (assets/<name>.webp) */
-const MODE_ART={train:'mode-train',case:'mode-case',chief:'mode-chief',boss:'sus-boss'};
+const MODE_ART={train:'mode-train',case:'mode-case',chief:'mode-chief',boss:'sus-boss',decay:'mode-decay',ion:'mode-ion',mol:'mode-mol',rxn:'mode-rxn',quantum:'mode-quantum',fg:'mode-fg',mac:'mode-mac'};
 const pic=(name,cls)=>`<img class="${cls||'pic'}" src="assets/${name}.webp" alt="">`;
 const VIDEO_FOR={dalpha:['WDBiyaeivFY',553,'Alpha decay of americium-241'],dbeta:['WDBiyaeivFY',655,'Beta decay of potassium-42'],dec:['WDBiyaeivFY',742,'Electron capture'],dpos:['WDBiyaeivFY',855,'Positron emission example'],ions:['jNh0S62GrHg',0,'Cations and anions: finding the charges'],trends:['T6j9Gw1EyPU',0,'Periodic table trends'],
  electrolytes:['dtdiKtrVQ5Y',0,'Strong, weak and non electrolytes'],acidbase:['_3MEHX5yvzQ',0,'Properties of acids and bases']};
