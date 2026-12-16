@@ -228,4 +228,4 @@ Paste this section into ChatGPT **after the logo**. Attach `logo.png` and `mode-
 
 ## Status
 
-Not made yet. When they are ready, send them (PNG is fine). They get saved in `assets/` as 256 px WebP and added to `MODE_ART` in `index.html` (`daily`, `cold`, `drill`); until then the cards show their emoji.
+All three were made and added on 2026-12-15 (v1.16.2): `assets/mode-daily.webp`, `mode-cold.webp`, `mode-drill.webp`, 256 px, listed in `MODE_ART` in `index.html`. Every mode card now has a picture. To replace one, save a new 256 x 256 WebP under the same file name.

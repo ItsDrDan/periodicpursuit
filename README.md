@@ -2,7 +2,9 @@
 
 A detective chase across the periodic table. Live at https://itsdrdan.github.io/periodicpursuit/
 
-Current version: 1.16.1
+Current version: 1.16.2
+
+- v1.16.2: pictures for the last three mode cards, Daily Case, Cold Cases and Skill Drill (ART-BRIEF Set 6). Every mode card now has a painted badge. Only `MODE_ART` changed in `index.html`.
 
 - v1.16.1: Quantum Address (CHEM 1A) now plays at the Orbital Hotel: its own station, chase and tunnel backgrounds (ART-BRIEF Set 5). On the station picture the thief comes out of the hotel's door, and the opening caption adds "by the Orbital Hotel". Every other line is unchanged.
 
