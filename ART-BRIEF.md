@@ -173,3 +173,34 @@ Paste this section into ChatGPT **after the logo** (attach `logo.png` and one Se
 ## Status
 
 All nine were made and added on 2026-12-15 (v1.15.1): `assets/sus-glucose.webp` … `sus-glycine.webp` (ids in `ART` in `index.html`) and `assets/mode-mac.webp` (in `MODE_ART`). To replace one, save a new 256 x 256 WebP under the same file name.
+
+---
+
+# Set 5: the Orbital Hotel backdrops (Quantum Address, CHEM 1A)
+
+Quantum Address is the CHEM 1A line where the thief hides in the **Orbital Hotel**: each floor is a shell (n = 1, 2, 3, 4) and each room type is a subshell (s, p, d, f). Right now its scenes play in front of the ordinary train station. These backdrops give the line its own place. They are **optional**: the line works without them.
+
+Follow the **Rules for every Set 2 picture** above (no frame, side view, no text, letters or numbers, bottom third plain and dark, middle empty, 1600 x 1000 px). Paste this section into ChatGPT **after the logo**, attach `bg-station.png` (or the WebP) and `mode-quantum.png`, and say "same style and same layout as this background". Make **one image per request**.
+
+## The Orbital Hotel (draw it the same way in every picture)
+
+A tall, narrow, friendly hotel in deep purple and lavender with gold trim and thick dark-navy outlines. Every floor is wider than the one above it, like a step pyramid turned upside down, because higher shells have more rooms:
+
+- **Ground floor (n = 1):** one round window (the s room).
+- **2nd floor:** one round window and three tall windows (s and p rooms).
+- **3rd floor:** one round, three tall and five square windows (s, p, d).
+- **Top floor:** one round, three tall, five square and seven small arched windows (s, p, d, f).
+
+Inside each floor the round window is always on the left, then the tall ones, then the square ones, then the arched ones. A few windows are lit warm yellow, most are dark. A small glowing atom sits on the roof instead of a sign. **No sign, no words, no numbers, no letters.**
+
+## Pictures 45–47: backgrounds (wide, 16:10, no characters, no train)
+
+45. **Orbital Hotel station:** the same layout as `bg-station`: on the far left, the Orbital Hotel's side and front, with its ground-floor door closed and a small round alarm light above the door (unlit). A platform of pale pastel square tiles runs the full width. One lamp post with a lantern shaped like a little atom. A blank yellow station sign on a post at the far right (leave it blank). Deep purple night sky with stars and a crescent moon in the upper right; far behind, a skyline of smaller hotel-shaped buildings with lit windows. A single straight railway track runs along the front, the full width. File: `bg-q-station.png`
+46. **Hotel district at night:** rolling dark hills with a far skyline of stepped hotel-shaped towers (wider at the top, lit windows), purple night sky, stars, a crescent moon. A single straight railway track across the front, the full width. **The left and right edges must match** so the picture can repeat side by side without a visible seam. File: `bg-q-chase.png`
+47. **The tunnel under the hotel hill:** the same hotel-district night, with a hillside on the right and a round stone tunnel mouth in it, pitch black inside; the Orbital Hotel's top floor peeks over the hill above the tunnel. The track runs from the left edge straight into the tunnel. File: `bg-q-tunnel.png`
+
+If only one is made, make **45**: it is the picture students see most (the opening scene and every arrival).
+
+## Status
+
+Not made yet. When they are ready, send them (PNG is fine). They get saved in `assets/` as 1280 x 800 WebP and used by the scene code only when the case is on the Quantum Address line; every other line keeps `bg-station`, `bg-chase` and `bg-tunnel`.
