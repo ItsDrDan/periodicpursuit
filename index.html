@@ -1096,6 +1096,12 @@ Object.keys(SKN).filter(k=>/^[imqfrbog]_/.test(k)||/^lab:(bsol|ben|sel|iod|biu|b
 /* ============================ ENGINE ============================ */
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let ui={};try{ui=JSON.parse(localStorage.getItem(GAME_KEY+'-ui')||'{}')}catch(e){}
+/* v1.16 deep links (textbook Practice Games cards): ?course=3B opens that class; ?mode=mac (or fg, mol, rxn, case, train, daily, cold, chief...) opens that line
+   when the class has it. Saved like a tap on the class or line button. The first-time tour waits when a link picks the line. */
+const DEEP=(()=>{const c=(QP.get('course')||'').toUpperCase(),m=QP.get('mode')||'';let hit=false;
+ if(COURSES.includes(c)){ui.course=c;hit=true}const cc=COURSES.includes(ui.course)?ui.course:COURSES[0],mm=MODES.find(x=>x.id===m);
+ if(mm&&modeOK(mm,cc)){ui.mode=m;hit=true}else if(hit&&!MODES.some(x=>x.id===ui.mode&&modeOK(x,cc)))ui.mode=firstMode(cc);
+ if(hit)try{localStorage.setItem(GAME_KEY+'-ui',JSON.stringify(ui))}catch(e){}return hit&&!!mm})();
 /* ---------- v1.6: scenes, travel and arrest animations, sound ----------
    All of this is for show only: the case is already built and drawn before a scene plays, and every scene ends by itself
    (or on a tap), so nothing here changes an answer, the clock or the tracking.
@@ -1818,7 +1824,7 @@ const TOUR_STEPS=[
  ['#logPanel','📋 Your week: cases closed, a code to send your instructor, and a skill report that shows what to practice.'],
  ['#boardPanel','🏆 Join your class board with a class code and a nickname to see the top 10 this week.'],
  ['#journey','Your XP, rank and next badge. Close cases to get promoted. Open 🏅 All badges to see every badge.']];
-if(window.ddTour)ddTour.init({id:'periodicpursuit',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!J.correct});
+if(window.ddTour)ddTour.init({id:'periodicpursuit',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!J.correct&&!DEEP});
 /* 📺 Present to class (present.js, hidden teacher switch): add ?present to the link or press Shift+P */
 function cgpMake(n){const out=[],seen=new Set();
  for(let k=0;k<n*25&&out.length<n;k++){const q=k%3===2?mcSus():mcLeg(state.course,'case');const key=q.html+q.answer;if(seen.has(key))continue;seen.add(key);const w3=q.options.filter(o=>o!==q.answer);
