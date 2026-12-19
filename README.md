@@ -2,7 +2,9 @@
 
 A detective chase across the periodic table. Live at https://itsdrdan.github.io/periodicpursuit/
 
-Current version: 1.16.2
+Current version: 1.16.3
+
+- v1.16.3: phone turned sideways (landscape pass). On a short landscape screen (height 500 px or less, e.g. iPhone 844×390) the case desk from the laptop layout is used: the map on the left stays in view (sticky) while the crime lab and witnesses sit on the right; smaller element boxes so all five periods, the legend and the Selected line fit the screen height; smaller header and case bar; cut scenes fit the height; toasts sit bottom-right. `viewport-fit=cover` with `env(safe-area-inset-*)` padding for the notch and home bar; dvh with a vh fallback. Turning the phone mid-case brings the desk back into view; the case, clock, picked element and heard clues stay. Laptops, tablets and portrait phones are unchanged.
 
 - v1.16.2: pictures for the last three mode cards, Daily Case, Cold Cases and Skill Drill (ART-BRIEF Set 6). Every mode card now has a painted badge. Only `MODE_ART` changed in `index.html`.
 
